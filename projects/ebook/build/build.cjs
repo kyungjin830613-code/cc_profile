@@ -89,7 +89,7 @@ li.chk{list-style:none;margin-left:-5mm}
 li.chk::before{content:'';display:inline-block;width:3.6mm;height:3.6mm;border:1.6px solid #111;border-radius:1mm;margin-right:2.5mm;vertical-align:-0.5mm}
 .box{display:inline-block;width:3.4mm;height:3.4mm;border:1.5px solid #111;border-radius:1mm}
 figure{margin:5mm 0;text-align:center;page-break-inside:avoid}
-figure img{max-width:100%;max-height:120mm;border:1px solid #ddd;border-radius:4px}
+figure img{max-width:100%;max-height:200mm;border:1px solid #ddd;border-radius:4px}
 figcaption{font-size:8.8pt;color:#666;margin-top:1.5mm}
 em{font-style:normal;color:#666;font-size:9pt}
 .colophon{page-break-before:always;padding-top:150mm;font-size:9.5pt;color:#444;line-height:1.9}
