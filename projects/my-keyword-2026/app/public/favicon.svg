@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0dc"/><stop offset="1" stop-color="#ffa79c"/></linearGradient><clipPath id="c"><rect width="240" height="240" rx="40"/></clipPath></defs><g clip-path="url(#c)"><rect width="240" height="240" fill="url(#g)"/>
+    <path d="M46 47 Q46 56 55 56 Q46 56 46 65 Q46 56 37 56 Q46 56 46 47Z" fill="#ffffff"/><path d="M196 63 Q196 70 203 70 Q196 70 196 77 Q196 70 189 70 Q196 70 196 63Z" fill="#ffffff"/><polygon points="56.0,142.0 58.1,147.1 63.6,147.5 59.4,151.1 60.7,156.5 56.0,153.6 51.3,156.5 52.6,151.1 48.4,147.5 53.9,147.1" fill="#ffffff"/><polygon points="190.0,164.0 191.6,167.8 195.7,168.1 192.6,170.8 193.5,174.9 190.0,172.7 186.5,174.9 187.4,170.8 184.3,168.1 188.4,167.8" fill="#ffffff"/>
+    <path d="M104 172 q16 46 16 46 q0 0 16 -46Z" fill="#ffb800" stroke="#2a2440" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M112 172 q8 26 8 26 q0 0 8 -26Z" fill="#fff2b0"/>
+    <path d="M120 28 C150 56 156 110 148 172 H92 C84 110 90 56 120 28Z" fill="#ffffff" stroke="#2a2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M92 132 L66 166 L92 166Z M148 132 L174 166 L148 166Z" fill="#ff5a4e" stroke="#2a2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="120" cy="96" r="18" fill="#6fc3ff" stroke="#2a2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M104 50 C112 42 128 42 136 50" fill="none" stroke="#ff5a4e" stroke-width="10" stroke-linecap="round"/></g></svg>
