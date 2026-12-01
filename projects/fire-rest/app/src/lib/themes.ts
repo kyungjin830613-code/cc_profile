@@ -19,3 +19,9 @@ export const isUnlocked = (id: ThemeId, litDays: number) => litDays >= themeById
 export function nextTheme(litDays: number) {
   return THEMES.find((t) => litDays < t.need) ?? null;
 }
+
+/** 기록 화면 안내. 배경 이름 뒤 조사가 받침에 따라 틀리지 않게 '배경이'로 받는다('밤바다'이 → '밤바다' 배경이) */
+export function nextThemeLine(litDays: number): string {
+  const next = nextTheme(litDays);
+  return next ? `불 피운 날 ${next.need}일이면 '${next.label}' 배경이 열려요 (${litDays}/${next.need})` : '모든 배경이 열렸어요';
+}

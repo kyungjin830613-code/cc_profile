@@ -7,7 +7,7 @@ import { COMFORT_TITLE, pickComfort } from './lib/comforts';
 import { EMERGENCY, HOTLINES } from './lib/safety';
 import { MAX_WORRY, checkWorry, clampWorry, worryLength } from './lib/worry';
 import { IDLE, TIMER_MINUTES, remainText, timerDim, timerReducer, type TimerMinutes } from './lib/timer';
-import { THEMES, isUnlocked, nextTheme, type ThemeId } from './lib/themes';
+import { THEMES, isUnlocked, nextThemeLine, type ThemeId } from './lib/themes';
 import { WEEK_LABELS, dayOf, prettyDay } from './lib/dates';
 import { activeTheme, addBurn, addLog, addMinutes, dayLog, emptyData, litDayCount, restore, serialize, streak, totals, weekStamps, type Data } from './lib/store';
 import { icons, introArt, stampArt, themeArt } from './lib/art';
@@ -341,7 +341,9 @@ export default function App() {
   const burnAnother = () => {
     setRitual({ stage: 'idle' });
     setDraft('');
-    nav({ screen: 'fire', sheet: 'worry' }, true);
+    // 태우는 중에 '뒤로'를 눌러 의식 칸이 이미 빠졌으면 새로 쌓는다(덮어쓰면 '닫기'가 앱 밖으로 나간다)
+    const onSheetEntry = !!(window.history.state as NavState | null)?.sheet;
+    nav({ screen: 'fire', sheet: 'worry' }, onSheetEntry);
     setTimeout(() => inputRef.current?.focus(), 80);
   };
 
@@ -420,7 +422,6 @@ export default function App() {
   const st = streak(data, today);
   const tot = totals(data);
   const stamps = weekStamps(data, today);
-  const next = nextTheme(lit);
   const timerOn = timer.phase !== 'idle';
   const ritualOn = ritual.stage !== 'idle';
 
@@ -563,7 +564,7 @@ export default function App() {
                   className="worry-input"
                   value={draft}
                   rows={2}
-                  maxLength={MAX_WORRY + 10}
+                  maxLength={MAX_WORRY * 8}
                   placeholder="예) 내일 발표가 자꾸 신경 쓰여요"
                   aria-label="걱정 한 줄"
                   onChange={(e) => setDraft(clampWorry(e.target.value))}
@@ -604,7 +605,7 @@ export default function App() {
                       <Svg svg={icons.phone} size={22} />
                       <span>
                         <b>
-                          {h.name} {h.number}
+                          {h.name} <span className="nowrap">{h.number}</span>
                         </b>
                         <small>{h.note}</small>
                       </span>
@@ -750,7 +751,7 @@ export default function App() {
         <section className="card" aria-label="모닥불 배경">
           <div className="card-head">
             <h2>모닥불 배경</h2>
-            <small>{next ? `불 피운 날 ${next.need}일이면 '${next.label}'이 열려요 (${lit}/${next.need})` : '모든 배경이 열렸어요'}</small>
+            <small>{nextThemeLine(lit)}</small>
           </div>
           <div className="themes">
             {THEMES.map((t) => {

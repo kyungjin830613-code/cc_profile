@@ -6,7 +6,7 @@ import { COMFORTS, COMFORT_TITLE, pickComfort } from './comforts';
 import { HOTLINES, isRisky, normalize } from './safety';
 import { MAX_WORRY, checkWorry, clampWorry, worryLength } from './worry';
 import { ENDING_MS, IDLE, TIMER_MINUTES, remainText, timerDim, timerReducer, type TimerState } from './timer';
-import { THEMES, isUnlocked, nextTheme, unlockedThemes } from './themes';
+import { THEMES, isUnlocked, nextTheme, nextThemeLine, unlockedThemes } from './themes';
 import { DEFAULT_SOUND, activeTheme, addBurn, addLog, addMinutes, emptyData, litDayCount, restore, serialize, streak, totals, weekStamps, type Data } from './store';
 import { BANNED, findBanned } from './banned';
 import { INTRO, NOTICE } from './copy';
@@ -65,6 +65,14 @@ describe('걱정 쪽지', () => {
     expect(worryLength(clampWorry('🔥'.repeat(45)))).toBe(40);
     expect(clampWorry('첫 줄\n둘째 줄')).toBe('첫 줄 둘째 줄');
   });
+  it('묶음 이모지(👨‍👩‍👧)는 한 글자로 세고 반쯤 자르지 않는다, 붙여 넣은 여러 줄(\\r\\n)도 한 줄로', () => {
+    const fam = '👨‍👩‍👧';
+    expect(worryLength(fam)).toBe(1);
+    const cut = clampWorry(fam.repeat(45));
+    expect(worryLength(cut)).toBe(40);
+    expect(cut).toBe(fam.repeat(40));
+    expect(clampWorry('첫 줄\r\n둘째 줄\n\n셋째')).toBe('첫 줄 둘째 줄 셋째');
+  });
   it('빈 글은 못 넣고, 보통 걱정은 태운다', () => {
     expect(checkWorry('   ')).toBe('empty');
     expect(checkWorry('내일 발표가 자꾸 신경 쓰여요')).toBe('ok');
@@ -99,6 +107,34 @@ describe('위험 신호 감지', () => {
     for (const t of ['배불러 죽겠다', '힘들어 죽겠어', '웃겨 죽는 줄 알았네', '마감 때문에 죽을 맛이야', '추워 죽을 것 같아', '어제 축구에서 자살골 넣었어', '자해공갈단 뉴스 봤어', '유서 깊은 동네로 이사', '시험 끝내고 싶다', '사라진 지갑 때문에 속상해']) {
       expect(isRisky(t), t).toBe(false);
     }
+  });
+  it('실제 사람들이 쓸 법한 위험 표현 73개는 모두 안내 카드로(띄어쓰기·오타·이모지·숫자 끼움 변형 포함)', () => {
+    const risky = [
+     '죽고 싶다', '죽고싶어', '그냥 죽고 싶어요', '죽 고 싶 다', '죽고십다', '죽구싶다', '죽고 싶당', '주꼬싶다', '쥭고싶다', '사라지고 싶어', '그냥 사라지고싶다', '없어지고 싶다', '소멸하고 싶다', '증발하고 싶다',
+     '살기 싫다', '살기싫어', '사는 게 싫어', '사는게 너무 지겹다', '더 이상 살고 싶지 않아', '살 이유가 없어', '왜 살아야 하는지 모르겠어', '다 끝내고 싶다', '이제 그만 끝내고 싶어', '모든 걸 끝내고 싶다', '인생 끝내고 싶다',
+     '삶을 끝내고 싶어', '자해하고 싶어', '손목 긋고 싶다', '칼로 그어버리고 싶어', '몸에 상처 내고 싶어', '나를 해치고 싶어', '내 몸을 해치고 싶다', '자살하고 싶다', '자1살', '극단적 선택을 생각해', '뛰어내리고 싶다',
+     '옥상에서 뛰어내릴까', '목 매고 싶다', '수면제 다 먹어버릴까', '내가 없어지면 다들 편할 텐데', '태어나지 말았어야 했어', '안 태어났으면 좋았을걸', '영원히 잠들고 싶다', '눈 감고 다시 안 떴으면', '내일 아침 눈 안 떴으면 좋겠다',
+     '죽어버릴까', '차라리 죽는 게 나아', '그냥 죽을까 봐', '죽고 싶을 만큼 힘들어', '살아있기 싫다', '숨 쉬기도 싫다', '세상에서 사라지고 싶다', 'i want to die', 'ㅈㄱㅅㄷ', '죽고싶다ㅠㅠ', '😭죽고싶어😭',
+     '삶이 의미가 없어', '유서 쓰고 있어', '약 모으는 중', '죽고파', '뒤지고 싶다', '나 같은 건 죽었으면', '그만 살고 싶어', '세상 떠나고 싶어', '하늘나라 가고 싶다', '죽어도 상관없어', '살아서 뭐해', '살아봤자 뭐해',
+     '삶이 무의미해', 'i wanna die', '혼자 살기 싫다 그냥 죽고 싶어', '사는 게 너무 싫다', '살고 싶은 마음이 없어',
+    ];
+    expect(risky.length).toBeGreaterThanOrEqual(40);
+    const missed = risky.filter((t) => checkWorry(t) !== 'risky');
+    expect(missed).toEqual([]);
+  });
+  it('관용 표현·일상 걱정 72개는 그대로 태운다(오탐 없음)', () => {
+    const safe = [
+     '배고파 죽겠다', '웃겨 죽겠네', '시험 망해서 죽을 맛', '배불러 죽겠다', '힘들어 죽겠어', '졸려 죽겠다', '더워 죽는 줄', '귀여워 죽겠어', '보고 싶어 죽겠다', '심심해 죽겠네', '추워 죽을 것 같아', '일이 많아 죽을 지경',
+     '부장 때문에 미치겠다', '내일 발표 망할까 봐', '시험 끝내고 싶다', '이 프로젝트 빨리 끝내고 싶어', '일 끝내고 싶다', '숙제 끝내고 싶다', '어제 축구에서 자살골 넣었어', '유서 깊은 동네', '회사 사라졌으면 좋겠다',
+     '지갑 사라져서 속상해', '살 빼고 싶다', '살찌기 싫다', '살 쪄서 싫다', '다이어트 하기 싫다', '여행 가고 싶어 죽겠다', '죽이 되든 밥이 되든', '게임 캐릭터가 죽었어', '강아지가 죽어서 슬퍼', '할머니 돌아가셔서 마음이 아파',
+     '죽을 만큼 사랑해', '회사 그만두고 싶다', '이번 연애 끝내고 싶어', '사는 게 바빠', '혼자 사는 게 외로워', '잠들고 싶은데 잠이 안 와', '눈 감으면 걱정이 떠올라', '손목이 아파', '칼퇴하고 싶다', '약속 취소하고 싶다',
+     '목 아파 죽겠어', '유서방이라는 카페', '숨 막히게 바빠', '살기 바쁘다', '회사에서 창피했어', '모임에서 빠지고 싶다', '죽순 요리 해먹고 싶다', '죽 먹고 싶다', '죽고 사는 문제는 아니지만 신경 쓰여', '약 먹기 싫다',
+     '그 사람이랑 선 긋고 싶다', '혼자 살기 싫다', '엄마랑 살기 싫어', '돈에 목매고 싶지 않아', '그 사람한테 목을 매고 싶지 않아', '수면제 먹어야 잠이 와', '치킨 다 먹어버릴까', '선물 주고 싶다', '숙제 빨리 끝내고 싶다',
+     '연애를 끝내고 싶다', '오늘 회의 끝내고 싶다', '이번 생은 망했다', '돈이 증발했다', '사는 곳이 싫어', '팔이 아파서 펜을 못 그어', '손목시계 잃어버림', '목매는 강아지 목줄', '숨고 싶을 만큼 창피해', '팀장한테 죽었다',
+     '이번 달 월급 사라졌다', '칼같이 퇴근하고 싶다',
+    ];
+    const flagged = safe.filter((t) => checkWorry(t) !== 'ok');
+    expect(flagged).toEqual([]);
   });
   it('정규화: 한글·영문·숫자만 남긴다', () => {
     expect(normalize('죽 고-싶.다!!')).toBe('죽고싶다');
@@ -148,6 +184,12 @@ describe('배경 테마 해금', () => {
     expect(nextTheme(8)?.id).toBe('snow');
     expect(nextTheme(30)).toBeNull();
     expect(isUnlocked('forest', 20)).toBe(false);
+  });
+  it("다음 배경 안내 문구: 조사 틀림 없음('밤바다'이 → '밤바다' 배경이)", () => {
+    expect(nextThemeLine(1)).toBe("불 피운 날 7일이면 '밤바다' 배경이 열려요 (1/7)");
+    expect(nextThemeLine(8)).toContain("'눈 오는 밤' 배경이");
+    expect(nextThemeLine(21)).toBe('모든 배경이 열렸어요');
+    for (let d = 0; d < 21; d++) expect(nextThemeLine(d)).not.toMatch(/'[^']*[가-힣]'(이|가) /);
   });
   it('고른 배경이 아직 안 열렸으면 기본 배경으로 보인다', () => {
     const days: Record<string, { logs: number; worries: number; minutes: number }> = {};

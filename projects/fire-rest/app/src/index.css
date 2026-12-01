@@ -117,6 +117,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visib
 .hotline span { display: grid; gap: 2px; }
 .hotline b { font-size: 1.0625rem; }
 .hotline small { font-size: 0.8125rem; color: var(--sub2); }
+.hotline span.nowrap { display: inline; white-space: nowrap; }
 .minutes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .min-btn { min-height: 56px; border-radius: 16px; border: 0; background: var(--chip); color: var(--ink); font-size: 1.0625rem; font-weight: 700; cursor: pointer; }
 .min-btn.on { background-color: var(--warm); color: #fff; }

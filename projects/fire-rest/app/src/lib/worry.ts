@@ -3,12 +3,19 @@ import { isRisky } from './safety';
 
 export const MAX_WORRY = 40;
 
-/** 글자 수(한글·이모지 한 글자 = 1) */
-export const worryLength = (text: string) => Array.from(text).length;
+/** 눈에 보이는 글자 단위로 나눈다(👨‍👩‍👧 같은 묶음 이모지도 한 글자). Segmenter가 없으면 유니코드 글자 단위로 */
+function chars(text: string): string[] {
+  const Seg = (Intl as unknown as { Segmenter?: new (l?: string, o?: { granularity: 'grapheme' }) => { segment: (s: string) => Iterable<{ segment: string }> } }).Segmenter;
+  if (Seg) return Array.from(new Seg('ko', { granularity: 'grapheme' }).segment(text), (s) => s.segment);
+  return Array.from(text);
+}
 
-/** 40자를 넘으면 자르고, 줄바꿈은 띄어쓰기로(한 줄 쪽지) */
+/** 글자 수(한글·이모지 한 글자 = 1) */
+export const worryLength = (text: string) => chars(text).length;
+
+/** 40자를 넘으면 자르고(묶음 이모지를 반쯤 자르지 않는다), 줄바꿈은 띄어쓰기로(한 줄 쪽지) */
 export function clampWorry(text: string): string {
-  return Array.from(text.replace(/[\r\n]+/g, ' ')).slice(0, MAX_WORRY).join('');
+  return chars(text.replace(/[\r\n]+/g, ' ')).slice(0, MAX_WORRY).join('');
 }
 
 export type WorryCheck = 'empty' | 'risky' | 'ok';
