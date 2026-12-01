@@ -13,6 +13,7 @@ import { iconSvg, pawSvg, petSvg, type Mood } from './lib/art';
 import { NOTICE } from './lib/banned';
 import { appLink, haptic, inToss, loadItem, saveItem, shareCard } from './lib/toss';
 import { drawWeekCard } from './lib/shareImage';
+import { useBackNav } from './lib/backNav';
 
 const STORE_KEY = 'petlog.v1';
 type Tab = 'today' | 'pet' | 'plan' | 'week';
@@ -130,7 +131,13 @@ export default function App() {
       setLoaded(true);
     });
     const t = setInterval(() => setNow(new Date()), 30_000);
-    return () => clearInterval(t);
+    // 밤새 켜 두었다 돌아와도 바로 오늘 날짜 칸으로(어제 칸에 체크하지 않게)
+    const vis = () => document.visibilityState === 'visible' && setNow(new Date());
+    document.addEventListener('visibilitychange', vis);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', vis);
+    };
   }, []);
   useEffect(() => {
     if (loaded) saveItem(STORE_KEY, JSON.stringify(data));
@@ -171,6 +178,14 @@ export default function App() {
     if (data.pets.length) go('today');
     else openRegister(null, 'today');
   };
+
+  // 휴대폰 뒤로 가기: 등록·관리는 온 화면으로, 다른 탭은 '오늘'로
+  const isSub = loaded && screen !== 'today' && !(screen === 'intro' && !data.onboarded) && !(screen === 'register' && data.pets.length === 0);
+  useBackNav(isSub, () => {
+    const to: Screen = screen === 'register' ? back : screen === 'settings' ? 'pet' : 'today';
+    go(to);
+    return to !== 'today';
+  });
 
   // ── 오늘 체크 ──
   const celebrate = (item: string, next: Data) => {
@@ -895,7 +910,7 @@ export default function App() {
           <PetArt pet={pet} px={104} mood={done ? 'happy' : 'calm'} wag={wag} />
           <div className="hero-main">
             <b>{pet.name}</b>
-            <small>{`${ageText(monthsBetween(pet.birth, today))}${human !== null ? ` · 사람 나이 약 ${human}세` : ''}`}</small>
+            <small>{`${ageText(monthsBetween(pet.birth, today))}${human !== null ? ` · 사람 나이 약 ${human}세(참고용)` : ''}`}</small>
             <small>{`함께한 지 ${togetherDays(pet.since, today).toLocaleString('ko-KR')}일째`}</small>
             <div className="prog" aria-label={`기본 챙김 ${coreDone} / ${core.length}`}>
               {core.map((i) => (

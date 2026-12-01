@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ageTable, ageText, birthFromAge, birthdayIn, ddayText, humanAge, monthsBetween, nextBirthday, nextMilestone, togetherDays } from './age';
+import { AGE_NOTE, SIZE_HINT, ageTable, ageText, birthFromAge, birthdayIn, ddayText, humanAge, monthsBetween, nextBirthday, nextMilestone, togetherDays } from './age';
 import { addDays, weekOf } from './date';
 import {
   MAX_PETS, addEntry, addEvent, addFamily, addPet, currentPet, emptyData, entriesOf, eventRows, isDone, itemsFor, removeEntry, removePet, restore, setWeight, streak, summarize, switchPet,
@@ -278,7 +278,9 @@ describe('저장 복원', () => {
     expect(odd.logs.a['2026-11-30'].map((e) => e.item)).toEqual(['meal']);
     expect(odd.events.map((e) => e.title)).toEqual(['병원 예약']);
     expect(odd.weights.a).toEqual({ '2026-11-30': 4.1 });
-    expect(odd.cardName).toBe(true);
+    expect(odd.cardName).toBe(false); // 값이 없으면 이름은 가림
+    expect(restore(JSON.stringify({ ...JSON.parse(JSON.stringify(emptyData())), cardName: true })).cardName).toBe(true);
+    expect(emptyData().cardName).toBe(false);
   });
 });
 
@@ -298,5 +300,28 @@ describe('검수 금지어', () => {
     expect(findBanned(NOTICE)).toEqual([]);
     expect(NOTICE).toBe('건강 문제는 수의사와 상담하세요. 이 앱은 의료 서비스가 아닙니다.');
     expect(readFileSync(join(src, 'App.tsx'), 'utf8')).toContain('{NOTICE}');
+  });
+});
+
+describe('사람 나이 환산 안내(출처 기준)', () => {
+  it('참고용·공식 기준 아님을 분명히 말하고 금지어가 없음', () => {
+    expect(AGE_NOTE).toContain('참고용');
+    expect(AGE_NOTE).toContain('공식 기준이 아니');
+    expect(findBanned(AGE_NOTE)).toEqual([]);
+  });
+  it('크기 구분 kg은 미국 기준 20lb·50lb(약 9kg·23kg)와 맞음', () => {
+    expect(SIZE_HINT.small).toContain('9kg');
+    expect(SIZE_HINT.medium).toContain('9~23kg');
+    expect(SIZE_HINT.large).toContain('23kg');
+  });
+  it('AVMA·AKC 대략 계산법: 첫해 15, 둘째 해 24, 중형은 그 뒤 해마다 +5', () => {
+    for (const size of ['small', 'medium', 'large'] as const) {
+      expect(humanAge('dog', size, 12)).toBe(15);
+      expect(humanAge('dog', size, 24)).toBe(24);
+    }
+    expect(humanAge('dog', 'medium', 36)).toBe(29);
+    expect(humanAge('dog', 'medium', 60)).toBe(39);
+    // 고양이: 1살 15, 2살 24, 3살 28, 4살 32(International Cat Care·AAHA 표와 같은 값)
+    expect([12, 24, 36, 48].map((m) => humanAge('cat', undefined, m))).toEqual([15, 24, 28, 32]);
   });
 });

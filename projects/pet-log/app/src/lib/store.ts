@@ -35,10 +35,10 @@ export type Data = {
   logs: Record<string, Record<string, Entry[]>>; // petId → day → 기록
   events: PetEvent[];
   weights: Record<string, Record<string, number>>; // petId → day → kg
-  cardName: boolean; // 공유 카드에 이름 보이기
+  cardName: boolean; // 공유 카드에 이름 보이기(기본은 가림, 사용자가 켜야 보임)
 };
 
-export const emptyData = (): Data => ({ v: 1, onboarded: false, pets: [], current: '', family: [], by: '', logs: {}, events: [], weights: {}, cardName: true });
+export const emptyData = (): Data => ({ v: 1, onboarded: false, pets: [], current: '', family: [], by: '', logs: {}, events: [], weights: {}, cardName: false });
 
 // ── 체크 항목 ──
 export type ItemType = 'count' | 'toggle' | 'minutes';
@@ -263,7 +263,7 @@ export function restore(raw: string | null): Data {
     const o = JSON.parse(raw);
     if (!o || typeof o !== 'object' || Array.isArray(o)) return d;
     d.onboarded = o.onboarded === true;
-    d.cardName = o.cardName !== false;
+    d.cardName = o.cardName === true;
     if (Array.isArray(o.family)) for (const f of o.family) if (typeof f === 'string') Object.assign(d, addFamily(d, f));
     d.by = typeof o.by === 'string' && d.family.includes(o.by) ? o.by : '';
     if (Array.isArray(o.pets)) {

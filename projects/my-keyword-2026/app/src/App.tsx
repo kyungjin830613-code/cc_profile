@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Button, ColorSchemeArea, ListHeader, ListRow, Paragraph, ProgressBar, TextField, useAppearance } from '@toss/tds-mobile';
 import { KEYWORDS, QUESTIONS } from './lib/keywords';
 import { artSvg, lockSvg, svgUri } from './lib/art';
-import { Q_COUNT, addFriend, countdown, dayOf, decodeCode, emptyData, encodeCode, finish, isUnlocked, normalizeCode, pairOf, removeFriend, restore, resultOf, type Data } from './lib/quiz';
+import { Q_COUNT, addFriend, countdown, dayOf, decodeCode, emptyData, encodeCode, finish, friendCodeError, isUnlocked, normalizeCode, pairOf, removeFriend, restore, resultOf, type Data } from './lib/quiz';
+import { useBackNav } from './lib/backNav';
 import { appLink, haptic, inToss, loadItem, saveItem, shareCard, shareText } from './lib/toss';
 import { drawShareCard } from './lib/shareImage';
 
@@ -69,8 +70,12 @@ export default function App() {
       setLoaded(true);
     });
     const t = setInterval(() => setNow(new Date()), 30_000);
+    // 백그라운드에 있다 돌아오면 바로 시각을 맞춘다(1월 1일 잠금·D-day)
+    const vis = () => document.visibilityState === 'visible' && setNow(new Date());
+    document.addEventListener('visibilitychange', vis);
     return () => {
       clearInterval(t);
+      document.removeEventListener('visibilitychange', vis);
       window.clearTimeout(timer.current);
     };
   }, []);
@@ -88,10 +93,11 @@ export default function App() {
   const myCode = useMemo(() => (data.answers ? encodeCode(data.answers) : ''), [data.answers]);
   const unlocked = isUnlocked(now);
   const cd = countdown(now);
-  const linkPending = !!linkFriend && !data.friends.some((f) => f.code === linkFriend);
+  const linkPending = !!linkFriend && linkFriend !== myCode && !data.friends.some((f) => f.code === linkFriend);
 
   const go = (s: Screen) => {
     setStatus('');
+    setCodeError('');
     setShareImg('');
     setScreen(s);
   };
@@ -137,10 +143,28 @@ export default function App() {
     else setQ(q - 1);
   };
 
+  // 휴대폰 뒤로 가기: 질문 중이면 이전 질문, 다른 화면이면 첫 화면(결과)으로
+  const home: Screen = data.answers ? 'result' : 'start';
+  const isSub = loaded && screen !== 'start' && screen !== 'result' && !(screen === 'intro' && !data.onboarded);
+  useBackNav(isSub, () => {
+    if (screen === 'analyzing') return true;
+    if (screen === 'quiz') {
+      window.clearTimeout(timer.current);
+      setPickLock(false);
+      if (q > 0) {
+        setQ(q - 1);
+        return true;
+      }
+    }
+    go(home);
+    return false;
+  });
+
   const compare = () => {
     const c = normalizeCode(codeInput);
-    if (!decodeCode(c)) {
-      setCodeError('코드를 다시 확인해 주세요. 영어와 숫자 6자리예요.');
+    const err = friendCodeError(c, myCode);
+    if (err) {
+      setCodeError(err);
       return;
     }
     haptic('success');
@@ -469,7 +493,7 @@ export default function App() {
         <div className="head">
           <h1>2027 다짐 카드</h1>
           <Paragraph.Text typography="t6" color="var(--sub)">
-            {unlocked ? '새해 복 많이 받으세요! 내 키워드에 맞춘 다짐이에요' : '2027년 1월 1일에 열려요'}
+            {unlocked ? (now.getMonth() === 0 ? '새해 복 많이 받으세요! 내 키워드에 맞춘 다짐이에요' : '내 키워드에 맞춘 2027년 다짐이에요') : '2027년 1월 1일에 열려요'}
           </Paragraph.Text>
         </div>
         {k === null ? (
@@ -544,7 +568,7 @@ export default function App() {
         )}
         <ul className="list">
           <ListRow onClick={() => go('friends')} right={<span className="chev" aria-hidden>›</span>} left={<span className="row-emoji">👯</span>} contents={<ListRow.Texts type="2RowTypeA" top="친구 결과 모음" bottom={data.friends.length ? `${data.friends.length}명과 궁합을 봤어요` : '코드를 주고받아 궁합을 봐요'} />} />
-          <ListRow onClick={() => go('resolution')} right={<span className="chev" aria-hidden>›</span>} left={<span className="row-emoji">🔒</span>} contents={<ListRow.Texts type="2RowTypeA" top="2027 다짐 카드" bottom={unlocked ? '지금 열 수 있어요' : `1월 1일에 열려요 · D-${cd.dday}`} />} />
+          <ListRow onClick={() => go('resolution')} right={<span className="chev" aria-hidden>›</span>} left={<span className="row-emoji">{unlocked ? '🔓' : '🔒'}</span>} contents={<ListRow.Texts type="2RowTypeA" top="2027 다짐 카드" bottom={unlocked ? '지금 열 수 있어요' : `1월 1일에 열려요 · D-${cd.dday}`} />} />
         </ul>
         {foot}
       </div>

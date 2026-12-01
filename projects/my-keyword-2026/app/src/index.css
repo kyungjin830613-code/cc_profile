@@ -1,6 +1,6 @@
 @import '../../../_shared/tds-base.css';
 /* 2026 나의 키워드: 코랄·남색·노랑의 연말 느낌. 다크모드는 [data-theme='dark']로 바꾼다 */
-:root { --bg: #fff7f2; --card: #ffffff; --ink: #191f28; --sub: #8b95a1; --sub2: #4e5968; --line: #e5e8eb; --coral: #f0532f; --coral-weak: #ffece5; --navy: #22306a; --opt: #ffffff; --opt-line: #f1e4dc; color-scheme: light; }
+:root { --bg: #fff7f2; --card: #ffffff; --ink: #191f28; --sub: #646e7a; --sub2: #4e5968; --line: #e5e8eb; --coral: #f0532f; --coral-weak: #ffece5; --navy: #22306a; --opt: #ffffff; --opt-line: #f1e4dc; color-scheme: light; }
 :root[data-theme='dark'] { --bg: #10142b; --card: #1b2142; --ink: #f2f3fa; --sub: #9aa0c0; --sub2: #c9cde6; --line: #2d3561; --coral: #ff8566; --coral-weak: #3a2a3a; --navy: #c9d3ff; --opt: #1b2142; --opt-line: #2d3561; --red: #ff6b78; color-scheme: dark; }
 html, body { background: var(--bg); }
 body { color: var(--ink); }
@@ -115,3 +115,7 @@ button:focus-visible { outline: 3px solid #f0532f66; outline-offset: 2px; }
   @keyframes bob { 50% { translate: 0 -6px; } }
   @keyframes flash { 50% { opacity: 0.35; transform: scale(0.9); } }
 }
+
+/* 출시 전 점검: 누르는 곳은 최소 44px */
+.tds-mobile-button { min-height: 44px; }
+:root[data-theme='dark'] .strengths b { color: #10142b; }

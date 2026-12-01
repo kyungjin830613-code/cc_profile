@@ -1,6 +1,6 @@
 @import '../../../_shared/tds-base.css';
 /* 오늘의 타로 한 장: 보라·남색·금색. 다크모드는 [data-theme='dark']로 바꾼다 */
-:root { --bg: #f4f1fb; --card: #ffffff; --ink: #191f28; --sub: #8b95a1; --sub2: #4e5968; --line: #e5e8eb; --violet: #6b4fc8; --violet-weak: #efeafd; --gold: #b8860b; --stamp: #6b4fc8; --stamp-ink: #fff4d6; color-scheme: light; }
+:root { --bg: #f4f1fb; --card: #ffffff; --ink: #191f28; --sub: #646e7a; --sub2: #4e5968; --line: #e5e8eb; --violet: #6b4fc8; --violet-weak: #efeafd; --gold: #b8860b; --stamp: #6b4fc8; --stamp-ink: #fff4d6; color-scheme: light; }
 :root[data-theme='dark'] { --bg: #0f0c24; --card: #1c1838; --ink: #f1eefc; --sub: #9a94b8; --sub2: #c8c2e0; --line: #2e2950; --violet: #b9a6ff; --violet-weak: #2a2350; --gold: #f2c14e; --stamp: #f2c14e; --stamp-ink: #1c1838; --red: #ff6b78; color-scheme: dark; }
 html, body { background: var(--bg); }
 body { color: var(--ink); }
@@ -106,3 +106,6 @@ button:focus-visible { outline: 3px solid #6b4fc866; outline-offset: 2px; }
 .chev { font-size: 22px; color: var(--sub); padding-right: 4px; }
 .streak-num { display: grid; gap: 2px; }
 .kw { font-size: 14px; font-weight: 600; color: #e6ddff; background: #ffffff1f; padding: 4px 12px; border-radius: 999px; }
+
+/* 출시 전 점검: 누르는 곳은 최소 44px */
+.tds-mobile-button { min-height: 44px; }

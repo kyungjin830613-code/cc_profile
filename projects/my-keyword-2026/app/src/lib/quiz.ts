@@ -71,6 +71,14 @@ export function decodeCode(raw: string): Decoded | null {
   return { answers, keyword };
 }
 
+/** 친구 코드 입력 확인. 문제 없으면 '' */
+export function friendCodeError(raw: string, myCode: string): string {
+  const c = normalizeCode(raw);
+  if (!decodeCode(c)) return '코드를 다시 확인해 주세요. 영어와 숫자 6자리예요.';
+  if (myCode && c === normalizeCode(myCode)) return '내 코드예요. 친구에게 받은 코드를 넣어 주세요.';
+  return '';
+}
+
 // ── 궁합(16 x 16, 전부 긍정) ─────────────────────────────────
 /** 받침 여부로 조사 고르기 */
 export function josa(word: string, withFinal: string, without: string): string {

@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Badge, Button, ColorSchemeArea, ListHeader, ListRow, Paragraph, ProgressBar, useAppearance } from '@toss/tds-mobile';
 import { CARDS, CARD_COUNT, TOPICS, TOPIC_LABEL, type Topic } from './lib/cards';
 import { backSvg, cardSvg, svgUri } from './lib/art';
 import { addDays, badges, cardFor, collection, dayOf, draw, emptyData, isEvening, last7, newSalt, prettyDay, restore, setCheck, streak, type Check, type Data } from './lib/tarot';
 import { appLink, haptic, inToss, loadItem, saveItem, shareCard } from './lib/toss';
 import { drawShareCard } from './lib/shareImage';
+import { useBackNav } from './lib/backNav';
 
 const STORE_KEY = 'tarot.v1';
 type Screen = 'intro' | 'home' | 'pick' | 'result' | 'book';
@@ -74,6 +75,8 @@ export default function App() {
   const [status, setStatus] = useState('');
   const [shareImg, setShareImg] = useState('');
   const [busy, setBusy] = useState(false);
+  const timers = useRef<number[]>([]);
+  const detailRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     loadItem(STORE_KEY).then((raw) => {
@@ -83,7 +86,14 @@ export default function App() {
       setLoaded(true);
     });
     const t = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(t);
+    // 밤새 켜 두었다가 돌아와도 바로 오늘 날짜로(어제 날짜에 카드를 뽑지 않게)
+    const vis = () => document.visibilityState === 'visible' && setNow(new Date());
+    document.addEventListener('visibilitychange', vis);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', vis);
+      timers.current.forEach((x) => window.clearTimeout(x));
+    };
   }, []);
   useEffect(() => {
     if (loaded) saveItem(STORE_KEY, JSON.stringify(data));
@@ -107,6 +117,8 @@ export default function App() {
   const evening = isEvening(now);
 
   const go = (s: Screen) => {
+    timers.current.forEach((x) => window.clearTimeout(x));
+    timers.current = [];
     setStatus('');
     setShareImg('');
     setScreen(s);
@@ -127,12 +139,27 @@ export default function App() {
   const pick = (slot: number) => {
     if (flipped !== null) return;
     haptic('softMedium');
+    const at = new Date();
+    setNow(at);
     setFlipped(slot);
-    setData((d) => draw(d, today, topic, slot));
+    setData((d) => draw(d, dayOf(at), topic, slot));
     setStampNew(true);
-    window.setTimeout(() => haptic('success'), 650);
-    window.setTimeout(() => go('result'), 1500);
+    timers.current.push(
+      window.setTimeout(() => haptic('success'), 650),
+      window.setTimeout(() => go('result'), 1500),
+    );
   };
+
+  // 휴대폰 뒤로 가기: 안쪽 화면이면 처음 화면으로(카드를 뒤집는 중이면 결과로)
+  const isSub = loaded && screen !== 'home' && !(screen === 'intro' && !data.onboarded);
+  useBackNav(isSub, () => {
+    if (screen === 'pick' && flipped !== null) {
+      go('result');
+      return true;
+    }
+    go('home');
+    return false;
+  });
 
   const check = (day: string, c: Check) => {
     haptic('tickWeak');
@@ -309,7 +336,7 @@ export default function App() {
           </div>
         )}
         {d && (
-          <section className="card detail">
+          <section className="card detail" ref={detailRef}>
             <img src={FRONT[d.id]} alt={d.name} />
             <div>
               <h2>{d.name}</h2>
@@ -325,7 +352,7 @@ export default function App() {
             const has = got.includes(c.id);
             return (
               <li key={c.id}>
-                <button type="button" className={`cell ${has ? 'has' : 'sil'} ${detail === c.id ? 'sel' : ''}`} disabled={!has} onClick={() => setDetail(c.id)} aria-label={has ? c.name : '아직 못 뽑은 카드'}>
+                <button type="button" className={`cell ${has ? 'has' : 'sil'} ${detail === c.id ? 'sel' : ''}`} disabled={!has} onClick={() => (setDetail(c.id), window.requestAnimationFrame(() => detailRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })))} aria-label={has ? c.name : '아직 못 뽑은 카드'}>
                   <img src={FRONT[c.id]} alt="" />
                   {!has && (
                     <span className="q" aria-hidden>

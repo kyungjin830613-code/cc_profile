@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { KEYWORDS, PAIR_TITLES, QUESTIONS } from './keywords';
 import { artSvg, lockSvg } from './art';
-import { CODE_CHARS, addFriend, countdown, decodeCode, distance, emptyData, encodeCode, finish, isUnlocked, josa, myKeyword, normalizeCode, pairOf, removeFriend, restore, resultOf } from './quiz';
+import { CODE_CHARS, addFriend, countdown, dayOf, decodeCode, distance, emptyData, encodeCode, finish, friendCodeError, isUnlocked, josa, myKeyword, normalizeCode, pairOf, removeFriend, restore, resultOf } from './quiz';
 
 /** 4^8 = 65,536가지 모든 답 조합 */
 function* allAnswers(): Generator<number[]> {
@@ -161,6 +161,74 @@ describe('2027 다짐 카드 잠금', () => {
     const c = countdown(new Date(2026, 11, 31, 22, 30));
     expect([c.days, c.hours, c.minutes]).toEqual([0, 1, 30]);
     expect(countdown(new Date(2027, 0, 2)).dday).toBe(0);
+  });
+});
+
+describe('날짜 경계(12월 출시)', () => {
+  it('12월 1일 0시: D-31, 정확히 31일 남음', () => {
+    const c = countdown(new Date(2026, 11, 1, 0, 0, 0));
+    expect(c.dday).toBe(31);
+    expect([c.days, c.hours, c.minutes]).toEqual([31, 0, 0]);
+  });
+  it('12월 내내 D-day는 하루에 1씩 줄고 0이 되지 않음', () => {
+    for (let d = 1; d <= 31; d++) {
+      for (const [h, m] of [[0, 0], [12, 0], [23, 59]]) {
+        const now = new Date(2026, 11, d, h, m);
+        expect(countdown(now).dday, `12/${d} ${h}:${m}`).toBe(32 - d);
+        expect(isUnlocked(now)).toBe(false);
+      }
+    }
+  });
+  it('12월 31일 23:59:59.5에도 잠겨 있고 남은 시간은 0분이 아니라 1분', () => {
+    const now = new Date(2026, 11, 31, 23, 59, 59, 500);
+    expect(isUnlocked(now)).toBe(false);
+    const c = countdown(now);
+    expect([c.dday, c.days, c.hours, c.minutes]).toEqual([1, 0, 0, 1]);
+  });
+  it('1월 1일 0시 0분 0초 정각에 열리고, 그 뒤로는 계속 열림(남은 시간 0)', () => {
+    const at = new Date(2027, 0, 1, 0, 0, 0, 0);
+    expect(isUnlocked(new Date(at.getTime() - 1))).toBe(false);
+    expect(isUnlocked(at)).toBe(true);
+    const c = countdown(at);
+    expect([c.dday, c.days, c.hours, c.minutes]).toEqual([0, 0, 0, 0]);
+    for (const t of [new Date(2027, 0, 1, 9), new Date(2027, 11, 31, 23, 59), new Date(2028, 1, 29)]) {
+      expect(isUnlocked(t)).toBe(true);
+      expect(countdown(t).dday).toBe(0);
+    }
+  });
+  it('11월에 미리 해도 D-day가 맞음(11월 1일 = D-61)', () => {
+    expect(countdown(new Date(2026, 10, 1, 8)).dday).toBe(61);
+    expect(countdown(new Date(2026, 0, 1)).dday).toBe(365);
+  });
+  it('남은 시간 합이 실제 남은 분과 같음(12월 아무 시각)', () => {
+    for (const now of [new Date(2026, 11, 5, 20, 10), new Date(2026, 11, 24, 7, 3, 20), new Date(2026, 11, 31, 0, 0, 1)]) {
+      const c = countdown(now);
+      const mins = Math.ceil((new Date(2027, 0, 1).getTime() - now.getTime()) / 60000);
+      expect(c.days * 1440 + c.hours * 60 + c.minutes).toBe(mins);
+      expect(c.hours).toBeLessThan(24);
+      expect(c.minutes).toBeLessThan(60);
+    }
+  });
+  it('기록 날짜는 기기 날짜 기준 YYYY-MM-DD(연말·연초)', () => {
+    expect(dayOf(new Date(2026, 11, 31, 23, 59))).toBe('2026-12-31');
+    expect(dayOf(new Date(2027, 0, 1, 0, 0))).toBe('2027-01-01');
+  });
+});
+
+describe('친구 코드 입력 확인', () => {
+  const mine = encodeCode([0, 1, 2, 3, 0, 1, 2, 3]);
+  const friend = encodeCode([3, 3, 3, 3, 3, 3, 3, 3]);
+  it('올바른 친구 코드는 통과(소문자·하이픈도)', () => {
+    expect(friendCodeError(friend, mine)).toBe('');
+    expect(friendCodeError(`${friend.slice(0, 3).toLowerCase()}-${friend.slice(3)}`, mine)).toBe('');
+  });
+  it('내 코드를 넣으면 안내', () => {
+    expect(friendCodeError(mine, mine)).toContain('내 코드');
+    expect(friendCodeError(mine.toLowerCase(), mine)).toContain('내 코드');
+  });
+  it('잘못된 코드는 다시 확인 안내', () => {
+    expect(friendCodeError('ZZZZZZ', mine)).toContain('다시 확인');
+    expect(friendCodeError('', mine)).toContain('다시 확인');
   });
 });
 

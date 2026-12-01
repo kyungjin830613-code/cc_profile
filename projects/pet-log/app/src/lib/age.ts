@@ -1,4 +1,5 @@
-// 사람 나이로 환산(참고용). 널리 알려진 대략 기준만 쓴다. 출처는 PRD.md에 적었다.
+// 사람 나이로 환산(참고용). 널리 알려진 대략 기준만 쓴다. 출처와 확인 결과는 PRD.md에 적었다.
+// 크기 구분은 미국 기준(소형 20lb 이하·중형 21~50lb·대형 50lb 초과)을 kg으로 바꾼 값.
 // - 강아지: 첫 1년 = 사람 15세, 2년 = 24세, 그 뒤 1년마다 소형 +4세, 중형 +5세, 대형 +6세
 // - 고양이: 첫 1년 = 사람 15세, 2년 = 24세, 그 뒤 1년마다 +4세
 // - 그 밖의 동물: 널리 쓰는 기준이 없어 환산하지 않는다.
@@ -9,8 +10,8 @@ export type Size = 'small' | 'medium' | 'large';
 
 export const KIND_LABEL: Record<Kind, string> = { dog: '강아지', cat: '고양이', other: '기타' };
 export const SIZE_LABEL: Record<Size, string> = { small: '소형', medium: '중형', large: '대형' };
-export const SIZE_HINT: Record<Size, string> = { small: '다 자라서 10kg 아래', medium: '10~25kg 정도', large: '25kg 넘게' };
-export const AGE_NOTE = '널리 알려진 대략 기준으로 계산한 참고용 숫자예요. 아이마다 달라요.';
+export const SIZE_HINT: Record<Size, string> = { small: '다 자라서 9kg 이하', medium: '9~23kg 정도', large: '23kg 넘게' };
+export const AGE_NOTE = '공식 기준이 아니라 널리 알려진 대략 계산법(첫해 15세, 둘째 해 24세, 그 뒤 해마다 4~6세)으로 낸 참고용 숫자예요. 견종·아이마다 달라요.';
 
 /** 연도별 더하는 사람 나이(3년째부터) */
 export function perYear(kind: Kind, size: Size = 'medium'): number | null {

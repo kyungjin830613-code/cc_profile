@@ -147,3 +147,31 @@ describe('저녁 체크와 저장', () => {
     expect(prettyDay('2026-11-30')).toBe('11월 30일 월요일');
   });
 });
+
+describe('연말·연초 날짜 경계', () => {
+  it('12월 31일 → 1월 1일 연속 출석이 이어지고, 하루 빠지면 끊김', () => {
+    const days = ['2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01'];
+    expect(streak(days, '2027-01-01')).toBe(4);
+    expect(streak(days, '2027-01-02')).toBe(4); // 오늘 아직 안 뽑음 → 어제까지
+    expect(streak(days, '2027-01-03')).toBe(0);
+    expect(bestStreak([...days, '2027-01-03'])).toBe(4);
+  });
+  it('최근 7일 도장이 해를 넘어가도 순서대로', () => {
+    expect(last7(['2026-12-31'], '2027-01-02').map((w) => w.day)).toEqual(['2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02']);
+    expect(last7(['2026-12-31'], '2027-01-02')[4].done).toBe(true);
+  });
+  it('날짜 더하기: 연말·윤년', () => {
+    expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
+    expect(addDays('2027-01-01', -1)).toBe('2026-12-31');
+    expect(addDays('2028-02-28', 1)).toBe('2028-02-29');
+    expect(prettyDay('2027-01-01')).toBe('1월 1일 금요일');
+  });
+  it('자정 직전·직후는 다른 날로 기록(하루 한 장이 날짜별)', () => {
+    let d = emptyData('s');
+    d = draw(d, dayOf(new Date(2026, 11, 31, 23, 59, 59)), 'love', 0);
+    d = draw(d, dayOf(new Date(2027, 0, 1, 0, 0, 1)), 'work', 2);
+    expect(Object.keys(d.draws).sort()).toEqual(['2026-12-31', '2027-01-01']);
+    expect(isEvening(new Date(2026, 11, 31, 17, 59))).toBe(false);
+    expect(isEvening(new Date(2026, 11, 31, 18, 0))).toBe(true);
+  });
+});
