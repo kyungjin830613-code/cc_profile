@@ -36,12 +36,15 @@ export function ddays(ms: number): { christmas: number; newyear: number } {
   return { christmas: xmas - today, newyear: ny - today };
 }
 
-/** 처음 화면 배지 문구. 당일에는 인사, 아니면 D-n(가까운 날 먼저) */
+/** 배지를 보여 줄 기간(이보다 멀면 'D-344' 같은 철 지난 배지는 숨긴다) */
+export const BADGE_DAYS = 60;
+
+/** 처음 화면 배지 문구. 당일에는 인사, 아니면 D-n(가까운 날 먼저). 60일보다 먼 날은 뺀다 */
 export function badges(ms: number): { id: 'christmas' | 'newyear'; text: string; today: boolean }[] {
   const { christmas, newyear } = ddays(ms);
   const a = { id: 'christmas' as const, text: christmas === 0 ? '오늘은 크리스마스' : `크리스마스 D-${christmas}`, today: christmas === 0, n: christmas };
   const b = { id: 'newyear' as const, text: newyear === 0 ? '오늘은 새해 첫날' : `새해 D-${newyear}`, today: newyear === 0, n: newyear };
-  return [a, b].sort((p, q) => p.n - q.n).map(({ id, text, today }) => ({ id, text, today }));
+  return [a, b].filter((x) => x.n <= BADGE_DAYS).sort((p, q) => p.n - q.n).map(({ id, text, today }) => ({ id, text, today }));
 }
 
 /** 다음 자정(한국 시간)까지 남은 밀리초 */

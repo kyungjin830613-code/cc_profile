@@ -97,10 +97,23 @@ function check(bits: number[]): number {
   return (h ^ (h >>> 12) ^ (h >>> 24)) & 0xfff;
 }
 
+/**
+ * 받는 쪽이 거절하는 글자를 보내는 쪽에서 먼저 없앤다(안 그러면 보낸 링크가 '열 수 없어요'가 된다).
+ * 탭 → 띄어쓰기, 그 밖의 제어 문자·글 방향 바꾸기 문자(U+202A~E, U+2066~9)·짝 없는 서로게이트는 지운다.
+ */
+export function sanitize(s: string): string {
+  return s
+    .replace(/\t/g, ' ')
+    .replace(/\r\n?/g, '\n')
+    // eslint-disable-next-line no-control-regex -- 제어 문자를 지우려고 일부러 쓴다
+    .replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f‪-‮⁦-⁩]/g, '')
+    .replace(/\p{Cs}/gu, '');
+}
+
 /** 입력 다듬기: 앞뒤 공백 제거, 호칭·이름은 줄바꿈 없앰, 메시지는 빈 줄 3개 이상을 2개로 */
 export function tidy(c: CardData): CardData {
-  const one = (s: string) => s.replace(/\s+/g, ' ').trim();
-  return { scene: c.scene, to: one(c.to), from: one(c.from), msg: c.msg.replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim() };
+  const one = (s: string) => sanitize(s).replace(/\s+/g, ' ').trim();
+  return { scene: c.scene, to: one(c.to), from: one(c.from), msg: sanitize(c.msg).replace(/\n{3,}/g, '\n\n').trim() };
 }
 
 export function encodeCard(input: CardData): string {

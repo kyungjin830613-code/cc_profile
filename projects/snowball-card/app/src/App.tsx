@@ -313,13 +313,15 @@ export default function App() {
     body = (
       <div className="page">
         <div className="home-head">
-          <div className="badges">
-            {bs.map((b) => (
-              <span key={b.id} className={`dbadge ${b.id}${b.today ? ' today' : ''}`}>
-                {b.text}
-              </span>
-            ))}
-          </div>
+          {bs.length > 0 && (
+            <div className="badges">
+              {bs.map((b) => (
+                <span key={b.id} className={`dbadge ${b.id}${b.today ? ' today' : ''}`}>
+                  {b.text}
+                </span>
+              ))}
+            </div>
+          )}
           <h1>흔들면 눈 오는 스노우볼 카드</h1>
           <p className="sub">{special === 'christmas' ? '오늘은 눈이 금빛으로 내려요.' : special === 'newyear' ? '오늘은 알록달록한 새해 눈이 내려요.' : '스노우볼을 문지르거나 눌러 보세요.'}</p>
         </div>

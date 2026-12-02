@@ -30,6 +30,8 @@ export const GlobeCanvas = forwardRef<GlobeHandle, Props>(function GlobeCanvas({
   const onShakeRef = useRef(onShake);
   const reducedRef = useRef(reduced);
   const redrawRef = useRef<() => void>(() => {});
+  /** 멈춰 있던 그리기 루프를 다시 돌린다(흔들면 부른다) */
+  const wakeRef = useRef<() => void>(() => {});
   useEffect(() => {
     onShakeRef.current = onShake;
     reducedRef.current = reduced;
@@ -47,7 +49,10 @@ export const GlobeCanvas = forwardRef<GlobeHandle, Props>(function GlobeCanvas({
       // 움직임 줄이기: 눈이 흩어진 정지 그림으로 바로
       r.sim.scatter(0.45);
       redrawRef.current();
-    } else r.kick(dx, dy, s);
+    } else {
+      r.kick(dx, dy, s);
+      wakeRef.current();
+    }
     onShakeRef.current?.(s);
   };
 
@@ -88,6 +93,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, Props>(function GlobeCanvas({
     redrawRef.current = () => {
       idleDrawn = false;
       if (reducedRef.current) paint();
+      else startLoop();
     };
 
     const resize = () => {
@@ -125,7 +131,12 @@ export const GlobeCanvas = forwardRef<GlobeHandle, Props>(function GlobeCanvas({
       r.step(dt);
       // 다 가라앉고 출렁임도 멈췄으면(평범한 날) 다시 그리지 않는다
       const still = r.look === 'normal' && r.sim.energy < 0.002 && r.sim.flying() === 0 && r.isSteady();
-      if (still && idleDrawn) return;
+      if (still && idleDrawn) {
+        // 다 멈춘 그림은 이미 그렸다: 루프를 쉬어 배터리를 아낀다(흔들면 wake로 다시 돈다)
+        cancelAnimationFrame(raf);
+        raf = 0;
+        return;
+      }
       idleDrawn = still;
       paint();
     };
@@ -140,6 +151,10 @@ export const GlobeCanvas = forwardRef<GlobeHandle, Props>(function GlobeCanvas({
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
     };
+    wakeRef.current = () => {
+      idleDrawn = false;
+      startLoop();
+    };
     const onVis = () => (document.hidden ? stopLoop() : startLoop());
     document.addEventListener('visibilitychange', onVis);
     if (reduced) {
@@ -151,6 +166,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, Props>(function GlobeCanvas({
       ro.disconnect();
       document.removeEventListener('visibilitychange', onVis);
       redrawRef.current = () => {};
+      wakeRef.current = () => {};
     };
   }, [reduced]);
 

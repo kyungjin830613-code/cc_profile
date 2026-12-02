@@ -1,6 +1,6 @@
 // 기기 안 저장(토스 Storage, 밖은 localStorage). 서버에는 아무것도 보내지 않는다.
 // 받은 스노우볼·보낸 스노우볼(각 최대 60개, 최근 것부터), 첫 안내 여부, 마지막으로 쓴 내 이름.
-import { decodeCard, encodeCard, type CardData } from './codec';
+import { MAX_FROM, decodeCard, encodeCard, tidy, type CardData } from './codec';
 
 export const STORE_KEY = 'snowball-card.v1';
 export const SHELF_MAX = 60;
@@ -42,7 +42,7 @@ export function restore(raw: string | null): Data {
     d.onboarded = j.o === true;
     d.received = unpack(j.r);
     d.sent = unpack(j.s);
-    d.myName = typeof j.n === 'string' ? j.n.slice(0, 10) : '';
+    d.myName = typeof j.n === 'string' ? tidy({ scene: 0, to: '', msg: '', from: Array.from(j.n).slice(0, MAX_FROM).join('') }).from : '';
     d.motionAsked = j.m === true;
   } catch {
     /* 처음 상태로 */
