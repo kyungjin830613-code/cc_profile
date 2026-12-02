@@ -1,0 +1,347 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { SCENES, drawSceneLayer } from './scenes';
+import { PHRASES, PHRASE_GROUPS } from './phrases';
+import { COMMON, MAX_CODE, MAX_FROM, MAX_MSG, MAX_TO, REJECT_CODE, charLen, codeFromSearch, decodeCard, encodeCard, linkQuery, tidy, type CardData } from './codec';
+import { BANNED_UI, flagsOf, piiKinds, warnText } from './safety';
+import { badges, ddays, kstDay, msToMidnight, specialOf } from './dates';
+import { SHELF_MAX, addTo, emptyData, replyDraft, restore, serialize } from './store';
+import { SnowSim, floorY } from './snow';
+import { wrapLines } from './shareImage';
+
+const card = (over: Partial<CardData> = {}): CardData => ({ scene: 2, to: '우리 팀장님', msg: '올해 정말 고마웠어요!', from: '지민', ...over });
+const KST = (s: string) => new Date(`${s}+09:00`).getTime();
+
+describe('장면 8종', () => {
+  it('8개, id·이름 모두 다르고 요청한 장면이 다 있다', () => {
+    expect(SCENES).toHaveLength(8);
+    expect(new Set(SCENES.map((s) => s.id)).size).toBe(8);
+    expect(new Set(SCENES.map((s) => s.name)).size).toBe(8);
+    expect(SCENES.map((s) => s.name)).toEqual(['눈사람', '작은 마을', '트리', '등대와 바다', '산장', '고양이', '썰매', '새해 해돋이']);
+  });
+  it('장면 그림에 글자가 없다(fillText·strokeText를 부르지 않는다)', () => {
+    let drawCalls = 0;
+    const grad = { addColorStop: () => {} };
+    const ctx = new Proxy(
+      {},
+      {
+        get(_t, key) {
+          if (key === 'fillText' || key === 'strokeText') throw new Error('글자를 그림');
+          if (key === 'createLinearGradient' || key === 'createRadialGradient') return () => grad;
+          return () => {
+            drawCalls++;
+          };
+        },
+        set: () => true,
+      },
+    ) as unknown as CanvasRenderingContext2D;
+    for (const s of SCENES) {
+      drawSceneLayer(ctx, s.id, 'back');
+      drawSceneLayer(ctx, s.id, 'front');
+    }
+    expect(drawCalls).toBeGreaterThan(800);
+    const src = readFileSync(join(__dirname, 'scenes.ts'), 'utf8') + readFileSync(join(__dirname, 'globe.ts'), 'utf8');
+    expect(src).not.toMatch(/fillText|strokeText/);
+  });
+});
+
+describe('추천 문구 30개', () => {
+  it('5묶음 × 6개 = 30개, 모두 다르고 120자 이하·금지어·개인정보 없음', () => {
+    expect(PHRASE_GROUPS).toHaveLength(5);
+    for (const g of PHRASE_GROUPS) expect(g.items).toHaveLength(6);
+    expect(PHRASES).toHaveLength(30);
+    expect(new Set(PHRASES).size).toBe(30);
+    for (const p of PHRASES) {
+      expect(charLen(p)).toBeLessThanOrEqual(MAX_MSG);
+      expect(flagsOf(p)).toEqual([]);
+      expect(piiKinds(p)).toEqual([]);
+    }
+  });
+  it('문구를 고치지 않고 보내면 문구 번호만 담겨 링크가 아주 짧다', () => {
+    for (let i = 0; i < 30; i++) {
+      const code = encodeCard(card({ msg: PHRASES[i] }));
+      expect(code.length).toBeLessThan(40);
+      const r = decodeCard(code);
+      expect(r.ok && r.card.msg).toBe(PHRASES[i]);
+    }
+  });
+});
+
+describe('인코딩·디코딩', () => {
+  it('자주 쓰는 기호 표는 64개, 겹침 없음, 한 글자씩', () => {
+    expect(COMMON).toHaveLength(64);
+    expect(new Set(COMMON).size).toBe(64);
+    for (const c of COMMON) expect(Array.from(c)).toHaveLength(1);
+  });
+  it('한글·이모지·특수문자·줄바꿈 왕복', () => {
+    const cases: CardData[] = [
+      card(),
+      card({ msg: '메리 크리스마스 🎄☃️❄️ 올해도 고마워 💛\n내년에도 잘 부탁해 ㅎㅎ ㅋㅋㅋ', from: '😺고양이' }),
+      card({ to: 'Team Lead', msg: 'Thanks <3 & cheers! 100% "진심" (정말) ~^^ #1 @you [ok] {a} | \\ `tick` $5', from: '' }),
+      card({ to: '할머니', msg: '日本語 中文 Ελληνικά — “quote” ‘single’ … · ♡♥★', scene: 7 }),
+      card({ to: '👨‍👩‍👧', msg: '가족 이모지 👨‍👩‍👧 국기 🇰🇷 피부색 👍🏽', scene: 0 }),
+      card({ to: '똠방각하', msg: '똠 뷁 힣 가 갂 — 한글 처음·끝 글자', scene: 5 }),
+    ];
+    for (const c of cases) {
+      const code = encodeCard(c);
+      expect(code).toMatch(/^[A-Za-z0-9_-]+$/);
+      const r = decodeCard(code);
+      expect(r).toEqual({ ok: true, card: tidy(c) });
+    }
+  });
+  it('한글 120자는 UTF-8+base64보다 짧고 상한 안에 들어간다', () => {
+    const msg = '가'.repeat(MAX_MSG);
+    const code = encodeCard(card({ to: '나'.repeat(MAX_TO), msg, from: '다'.repeat(MAX_FROM) }));
+    const utf8b64 = Math.ceil((new TextEncoder().encode(msg).length * 4) / 3);
+    expect(code.length).toBeLessThan(utf8b64 * 0.75);
+    expect(code.length).toBeLessThanOrEqual(MAX_CODE);
+    expect(linkQuery(code)).toBe(`?s=${code}`);
+    expect(codeFromSearch(linkQuery(code))).toBe(code);
+  });
+  it('링크 길이 상한: 이모지만 가득 쓰면 상한을 넘는다(보내기 전 안내 대상)', () => {
+    const code = encodeCard(card({ msg: '🎄'.repeat(MAX_MSG), to: '🎅'.repeat(MAX_TO), from: '⛄'.repeat(MAX_FROM) }));
+    expect(code.length).toBeGreaterThan(MAX_CODE);
+    expect(code.length).toBeLessThanOrEqual(REJECT_CODE);
+    // 그래도 받는 쪽은 열 수 있다(상한은 보내는 쪽 안내용)
+    expect(decodeCard(code).ok).toBe(true);
+  });
+  it('손상된 링크는 모두 거절한다', () => {
+    const good = encodeCard(card());
+    const bad = [
+      null,
+      '',
+      'abc',
+      good.slice(0, -1),
+      good.slice(0, Math.floor(good.length / 2)),
+      good + 'A',
+      good + 'AAAA',
+      good.replace(/.$/, (c) => (c === 'B' ? 'C' : 'B')),
+      good.slice(0, 3) + (good[3] === 'x' ? 'y' : 'x') + good.slice(4),
+      good + '%',
+      good.replace(/./, '+'),
+      'A'.repeat(REJECT_CODE + 1),
+      '_'.repeat(60),
+      'A'.repeat(60),
+    ];
+    for (const b of bad) expect(decodeCard(b).ok, String(b)).toBe(false);
+    expect(decodeCard('A'.repeat(REJECT_CODE + 1))).toEqual({ ok: false, reason: 'too-long' });
+    expect(decodeCard(null)).toEqual({ ok: false, reason: 'empty' });
+  });
+  it('한 글자만 바꿔도(무작위 2,000번) 대부분 거절되고, 열려도 길이 제한을 지킨다', () => {
+    const good = encodeCard(card({ msg: '내년에도 우리 자주 보자! 늘 고마워 ♡' }));
+    const B = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+    let seed = 42;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    let opened = 0;
+    for (let k = 0; k < 2000; k++) {
+      const i = Math.floor(rnd() * good.length);
+      const ch = B[Math.floor(rnd() * 64)];
+      if (ch === good[i]) continue;
+      const r = decodeCard(good.slice(0, i) + ch + good.slice(i + 1));
+      if (r.ok) {
+        opened++;
+        expect(charLen(r.card.msg)).toBeLessThanOrEqual(MAX_MSG);
+        expect(charLen(r.card.to)).toBeLessThanOrEqual(MAX_TO);
+        expect(Array.from(r.card.msg).every((ch) => { const cp = ch.codePointAt(0)!; return cp === 10 || (cp >= 32 && cp !== 127); })).toBe(true);
+      }
+    }
+    expect(opened / 2000).toBeLessThan(0.01);
+  });
+  it('길이 제한: 받는 쪽은 상한을 넘는 칸·제어 문자·빈 호칭을 거절', () => {
+    // 길이 칸을 직접 조작한 코드는 검사값에서 걸린다. 여기선 보내는 쪽 다듬기를 확인
+    expect(tidy(card({ to: '  우리\n팀장님  ', msg: '\n\n\n\n안녕\n\n\n\n끝  ' }))).toEqual(card({ to: '우리 팀장님', msg: '안녕\n\n끝' }));
+    expect(decodeCard(encodeCard(card({ to: '   ' }))).ok).toBe(false);
+    expect(decodeCard(encodeCard(card({ msg: ' ' }))).ok).toBe(false);
+    expect(charLen('👍🏽')).toBe(2);
+    expect(charLen('가나다')).toBe(3);
+  });
+});
+
+describe('안전: 금지어(욕설·비하·성적·위협)', () => {
+  const hits = ['씨발 진짜', '씨 발', '씨1발', 'ㅅㅂ', '병신같이', '개새끼야', '존나 싫어', '좆같네', '지랄하네', '꺼지고 닥쳐', '미친놈아', '틀딱', '김치녀', '섹스', '따먹고 싶다', '죽여버린다', '칼로 찌를거야', '가만 안 둬', '뒤져라', '신상 털어버린다'];
+  const fine = [
+    '다섯 시 발표 잘해',
+    '시발점에 다시 서자',
+    '우리 시바견 사진 보내줄게',
+    '새끼손가락 걸고 약속',
+    '늦게까지 자지 말고 푹 쉬어',
+    '보지 못했던 영화 같이 보자',
+    '미친 듯이 고마워요',
+    '죽어라 공부하더니 합격했네',
+    '분위기 죽인다',
+    '닥쳐오는 추위 조심해',
+    '등신대 사진 찍자',
+    '엄마를 졸라서 산 케이크',
+    '불이 꺼져서 깜짝 놀랐어',
+    '존경하는 팀장님',
+    '보존나무 숲에 가 보자',
+    '공시 바로 합격하길',
+    '개 새 옷 샀어',
+  ];
+  it('잡아야 할 말 20개를 모두 잡는다', () => {
+    for (const h of hits) expect(flagsOf(h).length, h).toBeGreaterThan(0);
+  });
+  it('오탐 없음: 평범한 말 17개는 통과', () => {
+    for (const f of fine) expect(flagsOf(f), f).toEqual([]);
+  });
+  it('경고 문구에 종류가 들어간다', () => {
+    expect(warnText('씨발')).toContain('욕설');
+    expect(warnText('죽여버린다')).toContain('겁을 주는 말');
+    expect(warnText('고마워')).toBe('');
+  });
+});
+
+describe('안전: 개인정보', () => {
+  it('전화번호·계좌번호·주민번호·이메일을 알아챈다', () => {
+    expect(piiKinds('연락줘 010-1234-5678')).toEqual(['전화번호']);
+    expect(piiKinds('01012345678로 전화해')).toContain('전화번호');
+    expect(piiKinds('02-345-6789')).toEqual(['전화번호']);
+    expect(piiKinds('국민 123456-78-901234 로 보내줘')).toEqual(['계좌번호']);
+    expect(piiKinds('110123456789')).toContain('계좌번호');
+    expect(piiKinds('900101-1234567')).toContain('주민등록번호');
+    expect(piiKinds('me@example.com')).toEqual(['이메일 주소']);
+  });
+  it('날짜·시간·금액은 개인정보로 보지 않는다', () => {
+    for (const s of ['2026년 12월 25일', '12/25 19:00에 만나', '3만 5천원', '2026-12-31', '100% 진심', '1:1로 얘기해']) expect(piiKinds(s), s).toEqual([]);
+  });
+});
+
+describe('답장·선반', () => {
+  it('답장 자동 채움: 받는 사람 = 보낸 사람 이름, 보내는 사람 = 내 이름, 장면은 그대로', () => {
+    expect(replyDraft(card({ from: '지민', scene: 4 }), '수아')).toEqual({ scene: 4, to: '지민', msg: '', from: '수아' });
+    expect(replyDraft(card({ from: '' }), '').to).toBe('');
+  });
+  it('선반 저장 → 복원(같은 카드는 한 번, 최근 것 먼저, 최대 60개)', () => {
+    let d = emptyData();
+    d = { ...d, onboarded: true, myName: '수아', received: addTo(d.received, card(), 1000) };
+    d = { ...d, received: addTo(d.received, card({ from: '민호' }), 2000) };
+    d = { ...d, received: addTo(d.received, card(), 3000) };
+    d = { ...d, sent: addTo(d.sent, card({ to: '엄마', msg: PHRASES[3] }), 4000) };
+    const back = restore(serialize(d));
+    expect(back.onboarded).toBe(true);
+    expect(back.myName).toBe('수아');
+    expect(back.received.map((s) => [s.from, s.at])).toEqual([
+      ['지민', 3000],
+      ['민호', 2000],
+    ]);
+    expect(back.sent[0].msg).toBe(PHRASES[3]);
+    let many = emptyData().sent;
+    for (let i = 0; i < 70; i++) many = addTo(many, card({ msg: `메시지 ${i}` }), i);
+    expect(many).toHaveLength(SHELF_MAX);
+  });
+  it('깨진 저장 값은 버린다', () => {
+    expect(restore('{')).toEqual(emptyData());
+    expect(restore(null)).toEqual(emptyData());
+    const r = restore(JSON.stringify({ v: 1, o: true, r: [['깨진코드', 1], ['AAAA', 2], 3, [encodeCard(card()), 5]], s: 'x', n: 123 }));
+    expect(r.received).toHaveLength(1);
+    expect(r.sent).toEqual([]);
+    expect(r.myName).toBe('');
+  });
+});
+
+describe('D-day·특별한 날(한국 시간)', () => {
+  it('12/25 0시 경계', () => {
+    expect(ddays(KST('2026-12-24T23:59:59')).christmas).toBe(1);
+    expect(specialOf(KST('2026-12-24T23:59:59'))).toBe(null);
+    expect(ddays(KST('2026-12-25T00:00:00')).christmas).toBe(0);
+    expect(specialOf(KST('2026-12-25T00:00:00'))).toBe('christmas');
+    expect(specialOf(KST('2026-12-25T23:59:59'))).toBe('christmas');
+    expect(specialOf(KST('2026-12-26T00:00:00'))).toBe(null);
+    expect(ddays(KST('2026-12-26T00:00:00')).christmas).toBe(364);
+  });
+  it('1/1 0시 경계와 새해 D-day', () => {
+    expect(ddays(KST('2026-12-31T23:59:59')).newyear).toBe(1);
+    expect(ddays(KST('2027-01-01T00:00:00')).newyear).toBe(0);
+    expect(specialOf(KST('2027-01-01T00:00:00'))).toBe('newyear');
+    expect(specialOf(KST('2027-01-02T00:00:00'))).toBe(null);
+    expect(ddays(KST('2027-01-02T00:00:00')).newyear).toBe(364);
+    expect(ddays(KST('2026-12-02T20:00:00'))).toEqual({ christmas: 23, newyear: 30 });
+  });
+  it('배지 문구: 가까운 날 먼저, 당일은 인사', () => {
+    expect(badges(KST('2026-12-02T09:00:00')).map((b) => b.text)).toEqual(['크리스마스 D-23', '새해 D-30']);
+    expect(badges(KST('2026-12-25T10:00:00'))[0]).toEqual({ id: 'christmas', text: '오늘은 크리스마스', today: true });
+    expect(badges(KST('2026-12-28T10:00:00'))[0].text).toBe('새해 D-4');
+    expect(badges(KST('2027-01-01T00:00:01'))[0].text).toBe('오늘은 새해 첫날');
+  });
+  it('자정 갱신: 다음 자정까지 남은 시간이 정확하고, 기기 시간대와 무관', () => {
+    const t = KST('2026-12-24T23:59:30');
+    expect(msToMidnight(t)).toBe(30_000);
+    expect(kstDay(t + msToMidnight(t))).toBe(kstDay(t) + 1);
+    expect(specialOf(t + msToMidnight(t))).toBe('christmas');
+    // UTC로 12/24 15:00 = 한국 12/25 0시
+    expect(specialOf(Date.UTC(2026, 11, 24, 15, 0, 0))).toBe('christmas');
+  });
+});
+
+describe('눈 물리', () => {
+  it('처음엔 모두 쌓여 있고, 흔들면 떠오르고, 잔잔해지면 다시 바닥에 쌓인다', () => {
+    const s = new SnowSim(400, 3);
+    expect(s.flying()).toBe(0);
+    s.shake(1, 0, 1);
+    expect(s.flying()).toBeGreaterThan(300);
+    expect(s.energy).toBeGreaterThan(0.5);
+    for (let i = 0; i < 60 * 1; i++) s.step(1 / 60);
+    expect(s.flying()).toBeGreaterThan(200);
+    for (let i = 0; i < 60 * 24; i++) s.step(1 / 60);
+    expect(s.flying()).toBeLessThan(400 * 0.08);
+    expect(s.energy).toBeLessThan(0.01);
+  });
+  it('눈송이는 늘 유리 구 안, 바닥 위에 있다', () => {
+    const s = new SnowSim(300, 9);
+    for (let k = 0; k < 5; k++) {
+      s.shake(k % 2 ? 1 : -1, 0.3, 1);
+      for (let i = 0; i < 90; i++) {
+        s.step(1 / 60);
+        for (let j = 0; j < s.n; j++) {
+          expect(Math.hypot(s.x[j], s.y[j])).toBeLessThanOrEqual(0.9551);
+          expect(s.y[j]).toBeLessThanOrEqual(floorY(s.x[j]) + 1e-4);
+        }
+      }
+    }
+  });
+  it('큰 끊김(dt 2초)에도 튀지 않는다', () => {
+    const s = new SnowSim(200, 1);
+    s.shake(1, 1, 1);
+    s.step(2);
+    for (let j = 0; j < s.n; j++) expect(Number.isFinite(s.x[j]) && Number.isFinite(s.y[j])).toBe(true);
+  });
+});
+
+describe('공유 카드 글 줄바꿈', () => {
+  it('너비를 넘지 않고, 넘치면 말줄임', () => {
+    const m = (s: string) => Array.from(s).length * 10;
+    const lines = wrapLines(m, '올해 정말 고마웠어요 내년에도 잘 부탁드립니다 늘 건강하세요', 100, 3);
+    expect(lines.length).toBeLessThanOrEqual(3);
+    for (const l of lines) expect(m(l)).toBeLessThanOrEqual(100);
+    expect(lines[2].endsWith('…')).toBe(true);
+    expect(wrapLines(m, '짧은 글', 100, 3)).toEqual(['짧은 글']);
+  });
+});
+
+describe('검수 주의', () => {
+  const srcDir = join(__dirname, '..');
+  const files: string[] = [];
+  const walk = (d: string) => {
+    for (const f of readdirSync(d, { withFileTypes: true })) {
+      if (f.isDirectory()) walk(join(d, f.name));
+      else if (/\.(ts|tsx)$/.test(f.name) && !f.name.endsWith('.test.ts')) files.push(join(d, f.name));
+    }
+  };
+  walk(srcDir);
+  it('화면·문구 소스 어디에도 종교 색·점수·보상·민감 주제 말이 없다', () => {
+    for (const f of files) {
+      const src = readFileSync(f, 'utf8').replace(/export const BANNED_UI = \[[^\]]*\];/, '');
+      for (const w of BANNED_UI) expect(src.includes(w), `${f}: ${w}`).toBe(false);
+    }
+    for (const p of PHRASES) for (const w of BANNED_UI) expect(p.includes(w)).toBe(false);
+  });
+  it('서버로 보내는 코드가 없다(fetch는 공유 이미지 data URL 변환에만)', () => {
+    for (const f of files) {
+      const src = readFileSync(f, 'utf8');
+      expect(src).not.toMatch(/XMLHttpRequest|WebSocket|sendBeacon|https?:\/\/(?!www\.w3\.org)/);
+      const fetches = src.match(/fetch\(/g) ?? [];
+      if (fetches.length) expect(src).toContain('fetch(dataUrl)');
+    }
+  });
+});
