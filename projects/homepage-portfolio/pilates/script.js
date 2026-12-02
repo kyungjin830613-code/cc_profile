@@ -1,4 +1,4 @@
-/* 숨 필라테스 — 최소 동작 스크립트 (메뉴, 가로 카드, 시간표 탭, 예약 폼 데모) */
+/* 숨 필라테스 — 최소 동작 스크립트 (메뉴, 시간표 탭, 예약 폼 데모) */
 (function () {
   'use strict';
 
@@ -24,29 +24,7 @@
     });
   }
 
-  /* 2. 수업 가로 카드 화살표 */
-  document.querySelectorAll('.rail-btn').forEach(function (btn) {
-    var rail = document.getElementById(btn.dataset.rail);
-    if (!rail) return;
-    btn.addEventListener('click', function () {
-      var card = rail.querySelector('.class-card');
-      var step = card ? card.getBoundingClientRect().width + 20 : rail.clientWidth * 0.8;
-      rail.scrollBy({ left: step * Number(btn.dataset.dir), behavior: 'smooth' });
-    });
-  });
-  function updateRail(rail) {
-    var max = rail.scrollWidth - rail.clientWidth - 2;
-    document.querySelectorAll('.rail-btn[data-rail="' + rail.id + '"]').forEach(function (b) {
-      b.disabled = Number(b.dataset.dir) < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max;
-    });
-  }
-  document.querySelectorAll('.rail').forEach(function (rail) {
-    rail.addEventListener('scroll', function () { updateRail(rail); }, { passive: true });
-    window.addEventListener('resize', function () { updateRail(rail); });
-    updateRail(rail);
-  });
-
-  /* 3. 시간표: 모바일 요일 탭 (표에서 자동 생성) */
+  /* 2. 시간표: 모바일 요일 탭 (표에서 자동 생성) */
   var table = document.getElementById('schedule-table');
   var tabsBox = document.getElementById('schedule-tabs');
   if (table && tabsBox) {
@@ -116,13 +94,13 @@
     render(today >= 1 && today <= 6 ? today - 1 : 0);
   }
 
-  /* 4. 가격 카드 → 예약 폼 수업 미리 고르기 */
+  /* 3. 가격 카드 → 예약 폼 수업 미리 고르기 */
   var classSelect = document.getElementById('f-class');
   document.querySelectorAll('[data-plan]').forEach(function (a) {
     a.addEventListener('click', function () { if (classSelect) classSelect.value = a.dataset.plan; });
   });
 
-  /* 5. 예약 폼 (데모: 실제 전송 안 함) */
+  /* 4. 예약 폼 (데모: 실제 전송 안 함) */
   var form = document.getElementById('booking-form');
   if (form) {
     var result = document.getElementById('form-result');

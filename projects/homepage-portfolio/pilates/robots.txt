@@ -1,0 +1,4 @@
+# 샘플 사이트: 검색 노출을 막아 둠. 납품 시 "Disallow: /"를 "Allow: /"로, 사이트맵 주소를 실제 도메인으로 교체
+User-agent: *
+Disallow: /
+Sitemap: https://example.com/pilates/sitemap.xml

@@ -140,7 +140,7 @@ ul, ol { padding: 0; list-style: none; }
 }
 .gnb__menu { display: flex; align-items: center; gap: 0; }
 .gnb__menu a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 10px;
   font-size: 14px; text-decoration: none; color: var(--ink); white-space: nowrap;
 }
 .gnb__menu a:hover { color: var(--wood); }
@@ -216,9 +216,18 @@ ul, ol { padding: 0; list-style: none; }
 
 .footnote { margin-top: 28px; font-size: 14px; color: var(--ink-2); }
 
-/* ---------- 시공 사례: 2x2 타일 + 사진 아래 캡션 ---------- */
+/* ---------- 시공 사례: 사진 아래 캡션 (태블릿: 큰 1 + 작은 2, PC: 3칸) ---------- */
 .case-grid { display: grid; grid-template-columns: 1fr; gap: 40px var(--gutter); }
-@media (min-width: 768px) { .case-grid { grid-template-columns: 1fr 1fr; gap: 56px var(--gutter); } }
+@media (min-width: 768px) {
+  .case-grid { grid-template-columns: 1fr 1fr; gap: 56px var(--gutter); }
+  .case:first-child { grid-column: 1 / -1; }
+  .case:first-child .case__media img { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 1024px) {
+  .case-grid { grid-template-columns: repeat(3, 1fr); gap: 56px 20px; }
+  .case:first-child { grid-column: auto; }
+  .case:first-child .case__media img { aspect-ratio: 4 / 3; }
+}
 .case__media { overflow: hidden; border-radius: var(--radius); background: var(--bg-tint); }
 .case__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s ease; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -340,7 +349,7 @@ ul, ol { padding: 0; list-style: none; }
 .consent__box { background: var(--bg-tint); border-radius: 10px; padding: 14px 16px; font-size: 14px; color: var(--ink-2); }
 .consent__box strong { color: var(--ink); }
 .consent__box ul { margin: 6px 0; padding-left: 18px; list-style: disc; }
-.consent__box a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; display: inline-block; padding: 10px 0 2px; }
+.consent__box a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
 .check { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 8px; cursor: pointer; font-size: 15px; }
 .check input { width: 22px; height: 22px; flex: none; accent-color: var(--wood); margin: 0; }
 .req { color: var(--wood); font-weight: 600; }

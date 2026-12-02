@@ -8,18 +8,19 @@
 <meta name="description" content="서울 ○○구 기구 필라테스 스튜디오. 한 반 최대 6명, 그룹 기구·1:1·듀엣·체형 밸런스 수업. 1회 체험 예약 가능. ※ 포트폴리오용 샘플 사이트이며 실제 업체가 아닙니다.">
 <meta name="theme-color" content="#44584A">
 <meta name="robots" content="noindex">
+<link rel="canonical" href="https://example.com/pilates/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="숨 필라테스 (샘플)">
 <meta property="og:title" content="숨 필라테스 | 소수 정원 기구 필라테스 (포트폴리오 샘플)">
 <meta property="og:description" content="한 반 최대 6명. 처음 오신 날엔 10분 상담부터 합니다. ※ 포트폴리오용 샘플 사이트">
-<meta property="og:image" content="images/pilates-hero.webp">
+<meta property="og:url" content="https://example.com/pilates/">
+<meta property="og:image" content="https://example.com/pilates/images/pilates-hero.webp">
 <meta property="og:image:width" content="1344">
 <meta property="og:image:height" content="752">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2344584A'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23F4EFE4' stroke-width='5'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="images/pilates-hero.webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
@@ -27,10 +28,10 @@
   "@context": "https://schema.org",
   "@type": "ExerciseGym",
   "name": "숨 필라테스 (포트폴리오 샘플)",
-  "description": "소수 정원 기구 필라테스 스튜디오 — 포트폴리오용 샘플 데이터이며 실제 업체가 아닙니다.",
-  "url": "https://example.com/",
-  "image": "https://example.com/images/pilates-hero.webp",
-  "telephone": "+82-10-0000-0000",
+  "description": "포트폴리오용 샘플 사이트입니다. 실제 업체가 아니며 모든 정보는 예시입니다.",
+  "url": "https://example.com/pilates/",
+  "image": "https://example.com/pilates/images/pilates-hero.webp",
+  "telephone": "010-0000-0000",
   "priceRange": "₩₩",
   "address": {
     "@type": "PostalAddress",
@@ -42,7 +43,8 @@
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "06:30", "closes": "22:00" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00" }
-  ]
+  ],
+  "areaServed": "서울특별시 ○○구"
 }
 </script>
 </head>
@@ -102,28 +104,18 @@
       </div>
       <div class="info-item">
         <p class="info-label">전화</p>
-        <p class="info-value"><a href="tel:01000000000">010-0000-0000</a></p>
+        <p class="info-value"><a href="tel:010-0000-0000">010-0000-0000</a></p>
       </div>
     </div>
   </section>
 
   <!-- 수업 -->
   <section class="section" id="classes" aria-labelledby="classes-title">
-    <div class="wrap section-head section-head-row">
-      <div>
-        <h2 class="section-title" id="classes-title">수업</h2>
-        <p class="section-desc">네 가지 수업 모두 50분입니다. 처음이면 그룹 기구 체험을 권합니다.</p>
-      </div>
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="class-rail" data-dir="-1" aria-label="이전 수업 보기">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="class-rail" data-dir="1" aria-label="다음 수업 보기">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-        </button>
-      </div>
+    <div class="wrap section-head">
+      <h2 class="section-title" id="classes-title">수업</h2>
+      <p class="section-desc">세 가지 수업 모두 50분입니다. 처음이면 그룹 기구 체험을 권합니다.</p>
     </div>
-    <div class="rail" id="class-rail" tabindex="0" role="region" aria-label="수업 종류 목록, 좌우로 넘겨 보세요">
+    <div class="rail" id="class-rail" tabindex="0" role="region" aria-label="수업 종류 목록">
       <article class="class-card">
         <div class="class-photo"><img src="images/pilates-reformer.webp" width="1168" height="880" loading="lazy" decoding="async" alt="리포머 위에 앉아 양팔로 줄을 당기는 회원의 뒷모습"></div>
         <div class="class-body">
@@ -135,17 +127,9 @@
       <article class="class-card">
         <div class="class-photo"><img src="images/pilates-private.webp" width="1168" height="880" loading="lazy" decoding="async" alt="강사가 기구에 누운 회원의 다리 위치를 손으로 잡아 주고 있다"></div>
         <div class="class-body">
-          <p class="class-meta">50분 · 1명</p>
-          <h3 class="class-name">1:1 개인</h3>
-          <p>운동 경험과 생활 습관을 먼저 듣고, 그날 몸 상태에 맞춰 순서를 짭니다.</p>
-        </div>
-      </article>
-      <article class="class-card">
-        <div class="class-photo"><img class="pos-duet" src="images/pilates-hero.webp" width="1344" height="752" loading="lazy" decoding="async" alt="나란히 놓인 리포머 두 대"></div>
-        <div class="class-body">
-          <p class="class-meta">50분 · 2명</p>
-          <h3 class="class-name">듀엣</h3>
-          <p>친구, 가족과 같은 시간에. 나란히 운동하지만 강도는 각자 다르게 잡습니다.</p>
+          <p class="class-meta">50분 · 1명 또는 2명</p>
+          <h3 class="class-name">1:1 · 듀엣</h3>
+          <p>운동 경험과 생활 습관을 먼저 듣고 순서를 짭니다. 친구·가족과 둘이 들어도 강도는 각자 따로 잡습니다.</p>
         </div>
       </article>
       <article class="class-card">
@@ -190,28 +174,19 @@
       </div>
       <ul class="teachers">
         <li class="teacher">
-          <span class="avatar" aria-hidden="true">윤</span>
-          <div>
-            <p class="teacher-name">윤○○ <span class="badge">예시</span></p>
-            <p class="teacher-role">대표 · 그룹 기구, 첫 방문 수업</p>
-            <p>설명을 천천히, 두 번씩 하는 편입니다. 처음 오신 분 수업은 대부분 제가 맡습니다.</p>
-          </div>
+          <p class="teacher-name">윤○○ <span class="badge">예시</span></p>
+          <p class="teacher-role">대표 · 그룹 기구, 첫 방문 수업</p>
+          <p>설명을 천천히, 두 번씩 하는 편입니다. 처음 오신 분 수업은 대부분 제가 맡습니다.</p>
         </li>
         <li class="teacher">
-          <span class="avatar avatar-2" aria-hidden="true">서</span>
-          <div>
-            <p class="teacher-name">서○○ <span class="badge">예시</span></p>
-            <p class="teacher-role">1:1 · 듀엣</p>
-            <p>수업 끝에 오늘 한 동작을 짧게 적어 드립니다. 집에서 한두 개라도 이어 가시라고요.</p>
-          </div>
+          <p class="teacher-name">서○○ <span class="badge">예시</span></p>
+          <p class="teacher-role">1:1 · 듀엣</p>
+          <p>수업 끝에 오늘 한 동작을 짧게 적어 드립니다. 집에서 한두 개라도 이어 가시라고요.</p>
         </li>
         <li class="teacher">
-          <span class="avatar avatar-3" aria-hidden="true">하</span>
-          <div>
-            <p class="teacher-name">하○○ <span class="badge">예시</span></p>
-            <p class="teacher-role">체형 밸런스 · 저녁 그룹</p>
-            <p>퇴근 후 수업을 주로 맡습니다. 하루 종일 앉아 있던 몸을 푸는 순서로 시작합니다.</p>
-          </div>
+          <p class="teacher-name">하○○ <span class="badge">예시</span></p>
+          <p class="teacher-role">체형 밸런스 · 저녁 그룹</p>
+          <p>퇴근 후 수업을 주로 맡습니다. 하루 종일 앉아 있던 몸을 푸는 순서로 시작합니다.</p>
         </li>
       </ul>
     </div>
@@ -371,7 +346,7 @@
         <div class="loc-actions">
           <a class="btn btn-outline" href="https://map.naver.com/" target="_blank" rel="noopener">네이버 지도<span class="sr-only"> (새 창)</span></a>
           <a class="btn btn-outline" href="https://map.kakao.com/" target="_blank" rel="noopener">카카오맵<span class="sr-only"> (새 창)</span></a>
-          <a class="btn btn-outline" href="tel:01000000000">전화 걸기</a>
+          <a class="btn btn-outline" href="tel:010-0000-0000">전화 걸기</a>
         </div>
       </div>
     </div>
@@ -383,7 +358,7 @@
       <div class="booking-intro">
         <h2 class="section-title" id="booking-title">1회 체험 예약</h2>
         <p>남겨 주시면 영업시간 안에 문자로 연락드립니다. 급하시면 전화가 가장 빠릅니다.</p>
-        <p class="booking-phone"><a href="tel:01000000000">010-0000-0000</a></p>
+        <p class="booking-phone"><a href="tel:010-0000-0000">010-0000-0000</a></p>
         <p class="sample-note sample-note-dark">샘플 사이트라 실제로 전송되지 않습니다.</p>
       </div>
       <form class="form" id="booking-form" novalidate>
@@ -426,19 +401,20 @@
           <textarea id="f-memo" name="memo" rows="3" maxlength="300" placeholder="예: 필라테스는 처음이에요"></textarea>
         </div>
         <div class="field field-full consent">
+          <div class="consent-box" id="consent-desc">
+            <p><strong>개인정보 수집·이용 안내</strong></p>
+            <ul>
+              <li>수집 항목: 이름, 연락처, 희망 수업·시간, (선택) 남기신 말</li>
+              <li>이용 목적: 체험 수업 예약 확인 연락</li>
+              <li>보유 기간: 예약일로부터 3개월 후 파기 <span class="badge">예시</span></li>
+              <li>동의하지 않으셔도 됩니다. 이 경우 전화로 예약해 주세요.</li>
+            </ul>
+            <a href="privacy.html">개인정보처리방침 전문 보기</a>
+          </div>
           <label class="check">
-            <input id="f-agree" name="agree" type="checkbox" required>
+            <input id="f-agree" name="agree" type="checkbox" required aria-describedby="consent-desc">
             <span>개인정보 수집·이용에 동의합니다 <span class="req">(필수)</span></span>
           </label>
-          <details class="consent-detail">
-            <summary>수집 내용 보기</summary>
-            <ul>
-              <li>수집 항목: 이름, 연락처, 희망 수업·시간, 남기신 말</li>
-              <li>이용 목적: 체험 수업 예약 확인 연락</li>
-              <li>보유 기간: 예약일로부터 3개월 후 파기</li>
-              <li>동의하지 않을 수 있으며, 이 경우 전화로 예약해 주세요.</li>
-            </ul>
-          </details>
           <p class="error" id="e-agree" hidden>개인정보 수집·이용에 동의해 주세요.</p>
         </div>
         <div class="field-full">
@@ -455,23 +431,20 @@
   <div class="wrap footer-grid">
     <div>
       <p class="footer-logo">숨 필라테스</p>
-      <p class="footer-sample">포트폴리오용 샘플 사이트 · 실제 업체가 아닙니다</p>
+      <p>소수 정원 기구 필라테스 · 서울 ○○구</p>
     </div>
     <div class="footer-info">
-      <p>대표 ○○○ · 사업자등록번호 000-00-00000 (예시)</p>
-      <p>서울 ○○구 ○○로 00, 2층 · <a href="tel:01000000000">010-0000-0000</a></p>
-      <p>사진: 샘플용 AI 생성 이미지 (실제 업체·인물 아님)</p>
-      <details class="privacy" id="privacy">
-        <summary>개인정보처리방침</summary>
-        <p>체험 예약 폼으로 받은 이름·연락처·희망 수업·시간·남기신 말은 예약 확인 연락에만 쓰고, 예약일로부터 3개월 후 파기합니다. 제3자에게 제공하지 않습니다. 문의: 010-0000-0000 (예시 문구 — 납품 시 업체 정보로 바꿉니다)</p>
-      </details>
+      <p>상호 숨 필라테스 · 대표 ○○○ · 사업자등록번호 000-00-00000 (예시)</p>
+      <p>서울 ○○구 ○○로 00, 2층 · <a href="tel:010-0000-0000">010-0000-0000</a></p>
+      <p><a class="footer-privacy" href="privacy.html"><strong>개인정보처리방침</strong></a></p>
     </div>
+    <p class="footer-sample"><strong>포트폴리오용 샘플 사이트 · 실제 업체가 아닙니다.</strong> 사진은 AI로 만든 예시 이미지이며, 강사·가격·시간표 등 정보는 모두 예시입니다.</p>
     <p class="copy">© 2026 숨 필라테스 (샘플)</p>
   </div>
 </footer>
 
 <nav class="mobile-bar" aria-label="빠른 연락">
-  <a class="mbar-btn mbar-call" href="tel:01000000000">
+  <a class="mbar-btn mbar-call" href="tel:010-0000-0000">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.6 3h3l1.5 4.2-2 1.3a11 11 0 0 0 6.4 6.4l1.3-2L21 14.4v3A2.6 2.6 0 0 1 18.4 20C10.5 19.5 4.5 13.5 4 5.6A2.6 2.6 0 0 1 6.6 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
     전화
   </a>

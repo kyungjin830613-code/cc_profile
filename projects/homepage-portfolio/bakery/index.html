@@ -14,16 +14,15 @@
   <meta property="og:site_name" content="오븐앤그레인 (샘플)">
   <meta property="og:title" content="오븐앤그레인 — 아침 8시, 첫 빵이 나옵니다">
   <meta property="og:description" content="천연발효 빵과 커피, 서울 ○○구 동네 베이커리 카페. 포트폴리오용 샘플 사이트입니다.">
+  <meta property="og:url" content="https://example.com/bakery/">
   <meta property="og:image" content="https://example.com/bakery/images/bakery-hero.webp">
   <meta property="og:image:width" content="1344">
   <meta property="og:image:height" content="752">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/NotoSerifKR-SemiBold.subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="images/bakery-hero.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
 
@@ -32,7 +31,7 @@
     "@context": "https://schema.org",
     "@type": "Bakery",
     "name": "오븐앤그레인 (포트폴리오 샘플)",
-    "description": "포트폴리오용 샘플 사이트입니다. 실제 업체가 아니며 아래 정보는 모두 예시 값입니다.",
+    "description": "포트폴리오용 샘플 사이트입니다. 실제 업체가 아니며 모든 정보는 예시입니다.",
     "url": "https://example.com/bakery/",
     "image": "https://example.com/bakery/images/bakery-hero.webp",
     "telephone": "010-0000-0000",
@@ -43,7 +42,7 @@
       "addressCountry": "KR",
       "addressRegion": "서울특별시",
       "addressLocality": "○○구",
-      "streetAddress": "○○로 00 (예시 주소)"
+      "streetAddress": "○○로 00, 1층"
     },
     "openingHoursSpecification": [
       {
@@ -59,7 +58,7 @@
         "closes": "18:00"
       }
     ],
-    "acceptsReservations": "True"
+    "areaServed": "서울특별시 ○○구"
   }
   </script>
 </head>
@@ -88,13 +87,14 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-text">
-          <p class="kicker">서울 ○○구 · 천연발효 빵집 · 매일 오전 8시 문 엶</p>
+          <p class="kicker">서울 ○○구 · 천연발효 빵집 · 월요일 휴무</p>
           <h1 id="hero-title" class="display">아침 여덟 시,<br>첫 빵이 오븐에서<br>나옵니다</h1>
           <p class="lead">발효종을 매일 이어 키우고, 반죽은 하룻밤 천천히 둡니다. 출근길에 들러 따뜻한 빵 한 덩이와 커피 한 잔 가져가세요.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="#today">오늘 나오는 빵</a>
             <a class="btn btn-ghost" href="#order">단체 주문 문의</a>
           </div>
+          <p class="hero-phone">전화 <a href="tel:010-0000-0000">010-0000-0000</a> · 화–일 08:00 오픈</p>
           <p class="sample-note">포트폴리오용 샘플 사이트 · 실제 업체가 아닙니다</p>
         </div>
         <figure class="hero-media">
@@ -153,62 +153,68 @@
           <h2 id="menu-title" class="sec-title">가장 많이 찾으시는 여섯 가지</h2>
           <p class="sec-desc">가격과 알레르기 정보는 샘플 예시입니다. 실제 판매 시에는 원재료 기준으로 매장 안내문과 같게 표기합니다.</p>
         </header>
-        <ul class="menu-grid">
-          <li class="menu-item">
-            <img src="images/menu-sourdough.webp" width="800" height="600" alt="단면에 기공이 보이는 시골 사워도우와 버터" loading="lazy" decoding="async">
-            <div class="menu-meta">
-              <h3>시골 사워도우</h3>
-              <p class="price">7,500원</p>
-            </div>
-            <p class="menu-desc">밀가루, 물, 소금, 발효종. 겉은 단단하고 속은 촉촉해요.</p>
-            <p class="allergy"><span>알레르기</span> 밀</p>
-          </li>
-          <li class="menu-item">
-            <img src="images/menu-croissant.webp" width="800" height="600" alt="결이 겹겹이 보이는 버터 크루아상" loading="lazy" decoding="async">
-            <div class="menu-meta">
-              <h3>버터 크루아상</h3>
-              <p class="price">4,200원</p>
-            </div>
-            <p class="menu-desc">버터를 접어 넣은 반죽을 사흘에 걸쳐 만듭니다.</p>
-            <p class="allergy"><span>알레르기</span> 밀, 우유, 달걀</p>
-          </li>
-          <li class="menu-item">
-            <img src="images/menu-campagne.webp" width="800" height="600" alt="칼집 무늬가 있는 둥근 깜파뉴 두 덩이" loading="lazy" decoding="async">
-            <div class="menu-meta">
-              <h3>호두 깜파뉴</h3>
-              <p class="price">8,000원</p>
-            </div>
-            <p class="menu-desc">통밀을 섞은 반죽에 구운 호두를 넣었어요. 반 덩이도 팔아요.</p>
-            <p class="allergy"><span>알레르기</span> 밀, 호두</p>
-          </li>
-          <li class="menu-item">
-            <img src="images/menu-cinnamon.webp" width="800" height="600" alt="아이싱을 뿌린 시나몬 롤" loading="lazy" decoding="async">
-            <div class="menu-meta">
-              <h3>시나몬 롤</h3>
-              <p class="price">4,800원</p>
-            </div>
-            <p class="menu-desc">오후 3시 판에만 나옵니다. 위에 바닐라 아이싱을 얹어요.</p>
-            <p class="allergy"><span>알레르기</span> 밀, 우유, 달걀</p>
-          </li>
-          <li class="menu-item">
-            <img src="images/menu-tart.webp" width="800" height="600" alt="라즈베리와 블루베리를 올린 과일 타르트" loading="lazy" decoding="async">
-            <div class="menu-meta">
-              <h3>제철 과일 타르트</h3>
-              <p class="price">6,500원</p>
-            </div>
-            <p class="menu-desc">계절마다 과일이 바뀝니다. 지금은 베리류를 올려요.</p>
-            <p class="allergy"><span>알레르기</span> 밀, 우유, 달걀 · 과일은 계절별 상이</p>
-          </li>
-          <li class="menu-item">
-            <img src="images/menu-scone.webp" width="800" height="600" alt="설탕을 뿌린 삼각형 크랜베리 스콘" loading="lazy" decoding="async">
-            <div class="menu-meta">
-              <h3>크랜베리 스콘</h3>
-              <p class="price">3,800원</p>
-            </div>
-            <p class="menu-desc">겉에 굵은 설탕을 뿌려 구웠어요. 커피와 함께 많이 찾으세요.</p>
-            <p class="allergy"><span>알레르기</span> 밀, 우유, 달걀</p>
-          </li>
-        </ul>
+        <div class="menu-board">
+          <figure class="menu-photo">
+            <img src="images/bakery-pastries.webp" width="1168" height="880" alt="과일 타르트와 아이싱을 올린 시나몬 롤, 크랜베리 스콘이 대리석 테이블에 놓여 있다" loading="lazy" decoding="async">
+            <figcaption>오후 3시 판. 타르트·시나몬 롤·스콘이 함께 나옵니다.</figcaption>
+          </figure>
+          <ul class="menu-list">
+            <li class="menu-item">
+              <div class="menu-meta">
+                <h3>시골 사워도우</h3>
+                <span class="leader" aria-hidden="true"></span>
+                <p class="price">7,500원</p>
+              </div>
+              <p class="menu-desc">밀가루, 물, 소금, 발효종. 겉은 단단하고 속은 촉촉해요.</p>
+              <p class="allergy"><span>알레르기</span> 밀</p>
+            </li>
+            <li class="menu-item">
+              <div class="menu-meta">
+                <h3>버터 크루아상</h3>
+                <span class="leader" aria-hidden="true"></span>
+                <p class="price">4,200원</p>
+              </div>
+              <p class="menu-desc">버터를 접어 넣은 반죽을 사흘에 걸쳐 만듭니다.</p>
+              <p class="allergy"><span>알레르기</span> 밀, 우유, 달걀</p>
+            </li>
+            <li class="menu-item">
+              <div class="menu-meta">
+                <h3>호두 깜파뉴</h3>
+                <span class="leader" aria-hidden="true"></span>
+                <p class="price">8,000원</p>
+              </div>
+              <p class="menu-desc">통밀을 섞은 반죽에 구운 호두를 넣었어요. 반 덩이도 팔아요.</p>
+              <p class="allergy"><span>알레르기</span> 밀, 호두</p>
+            </li>
+            <li class="menu-item">
+              <div class="menu-meta">
+                <h3>시나몬 롤</h3>
+                <span class="leader" aria-hidden="true"></span>
+                <p class="price">4,800원</p>
+              </div>
+              <p class="menu-desc">오후 3시 판에만 나옵니다. 위에 바닐라 아이싱을 얹어요.</p>
+              <p class="allergy"><span>알레르기</span> 밀, 우유, 달걀</p>
+            </li>
+            <li class="menu-item">
+              <div class="menu-meta">
+                <h3>제철 과일 타르트</h3>
+                <span class="leader" aria-hidden="true"></span>
+                <p class="price">6,500원</p>
+              </div>
+              <p class="menu-desc">계절마다 과일이 바뀝니다. 지금은 베리류를 올려요.</p>
+              <p class="allergy"><span>알레르기</span> 밀, 우유, 달걀 · 과일은 계절별 상이</p>
+            </li>
+            <li class="menu-item">
+              <div class="menu-meta">
+                <h3>크랜베리 스콘</h3>
+                <span class="leader" aria-hidden="true"></span>
+                <p class="price">3,800원</p>
+              </div>
+              <p class="menu-desc">겉에 굵은 설탕을 뿌려 구웠어요. 커피와 함께 많이 찾으세요.</p>
+              <p class="allergy"><span>알레르기</span> 밀, 우유, 달걀</p>
+            </li>
+          </ul>
+        </div>
         <p class="note">같은 주방에서 땅콩·대두·호두 등을 함께 다룹니다. 알레르기가 있으시면 주문 전에 꼭 말씀해 주세요.</p>
       </div>
     </section>
@@ -258,7 +264,7 @@
           <div class="story-text">
             <p class="story-step">아침</p>
             <h3>동네 사람들이 먼저 찾는 자리</h3>
-            <p>출근 전 빵을 사 가는 분, 아이 등원 후 커피를 마시는 분이 많아요. 그날 구운 빵은 그날 팔고, 남은 빵은 다음 날 아침에 할인해 팔거나 나눔합니다.</p>
+            <p>출근 전에 빵을 사 가는 분, 아이를 등원시키고 커피 한 잔 하러 오는 분이 많아요. 그날 구운 빵은 그날만 팔아서, 저녁에는 진열대가 많이 비어 있을 수 있어요.</p>
           </div>
         </article>
       </div>
@@ -351,25 +357,11 @@
       </div>
     </section>
 
-    <!-- 인스타그램 -->
-    <section class="section section-alt insta" id="instagram" aria-labelledby="insta-title">
-      <div class="wrap">
-        <header class="sec-head sec-head-row">
-          <div>
-            <p class="sec-no"><span>@</span> 인스타그램</p>
-            <h2 id="insta-title" class="sec-title">그날 나온 빵은 아침마다 올려요</h2>
-          </div>
-          <a class="btn btn-ghost" href="https://www.instagram.com/" target="_blank" rel="noopener">인스타그램 보기</a>
-        </header>
-        <ul class="insta-grid">
-          <li><img src="images/insta-croissants.webp" width="600" height="450" alt="선반 위에 쌓인 크루아상" loading="lazy" decoding="async"></li>
-          <li><img src="images/bakery-pastries.webp" width="1168" height="880" alt="여러 가지 타르트와 시나몬 롤, 스콘" loading="lazy" decoding="async"></li>
-          <li><img src="images/insta-shelf.webp" width="600" height="445" alt="나무 선반에 진열된 둥근 빵들" loading="lazy" decoding="async"></li>
-          <li><img src="images/bakery-croissant.webp" width="1168" height="880" alt="크루아상과 라테" loading="lazy" decoding="async"></li>
-          <li><img src="images/bakery-hands.webp" width="1168" height="880" alt="반죽을 빚는 손" loading="lazy" decoding="async"></li>
-          <li><img src="images/bakery-sourdough.webp" width="1168" height="880" alt="썰어 둔 사워도우" loading="lazy" decoding="async"></li>
-        </ul>
-        <p class="note">샘플 이미지입니다. 납품 시 실제 계정 게시물 사진으로 바꾸거나 계정 위젯을 연결합니다.</p>
+    <!-- 인스타그램 (사진 위젯 대신 한 줄 안내: 납품 시 실제 게시물 사진 또는 위젯으로 바꿀 수 있음) -->
+    <section class="insta-band" id="instagram" aria-labelledby="insta-title">
+      <div class="wrap insta-inner">
+        <h2 id="insta-title" class="insta-title">그날 나온 빵과 휴무 소식은 아침마다 인스타그램에 올려요</h2>
+        <a class="btn btn-ghost" href="https://www.instagram.com/" target="_blank" rel="noopener">인스타그램 보기<span class="sr-only"> (새 창)</span></a>
       </div>
     </section>
 
@@ -384,11 +376,11 @@
         </header>
         <form class="order-form" id="order-form" novalidate>
           <div class="field">
-            <label for="f-name">이름 <span class="req" aria-hidden="true">*</span></label>
+            <label for="f-name">이름 <span class="req">(필수)</span></label>
             <input id="f-name" name="name" type="text" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="f-phone">연락처 <span class="req" aria-hidden="true">*</span></label>
+            <label for="f-phone">연락처 <span class="req">(필수)</span></label>
             <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
           </div>
           <div class="field-row">
@@ -406,21 +398,22 @@
             </div>
           </div>
           <div class="field">
-            <label for="f-msg">요청 내용</label>
+            <label for="f-msg">요청 내용 <span class="opt">(선택)</span></label>
             <textarea id="f-msg" name="message" rows="4" placeholder="예: 토요일 오전 10시, 크루아상과 스콘 20개"></textarea>
           </div>
           <div class="consent">
-            <details>
-              <summary>개인정보 수집·이용 안내 보기</summary>
+            <div class="consent-box" id="consent-desc">
+              <p><strong>개인정보 수집·이용 안내</strong></p>
               <ul>
-                <li>수집 항목: 이름, 연락처, 주문 내용</li>
+                <li>수집 항목: 이름, 연락처, (선택) 주문 종류·날짜·요청 내용</li>
                 <li>이용 목적: 주문 문의 답변과 예약 확인</li>
-                <li>보유 기간: 문의 처리 후 3개월 뒤 파기</li>
-                <li>동의를 거부할 수 있으며, 이 경우 폼 대신 전화로 문의해 주세요.</li>
+                <li>보유 기간: 문의 처리 후 3개월 뒤 파기 <span class="tag">예시</span></li>
+                <li>동의하지 않으셔도 됩니다. 이 경우 전화로 문의해 주세요.</li>
               </ul>
-            </details>
+              <a href="privacy.html">개인정보처리방침 전문 보기</a>
+            </div>
             <label class="check" for="f-agree">
-              <input id="f-agree" name="agree" type="checkbox" required>
+              <input id="f-agree" name="agree" type="checkbox" required aria-describedby="consent-desc">
               <span>개인정보 수집·이용에 동의합니다 <span class="req">(필수)</span></span>
             </label>
           </div>
@@ -440,15 +433,17 @@
         <p>천연발효 빵 · 커피 · 단체 주문</p>
       </div>
       <div class="footer-info">
+        <p>상호 오븐앤그레인 · 대표 ○○○ · 사업자등록번호 000-00-00000 (예시)</p>
         <p>서울 ○○구 ○○로 00, 1층 (예시) · <a href="tel:010-0000-0000">010-0000-0000</a></p>
         <p>화–금 08:00–20:00 · 토·일 08:00–18:00 · 월 휴무</p>
-        <p>사업자 정보 자리: 상호 · 대표자 · 사업자등록번호 (납품 시 기재)</p>
+        <p><a href="privacy.html"><strong>개인정보처리방침</strong></a></p>
       </div>
-      <p class="footer-sample"><strong>포트폴리오용 샘플 사이트 · 실제 업체가 아닙니다.</strong> 이름·주소·전화·가격·영업시간은 모두 예시이며, 사진은 AI로 만든 샘플 이미지입니다.</p>
+      <p class="footer-sample"><strong>포트폴리오용 샘플 사이트 · 실제 업체가 아닙니다.</strong> 사진은 AI로 만든 예시 이미지이며, 이름·주소·전화·가격·영업시간은 모두 예시입니다.</p>
+      <p class="footer-copy">© 2026 오븐앤그레인 (샘플)</p>
     </div>
   </footer>
 
-  <nav class="mobile-bar" aria-label="빠른 연결">
+  <nav class="mobile-bar" aria-label="빠른 연락">
     <a href="tel:010-0000-0000"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>전화</a>
     <a href="#location"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>길찾기</a>
   </nav>
