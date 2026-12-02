@@ -6,9 +6,10 @@ import { ADVICE, LUCKY_COLORS, LUCKY_THINGS, TIME_SLOTS, TIME_TIPS } from './con
 import { FIELDS, FIELD_IDS } from './content/fields';
 import { TOTAL, TONES } from './content/total';
 import { addDays, dayNum, kstDay, weekDays } from './dates';
-import { fortuneOf, half, minutesToPreview, starsOf, subjectOf, tomorrowOpen, weekFlow, type Tab } from './fortune';
+import { fortuneOf, half, minutesToPreview, starsOf, subjectOf, tomorrowOpen, weekFlow, type Fortune, type Tab } from './fortune';
 import { FRIEND_MAX, type Data, addFriend, emptyData, markChecked, restore, serialize, streak } from './store';
-import { SIGNS, TTI, goodTti, lichunDay, signOf, todaysMatch, ttiOf } from './zodiac';
+import { SIGNS, TTI, birthProblem, goodTti, lichunDay, signOf, todaysMatch, ttiOf } from './zodiac';
+import { popTarget } from './nav';
 
 const kst = (iso: string) => new Date(`${iso}+09:00`).getTime();
 const ALL_TOTAL = TONES.flatMap((t) => TOTAL[t]);
@@ -37,6 +38,16 @@ describe('띠(입춘 기준)', () => {
   it('2025년 입춘(2월 3일) 경계: 2/2 용띠, 2/3 뱀띠', () => {
     expect(TTI[ttiOf('2025-02-02').tti]).toBe('용');
     expect(TTI[ttiOf('2025-02-03').tti]).toBe('뱀');
+  });
+  it('입춘 표가 실제 절입 시각(한국 시간)과 맞다: 1984 2/5 0:19, 2021 2/3 23:59, 2024 2/4 17:27, 2025 2/3 23:10', () => {
+    // 출처: 한국천문연구원 역서 기반 절입 시각 표, 일본 국립천문대 역요항(2021·2025), 천문 계산(1920~2040 전 구간 일치 확인)
+    expect(lichunDay(1984)).toBe(5);
+    expect(TTI[ttiOf('1984-02-04').tti]).toBe('돼지');
+    expect(TTI[ttiOf('1984-02-05').tti]).toBe('쥐');
+    expect(lichunDay(2021)).toBe(3);
+    expect(TTI[ttiOf('2021-02-03').tti]).toBe('소');
+    expect(lichunDay(2024)).toBe(4);
+    expect(lichunDay(2025)).toBe(3);
   });
   it('12띠가 12년마다 돈다(2020 쥐 ~ 2031 돼지)', () => {
     expect(Array.from({ length: 12 }, (_, i) => TTI[ttiOf(`${2020 + i}-06-01`).tti])).toEqual(TTI);
@@ -100,6 +111,19 @@ describe('문구 풀', () => {
     expect(TIME_SLOTS.length).toBe(8);
     expect(TIME_TIPS.every((t) => t.length === 6)).toBe(true);
   });
+  it('같은 틀이 되풀이되지 않는다: 풀마다 첫 문장 "~날이에요."·둘째 문장 "~보세요."가 70% 이하', () => {
+    const pools = [...TONES.map((t) => TOTAL[t]), ...FIELD_IDS.map((f) => FIELDS[f])];
+    for (const pool of pools) {
+      const first = pool.filter((s) => s.slice(0, s.indexOf('. ') + 1).endsWith('날이에요.')).length;
+      const rest = pool.filter((s) => s.endsWith('보세요.')).length;
+      expect(first / pool.length, pool[0]).toBeLessThanOrEqual(0.7);
+      expect(rest / pool.length, pool[0]).toBeLessThanOrEqual(0.7);
+    }
+  });
+  it('뜬구름·예언 말투가 없다(행동 없이 "좋은 일이 생겨요"류, 오타)', () => {
+    const text = [...ALL_TOTAL, ...FIELD_IDS.flatMap((f) => FIELDS[f]), ...ADVICE].join('\n');
+    for (const w of ['예정된', '좋은 일이 생길', '찾아와요.\n', '한 번 씩', '쿠키 같은', '순풍이에요', '답이 와요', '주인공이 되는']) expect(text, w).not.toContain(w);
+  });
   it('띠 탭과 별자리 탭은 서로 다른 절반을 쓴다', () => {
     for (const t of TONES) {
       const a = new Set(half(TOTAL[t], 'tti'));
@@ -126,6 +150,33 @@ describe('날짜 고정과 비반복', () => {
         const seq = Array.from({ length: 395 }, (_, i) => fortuneOf(s, addDays('2026-12-01', i)).total);
         for (let i = 0; i + 30 <= seq.length; i += 1) expect(new Set(seq.slice(i, i + 30)).size, `${b} ${tab} ${i}`).toBe(30);
       }
+  });
+  it('총운뿐 아니라 조언·분야 4개·행운 물건도 30일 안에 되풀이되지 않는다', () => {
+    for (const b of BIRTHS.slice(0, 12))
+      for (const tab of ['tti', 'star'] as Tab[]) {
+        const s = subjectOf(b, tab);
+        const seq = Array.from({ length: 120 }, (_, i) => fortuneOf(s, addDays('2026-12-20', i)));
+        const slots = [(f: Fortune) => f.advice, (f: Fortune) => f.thing, ...FIELD_IDS.map((id) => (f: Fortune) => f.fields[id])];
+        for (const get of slots)
+          for (let i = 0; i + 30 <= seq.length; i++) expect(new Set(seq.slice(i, i + 30).map(get)).size).toBe(30);
+      }
+  });
+  it('친구끼리 비교: 같은 해 같은 띠·같은 별자리는 같은 운세, 다른 띠·별자리끼리는 거의 겹치지 않는다', () => {
+    // 같은 90년생 말띠 둘(생일이 달라도) = 같은 띠 운세
+    expect(fortuneOf(subjectOf('1990-03-01', 'tti'), '2026-12-03')).toEqual(fortuneOf(subjectOf('1990-11-30', 'tti'), '2026-12-03'));
+    // 별자리 12개를 1년 동안 하루씩 짝지어 비교: 총운이 같은 짝은 3% 미만
+    const people = Array.from({ length: 12 }, (_, i) => subjectOf(`1990-${String(i + 1).padStart(2, '0')}-10`, 'star'));
+    let pairs = 0;
+    let same = 0;
+    for (let d = 0; d < 365; d++) {
+      const fs = people.map((p) => fortuneOf(p, addDays('2026-12-01', d)).total);
+      for (let a = 0; a < 12; a++)
+        for (let b = a + 1; b < 12; b++) {
+          pairs++;
+          if (fs[a] === fs[b]) same++;
+        }
+    }
+    expect(same / pairs).toBeLessThan(0.03);
   });
   it('같은 날 띠 탭과 별자리 탭의 총운은 서로 다르다', () => {
     for (const b of BIRTHS.slice(0, 20))
@@ -209,6 +260,22 @@ describe('친구·가족과 저장', () => {
     expect(addFriend(d, '엄마', '2027-01-01', '2026-12-03').error).toBe('birth');
     expect(addFriend(d, '엄마', '1990-02-30', '2026-12-03').error).toBe('birth');
     expect(addFriend(d, '아주아주긴이름입니다', '1990-02-03', '2026-12-03', 'x').data.friends[0].name).toBe('아주아주긴이름입');
+  });
+  it('생년월일 안내: 덜 고름·오늘 이후·1920년 전을 가려낸다(오늘·100세 넘은 1920년생은 허용)', () => {
+    expect(birthProblem('1990-00-00', '2026-12-03')).toBe('incomplete');
+    expect(birthProblem('1990-02-30', '2026-12-03')).toBe('incomplete');
+    expect(birthProblem('2026-12-04', '2026-12-03')).toBe('future');
+    expect(birthProblem('1919-12-31', '2026-12-03')).toBe('too-old');
+    expect(birthProblem('2026-12-03', '2026-12-03')).toBeNull();
+    expect(birthProblem('1920-03-01', '2026-12-03')).toBeNull();
+  });
+  it('뒤로 가기: 안내 2장 → 1장, 생년월일을 넣은 뒤엔 안내 대신 홈(그 기록은 건너뜀)', () => {
+    expect(popTarget({ screen: 'intro', step: 0 }, false)).toEqual({ screen: 'intro', step: 0, skip: false });
+    expect(popTarget({ screen: 'intro' }, false)).toEqual({ screen: 'intro', step: 0, skip: false });
+    expect(popTarget({ screen: 'intro', step: 1 }, false)).toEqual({ screen: 'intro', step: 1, skip: false });
+    expect(popTarget({ screen: 'intro', step: 1 }, true)).toEqual({ screen: 'home', step: 0, skip: true });
+    expect(popTarget({ screen: 'field', field: 'money' }, true)).toEqual({ screen: 'field', step: 0, skip: false });
+    expect(popTarget(null, true)).toEqual({ screen: 'home', step: 0, skip: false });
   });
   it('오늘 잘 맞는 띠: 육합·삼합 3개 가운데 2개, 날마다 바뀐다', () => {
     expect(goodTti(6).sort((a, b) => a - b)).toEqual([2, 7, 10]); // 말 ↔ 양(육합), 호랑이·개(삼합)

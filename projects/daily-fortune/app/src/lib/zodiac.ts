@@ -71,6 +71,14 @@ export function isValidBirth(birth: unknown, today: string): birth is string {
   return isDay(birth) && birth >= MIN_BIRTH && birth <= today && parts(birth).y <= MAX_YEAR;
 }
 
+/** 생년월일 고르기 안내: 아직 덜 골랐는지, 오늘 이후 날짜인지 */
+export function birthProblem(birth: string, today: string): 'incomplete' | 'future' | 'too-old' | null {
+  if (!isDay(birth)) return 'incomplete';
+  if (birth > today) return 'future';
+  if (birth < MIN_BIRTH) return 'too-old';
+  return null;
+}
+
 // 서로 잘 맞는 띠: 육합(짝) + 삼합(셋이 한 무리). 전통 띠 궁합에서 '잘 맞는 띠'로 꼽는 관계.
 const LIUHE = [1, 0, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
 const SANHE = [

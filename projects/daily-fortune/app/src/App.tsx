@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Button, useAppearance } from '@toss/tds-mobile';
 import { emptySvg, signSvg, starPath, ttiSvg } from './lib/art';
 import { FIELD_IDS, FIELD_NAME, type FieldId } from './lib/content/fields';
@@ -7,11 +7,21 @@ import { STAR_MOOD, TAB_NAME, fortuneOf, minutesToPreview, subjectOf, tomorrowOp
 import { NOTICE, cardMessage, drawShareCard, type CardInput } from './lib/shareImage';
 import { FRIEND_MAX, NAME_MAX, addFriend, cleanName, emptyData, markChecked, removeFriend, restore, serialize, streak, type Data } from './lib/store';
 import { haptic, inToss, loadItem, saveItem, shareCard } from './lib/toss';
-import { MIN_BIRTH, SIGNS, TTI, lichunDay, signOf, signRange, todaysMatch, ttiName, ttiOf } from './lib/zodiac';
+import { MIN_BIRTH, SIGNS, TTI, birthProblem, lichunDay, signOf, signRange, todaysMatch, ttiName, ttiOf } from './lib/zodiac';
+import { popTarget, type Nav, type Screen } from './lib/nav';
 
 const STORE_KEY = 'oneul-unse-han-jang.v1';
-type Screen = 'intro' | 'birth' | 'home' | 'field' | 'week' | 'tomorrow' | 'friends' | 'friendAdd' | 'record' | 'share';
-type Nav = { screen: Screen; field?: FieldId };
+
+/** 생년월일을 다 골랐는데 쓸 수 없을 때 알려 주는 말 */
+const BIRTH_HINT = { future: '오늘 이후 날짜는 고를 수 없어요. 태어난 날을 다시 골라 주세요.', 'too-old': '1920년 이후 날짜만 고를 수 있어요.' } as const;
+function BirthHint({ birth, today }: { birth: string; today: string }) {
+  const p = birthProblem(birth, today);
+  return p === 'future' || p === 'too-old' ? (
+    <p className="error pad-x" role="alert">
+      {BIRTH_HINT[p]}
+    </p>
+  ) : null;
+}
 
 function useDark(): boolean {
   const { colorScheme } = useAppearance();
@@ -219,13 +229,21 @@ export default function App() {
 
 
   // 휴대폰 '뒤로'
+  const onboardedRef = useRef(false);
+  useEffect(() => {
+    onboardedRef.current = stored.onboarded;
+  }, [stored.onboarded]);
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
       const st = e.state as Nav | null;
       setStatus('');
       setShareImg('');
-      if (st?.field) setField(st.field);
-      setScreen(st?.screen ?? 'home');
+      if (st?.field) setField(st.field as FieldId);
+      const t = popTarget(st, onboardedRef.current);
+      setIntroStep(t.step);
+      setScreen(t.screen);
+      // 생년월일을 넣은 뒤 남아 있는 안내 기록은 건너뛴다(홈에서 뒤로 = 앱 닫기)
+      if (t.skip) window.history.back();
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -242,7 +260,7 @@ export default function App() {
   const go = (s: Screen, extra: Omit<Nav, 'screen'> = {}, replace = false) => {
     setStatus('');
     setShareImg('');
-    if (extra.field) setField(extra.field);
+    if (extra.field) setField(extra.field as FieldId);
     const st: Nav = { screen: s, ...extra };
     try {
       if (replace) window.history.replaceState(st, '');
@@ -441,7 +459,19 @@ export default function App() {
         </section>
         <div className="cta">
           {introStep === 0 ? (
-            <Button display="block" size="xlarge" onClick={() => setIntroStep(1)}>
+            <Button
+              display="block"
+              size="xlarge"
+              onClick={() => {
+                // 안내 2장도 기록에 남겨, 뒤로를 누르면 앱을 닫지 않고 1장으로 돌아간다
+                try {
+                  window.history.pushState({ screen: 'intro', step: 1 } satisfies Nav, '');
+                } catch {
+                  /* 기록 못 해도 다음 장은 뜬다 */
+                }
+                setIntroStep(1);
+              }}
+            >
               다음
             </Button>
           ) : (
@@ -473,6 +503,8 @@ export default function App() {
         </div>
         {ok ? (
           <BirthInfo birth={birthDraft} />
+        ) : birthProblem(birthDraft, today) !== 'incomplete' ? (
+          <BirthHint birth={birthDraft} today={today} />
         ) : (
           <div className="empty small-empty">
             <Svg svg={emptySvg()} className="empty-svg" />
@@ -715,7 +747,7 @@ export default function App() {
           <p className="field-label">생년월일(양력)</p>
           <BirthPicker value={fBirth} onChange={setFBirth} today={today} idp="fr" />
         </div>
-        {validBirth(fBirth, today) && <BirthInfo birth={fBirth} />}
+        {validBirth(fBirth, today) ? <BirthInfo birth={fBirth} /> : <BirthHint birth={fBirth} today={today} />}
         {fError && (
           <p className="error pad-x" role="alert">
             {fError}
