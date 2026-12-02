@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 납품 시 바꿀 곳: title, description, og:*, canonical 주소, 구조화 데이터 -->
+  <title>결 인테리어 | 서울 ○○구 아파트 리모델링 (포트폴리오 샘플)</title>
+  <meta name="description" content="서울 ○○구 아파트 리모델링. 상담·실측부터 입주 점검까지 한 팀이 맡고, 공정표를 매주 공유합니다. ※ 포트폴리오용 샘플 사이트로 실제 업체가 아닙니다.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://example.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="결 인테리어 (샘플)">
+  <meta property="og:title" content="결 인테리어 — 살던 집이 새집처럼">
+  <meta property="og:description" content="서울 ○○구 아파트 리모델링 샘플 사이트. 시공 사례, 과정, 견적 문의.">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/images/interior-hero.webp">
+  <meta property="og:image:width" content="1344">
+  <meta property="og:image:height" content="752">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="images/interior-hero.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "결 인테리어 (포트폴리오 샘플)",
+    "description": "포트폴리오용 샘플 사이트입니다. 실제 업체가 아니며 모든 정보는 예시입니다.",
+    "url": "https://example.com/",
+    "image": "https://example.com/images/interior-hero.webp",
+    "telephone": "010-0000-0000",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "○○로 00, 1층",
+      "addressLocality": "○○구",
+      "addressRegion": "서울특별시",
+      "addressCountry": "KR"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    }],
+    "areaServed": "서울특별시 ○○구"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="gnb">
+    <nav class="gnb__inner" aria-label="주 메뉴">
+      <a class="brand" href="#top" aria-label="결 인테리어 처음으로">
+        <span class="brand__mark" aria-hidden="true">결</span>
+        <span class="brand__name">결 인테리어</span>
+      </a>
+      <ul class="gnb__menu">
+        <li><a href="#cases">시공사례</a></li>
+        <li><a href="#process">과정</a></li>
+        <li><a class="gnb__cta" href="#contact">견적 문의</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 1. 히어로 -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="eyebrow">아파트 리모델링 · 서울 ○○구</p>
+        <h1 id="hero-title" class="display">살던 집이 새집처럼.</h1>
+        <p class="lead">철거부터 입주 청소까지, 한 팀이 끝까지 맡습니다.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#contact">무료 견적 상담</a>
+          <a class="btn btn--ghost" href="#cases">시공 사례 보기</a>
+        </div>
+        <p class="hero__phone">상담 전화 <a href="tel:010-0000-0000">010-0000-0000</a> · 평일 09:00–18:00</p>
+        <p class="sample-note">포트폴리오용 샘플 사이트 · 실제 업체가 아닙니다</p>
+      </div>
+      <div class="hero__media">
+        <!-- 납품 시: 업체 실사진(가로 사진, 1600px 이상 권장)으로 교체 -->
+        <img src="images/interior-hero.webp" width="1344" height="752" alt="밝은 원목 벽 수납장과 베이지색 소파가 있는 아파트 거실" fetchpriority="high" loading="eager" decoding="async">
+      </div>
+    </section>
+
+    <!-- 2. 반복 타일 (같은 형식) -->
+    <section class="promo" aria-labelledby="promo-title">
+      <div class="promo__text">
+        <p class="eyebrow">마감</p>
+        <h2 id="promo-title" class="h2">매일 손 닿는 곳부터 꼼꼼하게.</h2>
+        <p class="lead">문틀, 몰딩, 수납장 모서리처럼 매일 만지는 곳의 이음매를 마감 점검표로 하나씩 확인합니다.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#process">시공 과정 보기</a>
+          <a class="btn btn--ghost" href="#faq">자주 묻는 질문</a>
+        </div>
+      </div>
+      <div class="promo__media">
+        <img src="images/interior-detail.webp" width="1168" height="880" alt="원목 선반 모서리와 벽 마감이 맞닿은 부분, 뒤로 대패와 끌이 보인다" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <!-- 3. 시공 사례 (2x2 타일 + 갤러리 캡션) -->
+    <section class="section" id="cases" aria-labelledby="cases-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">시공 사례</p>
+            <h2 id="cases-title" class="h2">최근 시공한 집</h2>
+          </div>
+          <p class="section-head__meta">4건 · 평수와 기간은 <strong>예시</strong>입니다</p>
+        </div>
+
+        <ul class="case-grid">
+          <li class="case">
+            <figure>
+              <div class="case__media">
+                <img src="images/interior-hero.webp" width="1344" height="752" alt="원목 벽 수납장을 새로 짠 거실" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="case__body">
+                <p class="case__kicker">사례 01 · 전체 리모델링</p>
+                <h3 class="h3">○○동 아파트 거실·전체</h3>
+                <dl class="case__meta">
+                  <div><dt>평수</dt><dd>34평 <span class="tag">예시</span></dd></div>
+                  <div><dt>기간</dt><dd>6주 <span class="tag">예시</span></dd></div>
+                </dl>
+                <p class="case__desc">한쪽 벽 전체를 붙박이 수납장으로 짜서 거실에 나와 있던 짐을 정리했습니다.</p>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="case">
+            <figure>
+              <div class="case__media">
+                <img src="images/interior-kitchen.webp" width="1168" height="880" alt="흰색 상부장과 원목 아일랜드 식탁이 있는 주방" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="case__body">
+                <p class="case__kicker">사례 02 · 주방</p>
+                <h3 class="h3">○○동 아파트 주방</h3>
+                <dl class="case__meta">
+                  <div><dt>평수</dt><dd>25평 <span class="tag">예시</span></dd></div>
+                  <div><dt>기간</dt><dd>2주 <span class="tag">예시</span></dd></div>
+                </dl>
+                <p class="case__desc">아일랜드 식탁을 들이고 상부장을 손잡이 없는 문으로 바꿨습니다.</p>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="case">
+            <figure>
+              <div class="case__media">
+                <img src="images/interior-bedroom.webp" width="1168" height="880" alt="침대 뒤 벽을 원목 패널로 마감하고 간접 조명을 넣은 침실" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="case__body">
+                <p class="case__kicker">사례 03 · 침실</p>
+                <h3 class="h3">○○동 아파트 안방</h3>
+                <dl class="case__meta">
+                  <div><dt>평수</dt><dd>32평 <span class="tag">예시</span></dd></div>
+                  <div><dt>기간</dt><dd>3주 <span class="tag">예시</span></dd></div>
+                </dl>
+                <p class="case__desc">침대 뒤 벽을 원목 패널로 덮고, 천장 쪽에 간접 조명을 숨겨 넣었습니다.</p>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="case">
+            <figure>
+              <div class="case__media">
+                <img src="images/interior-bath.webp" width="1168" height="880" alt="둥근 거울과 원목 하부장, 유리 칸막이 샤워 공간이 있는 욕실" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="case__body">
+                <p class="case__kicker">사례 04 · 욕실</p>
+                <h3 class="h3">○○동 아파트 욕실</h3>
+                <dl class="case__meta">
+                  <div><dt>평수</dt><dd>28평 <span class="tag">예시</span></dd></div>
+                  <div><dt>기간</dt><dd>2주 <span class="tag">예시</span></dd></div>
+                </dl>
+                <p class="case__desc">방수층을 새로 깔고 물을 채워 새는지 확인한 뒤 타일을 붙였습니다.</p>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+        <p class="footnote">사진은 포트폴리오용 예시 이미지입니다. 실제 납품 사이트에는 업체가 직접 시공한 현장 사진만 넣습니다.</p>
+      </div>
+    </section>
+
+    <!-- 4. 시공 과정 5단계 -->
+    <section class="section section--tint" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">시공 과정</p>
+          <h2 id="process-title" class="h2">상담부터 입주까지 5단계</h2>
+          <p class="lead">단계마다 무엇을 받게 되는지 미리 알려 드립니다.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">01</span>
+            <h3 class="h3">상담·실측</h3>
+            <p>전화나 카톡으로 원하시는 범위를 듣고, 날짜를 잡아 방문해 실측합니다.</p>
+            <p class="step__get">받는 것: 실측 도면, 현장 사진</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">02</span>
+            <h3 class="h3">도면·견적</h3>
+            <p>공간별 배치안과 항목별 견적서를 드립니다. 자재 등급을 달리한 안을 함께 비교해 보실 수 있습니다.</p>
+            <p class="step__get">받는 것: 배치 도면, 항목별 견적서</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">03</span>
+            <h3 class="h3">계약·공정표</h3>
+            <p>공사 범위, 기간, 대금 지급 일정을 계약서에 적고 주 단위 공정표를 함께 드립니다.</p>
+            <p class="step__get">받는 것: 계약서, 주 단위 공정표</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">04</span>
+            <h3 class="h3">시공</h3>
+            <p>관리사무소 공사 신고와 이웃 동의서를 처리하고, 매주 진행 사진과 다음 주 일정을 보내 드립니다.</p>
+            <p class="step__get">받는 것: 주간 진행 보고</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">05</span>
+            <h3 class="h3">입주 점검·사후 관리</h3>
+            <p>마감 점검표를 들고 함께 집을 돌며 확인합니다. 보수 기간과 연락 방법을 문서로 남깁니다.</p>
+            <p class="step__get">받는 것: 점검표, 보수 안내서</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. 왜 우리인가 (약속형) -->
+    <section class="section" id="promise" aria-labelledby="promise-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">약속</p>
+          <h2 id="promise-title" class="h2">계약서에 적는 세 가지</h2>
+        </div>
+        <ul class="promises">
+          <li class="promise">
+            <h3 class="h3">공정표를 매주 공유합니다</h3>
+            <p>매주 월요일, 지난주 진행 사진과 이번 주 작업 일정을 카톡으로 보내 드립니다. 현장에 오지 않으셔도 진행 상황을 볼 수 있습니다.</p>
+          </li>
+          <li class="promise">
+            <h3 class="h3">견적서는 항목별로 나눕니다</h3>
+            <p>철거, 설비, 목공, 타일, 도장처럼 공정마다 자재명과 수량을 적습니다. 추가 비용이 생기면 공사 전에 먼저 알리고 동의를 받은 뒤 진행합니다.</p>
+          </li>
+          <li class="promise">
+            <h3 class="h3">연락 창구는 한 사람입니다</h3>
+            <p>상담한 사람이 현장을 맡습니다. 공사 중 궁금한 점은 담당자 한 명에게 물으시면 됩니다.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. 자주 묻는 질문 -->
+    <section class="section section--tint" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <p class="eyebrow">자주 묻는 질문</p>
+          <h2 id="faq-title" class="h2">상담 전에 많이 물어보시는 것</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>살면서 공사할 수 있나요?</summary>
+            <p>욕실 한 곳, 주방만 바꾸는 부분 공사는 생활하시면서 진행하는 경우도 있습니다. 집 전체를 고칠 때는 먼지와 소음 때문에 짐 보관이나 임시 거처가 필요합니다. 상담 때 이사 일정까지 함께 맞춰 드립니다.</p>
+          </details>
+          <details>
+            <summary>견적 상담에 비용이 드나요?</summary>
+            <p>전화·카톡 상담과 방문 실측, 첫 견적서는 무료입니다. <span class="tag">예시</span> 납품 시 업체 정책에 맞게 바꿉니다.</p>
+          </details>
+          <details>
+            <summary>공사 기간은 얼마나 걸리나요?</summary>
+            <p>평수, 공사 범위, 자재 입고 일정에 따라 다릅니다. 실측 후 주 단위 공정표로 시작일과 끝나는 날을 정해 계약서에 적습니다.</p>
+          </details>
+          <details>
+            <summary>관리사무소 신고와 이웃 동의는 누가 하나요?</summary>
+            <p>저희가 공사 신고 서류를 준비하고 이웃 동의서를 받습니다. 엘리베이터와 복도 보양, 공사 안내문 부착도 함께 합니다.</p>
+          </details>
+          <details>
+            <summary>공사 후 하자가 생기면 어떻게 하나요?</summary>
+            <p>계약서에 적은 보수 기간 안에는 무상으로 고칩니다. 공정별 보수 기간과 범위는 계약 전에 문서로 먼저 보여 드립니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 오시는 길 -->
+    <section class="section" id="location" aria-labelledby="location-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">오시는 길</p>
+          <h2 id="location-title" class="h2">상담실 위치</h2>
+        </div>
+        <div class="location">
+          <!-- 지도 연결 자리: 납품 시 네이버 지도 또는 카카오맵 '지도 퍼가기' 코드로 이 박스를 교체 -->
+          <div class="map-placeholder" role="img" aria-label="지도가 들어갈 자리">
+            <span class="map-placeholder__pin" aria-hidden="true"></span>
+            <span class="map-placeholder__label">지도 연결 자리</span>
+          </div>
+          <dl class="info-list">
+            <div><dt>주소</dt><dd>서울 ○○구 ○○로 00, 1층 <span class="tag">예시</span></dd></div>
+            <div><dt>상담 시간</dt><dd>평일 09:00–18:00<br>토요일은 예약 상담만</dd></div>
+            <div><dt>전화</dt><dd><a href="tel:010-0000-0000">010-0000-0000</a></dd></div>
+            <div><dt>방문 안내</dt><dd>현장 실측으로 자리를 비울 때가 많아, 방문 전 전화로 시간을 맞춰 주세요.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 문의 -->
+    <section class="section section--tint" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">견적 문의</p>
+          <h2 id="contact-title" class="h2">편한 방법으로 연락 주세요</h2>
+          <p class="lead">남겨 주신 내용은 상담 시간 안에 담당자가 직접 확인합니다.</p>
+        </div>
+        <div class="contact">
+          <div class="contact__quick">
+            <a class="quick-btn quick-btn--tel" href="tel:010-0000-0000">
+              <span class="quick-btn__label">전화 상담</span>
+              <span class="quick-btn__value">010-0000-0000</span>
+            </a>
+            <!-- 카카오톡 채널 버튼 자리: 납품 시 href를 https://pf.kakao.com/_채널ID/chat 으로 교체하고 data-placeholder 속성 삭제 -->
+            <a class="quick-btn quick-btn--kakao" href="#contact" data-placeholder="kakao">
+              <span class="quick-btn__label">카카오톡 상담</span>
+              <span class="quick-btn__value">채널 연결 자리</span>
+            </a>
+            <p class="contact__note" id="kakao-note" role="status" aria-live="polite"></p>
+          </div>
+
+          <!-- 문의 폼: 데모 처리(실제 전송 없음). 납품 시 구글 폼·외부 폼 서비스 주소를 action에 연결 -->
+          <form class="form" id="quote-form" action="#contact" method="post" novalidate>
+            <div class="field">
+              <label for="f-name">이름</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-tel">연락처</label>
+              <input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-size">평수</label>
+                <select id="f-size" name="size">
+                  <option value="">선택해 주세요</option>
+                  <option>20평대</option>
+                  <option>30평대</option>
+                  <option>40평 이상</option>
+                  <option>잘 모르겠어요</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-when">희망 시기</label>
+                <select id="f-when" name="when">
+                  <option value="">선택해 주세요</option>
+                  <option>1개월 안</option>
+                  <option>1~3개월</option>
+                  <option>3개월 이후</option>
+                  <option>미정</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-msg">문의 내용 <span class="optional">(선택)</span></label>
+              <textarea id="f-msg" name="message" rows="4" placeholder="예: 욕실 두 곳과 주방을 바꾸고 싶어요."></textarea>
+            </div>
+
+            <fieldset class="consent">
+              <legend class="visually-hidden">개인정보 수집·이용 동의</legend>
+              <div class="consent__box" id="consent-desc">
+                <p><strong>개인정보 수집·이용 안내</strong></p>
+                <ul>
+                  <li>수집 항목: 이름, 연락처, (선택) 평수·희망 시기·문의 내용</li>
+                  <li>이용 목적: 견적 상담 연락</li>
+                  <li>보유 기간: 상담 종료 후 1년, 이후 파기 <span class="tag">예시</span></li>
+                  <li>동의하지 않으실 수 있으며, 이 경우 폼 대신 전화로 상담하실 수 있습니다.</li>
+                </ul>
+                <p><a href="privacy.html">개인정보처리방침 전문 보기</a></p>
+              </div>
+              <label class="check">
+                <input type="checkbox" id="f-agree" name="agree" required aria-describedby="consent-desc">
+                <span>개인정보 수집·이용에 동의합니다. <span class="req">(필수)</span></span>
+              </label>
+            </fieldset>
+
+            <p class="form__error" id="form-error" role="alert"></p>
+            <button class="btn btn--primary btn--block" type="submit">견적 상담 신청</button>
+            <p class="form__demo">샘플 사이트라 실제로 전송되지 않습니다.</p>
+            <p class="form__done" id="form-done" role="status" aria-live="polite" tabindex="-1"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__mark" aria-hidden="true">결</span>
+        <span>결 인테리어</span>
+      </div>
+      <nav class="footer__links" aria-label="하단 메뉴">
+        <a href="#cases">시공사례</a>
+        <a href="#process">과정</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="#contact">견적 문의</a>
+        <a href="privacy.html"><strong>개인정보처리방침</strong></a>
+      </nav>
+      <p class="footer__biz">
+        상호 결 인테리어 · 대표 ○○○ · 사업자등록번호 000-00-00000 <span class="tag">예시</span><br>
+        서울 ○○구 ○○로 00, 1층 · 전화 <a href="tel:010-0000-0000">010-0000-0000</a>
+      </p>
+      <p class="footer__sample"><strong>포트폴리오용 샘플 사이트 · 실제 업체가 아닙니다.</strong> 사진은 AI로 만든 예시 이미지이며, 평수·기간 등 숫자는 모두 예시입니다.</p>
+      <p class="footer__copy">© 2026 결 인테리어 (샘플)</p>
+    </div>
+  </footer>
+
+  <!-- 모바일 하단 고정 바 -->
+  <nav class="mobile-bar" aria-label="빠른 연락">
+    <a class="mobile-bar__btn" href="tel:010-0000-0000">전화</a>
+    <a class="mobile-bar__btn mobile-bar__btn--kakao" href="#contact" data-placeholder="kakao">카톡 상담</a>
+  </nav>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
