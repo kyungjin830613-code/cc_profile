@@ -187,7 +187,8 @@ export default function App() {
   });
 
   const opened = openCount(today);
-  const isOpen = (t: PsyTest) => TESTS.indexOf(t) < opened || linkOpen.includes(t.id) || !!data.results[t.id];
+  // 친구가 보낸 테스트는 새로고침 뒤에도 열린 채로 둔다(목록의 '친구가 보낸 결과'와 어긋나지 않게)
+  const isOpen = (t: PsyTest) => TESTS.indexOf(t) < opened || linkOpen.includes(t.id) || !!data.results[t.id] || data.friend?.t === t.id;
   const next = nextOpenIn(today);
   const newIdx = newIndex(today);
 

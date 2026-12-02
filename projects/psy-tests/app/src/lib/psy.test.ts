@@ -315,3 +315,58 @@ describe('검수 주의(금지어)', () => {
     expect(testById('nope')).toBeUndefined();
   });
 });
+
+describe('독립 검수: 공정성·문구·공개 경계', () => {
+  /** 보기마다 축 하나만 움직여야 축끼리 얽히지 않는다 */
+  it('보기 하나는 축 하나만 움직인다', () => {
+    for (const t of TESTS)
+      for (const q of t.questions)
+        for (const [label, fx] of q.o) {
+          const e = parseEffect(fx);
+          expect([e.a, e.b, e.c].filter((v) => v !== 0), `${t.id}: ${label}`).toHaveLength(1);
+        }
+  });
+
+  /** 사람들이 실제로 고를 법한 답 패턴에서도 결과가 고르게 나온다 */
+  it.each(TESTS.map((t) => [t.id, t] as const))('%s: 무난한 보기(B·C)만 고르는 사람도 8유형이 고르게(각 8~18퍼센트) 나온다', (_, t) => {
+    const hit = new Map<string, number>();
+    const n = 2 ** t.questions.length;
+    for (let m = 0; m < n; m++) {
+      const a = t.questions.map((_, i) => 1 + ((m >> i) & 1));
+      const c = codeOf(t, a);
+      hit.set(c, (hit.get(c) ?? 0) + 1);
+    }
+    expect(hit.size).toBe(8);
+    for (const v of hit.values()) {
+      expect(v / n).toBeGreaterThan(0.08);
+      expect(v / n).toBeLessThan(0.18);
+    }
+  });
+
+  it('질문 글이 한 테스트 안에서 겹치지 않고, 보기 글은 테스트마다 모두 다르다', () => {
+    for (const t of TESTS) {
+      expect(new Set(t.questions.map((q) => q.q)).size).toBe(t.questions.length);
+      const labels = t.questions.flatMap((q) => q.o.map((o) => o[0]));
+      expect(new Set(labels).size, t.id).toBe(labels.length);
+    }
+  });
+
+  it('결과 이름·요약·한마디가 64개 모두 다르다', () => {
+    const all = TESTS.flatMap((t) => t.results);
+    for (const k of ['name', 'summary', 'says'] as const) expect(new Set(all.map((r) => r[k])).size).toBe(all.length);
+  });
+
+  it('공개 경계: 12/7(월) 한국 시간 0시 전후, 12/28 이후 모두 열림', () => {
+    const at = (iso: string) => openCount(kstDay(Date.parse(iso)));
+    expect(at('2026-12-06T14:59:59Z')).toBe(4); // 12/6 23:59:59 KST
+    expect(at('2026-12-06T15:00:00Z')).toBe(5); // 12/7 00:00 KST
+    expect(at('2026-12-13T14:59:59Z')).toBe(5);
+    expect(at('2026-12-13T15:00:00Z')).toBe(6);
+    expect(at('2026-12-27T14:59:59Z')).toBe(7);
+    expect(at('2026-12-27T15:00:00Z')).toBe(8);
+    expect(at('2027-12-31T00:00:00Z')).toBe(8);
+    expect(nextOpenIn(kstDay(Date.parse('2026-12-06T14:59:59Z')))).toEqual({ index: 4, days: 1, day: '2026-12-07' });
+    expect(nextOpenIn(kstDay(Date.parse('2026-12-27T15:00:00Z')))).toBeNull();
+    expect([4, 5, 6, 7].map(openDay)).toEqual(['2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28']);
+  });
+});
