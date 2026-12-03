@@ -61,7 +61,7 @@ await shot(p, 3); // 결과 위쪽(키워드·그림·강점)
 await p.getByRole('button', { name: '친구와 비교하기' }).click();
 await p.locator('.form input').nth(0).fill(FRIEND.code);
 await p.locator('.form input').nth(1).fill(FRIEND.name);
-await p.getByRole('button', { name: '궁합 보기' }).click();
+await p.getByRole('button', { name: '비교해 보기' }).click();
 await p.waitForSelector('.match');
 await wait(900);
 await p.locator('.match').first().scrollIntoViewIfNeeded();

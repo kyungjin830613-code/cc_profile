@@ -57,9 +57,6 @@ button:focus-visible { outline: 3px solid #f0532f66; outline-offset: 2px; }
 .strengths li { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: var(--ink); }
 .strengths b { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--coral); color: #fff; font-size: 14px; }
 .quote p { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.5; color: var(--coral); word-break: keep-all; }
-.lucky { display: flex; flex-wrap: wrap; gap: 8px; }
-.pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--coral-weak); font-size: 15px; font-weight: 600; color: var(--ink); }
-.swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #0002; display: inline-block; }
 .code { font-size: 34px; font-weight: 900; letter-spacing: 0.18em; color: var(--navy); font-variant-numeric: tabular-nums; }
 .code.small { font-size: 24px; display: block; }
 .shot { display: block; width: calc(100% - 40px); margin: 0 20px 12px; border-radius: 16px; }

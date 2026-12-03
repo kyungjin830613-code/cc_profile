@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { KEYWORDS, PAIR_TITLES, QUESTIONS } from './keywords';
 import { artSvg, lockSvg } from './art';
+import appSrc from '../App.tsx?raw';
+import shareSrc from './shareImage.ts?raw';
+import keywordsSrc from './keywords.ts?raw';
 import { CODE_CHARS, addFriend, countdown, dayOf, decodeCode, distance, emptyData, encodeCode, finish, friendCodeError, isUnlocked, josa, myKeyword, normalizeCode, pairOf, removeFriend, restore, resultOf } from './quiz';
 
 /** 4^8 = 65,536가지 모든 답 조합 */
@@ -8,6 +11,7 @@ function* allAnswers(): Generator<number[]> {
   for (let n = 0; n < 4 ** 8; n++) yield Array.from({ length: 8 }, (_, i) => Math.floor(n / 4 ** i) % 4);
 }
 
+const FORTUNE = ['궁합', '운세', '행운', '사주', '타로', '점괘', '길일', '신년운', '오늘의 운'];
 const BANNED = ['죽', '사망', '병', '아프', '아픈', '재난', '사고', '지진', '외모', '얼굴', '뚱뚱', '못생', '남자', '여자', '성별', '실패', '불행', '최악', '나쁜', '점수', '순위', '등수', 'MBTI', '%'];
 
 describe('질문과 키워드 데이터', () => {
@@ -25,10 +29,9 @@ describe('질문과 키워드 데이터', () => {
     expect(KEYWORDS.map((k) => k.id)).toEqual(Array.from({ length: 16 }, (_, i) => i));
     expect(new Set(KEYWORDS.map((k) => k.name)).size).toBe(16);
     for (const k of KEYWORDS) {
-      for (const v of [k.name, k.summary, k.resolve, k.luckyColor, k.give, k.together, ...k.strengths, ...k.plan]) expect(v.trim().length, k.name).toBeGreaterThan(0);
+      for (const v of [k.name, k.summary, k.resolve, k.give, k.together, ...k.strengths, ...k.plan]) expect(v.trim().length, k.name).toBeGreaterThan(0);
       expect(k.strengths).toHaveLength(3);
       expect(k.plan).toHaveLength(3);
-      expect(k.luckyHex).toMatch(/^#[0-9a-f]{6}$/i);
     }
   });
   it('검수 주의 단어 없음(외모·성별·질병·재난·죽음·부정 낙인·점수·순위·상표)', () => {
@@ -36,6 +39,9 @@ describe('질문과 키워드 데이터', () => {
     for (let a = 0; a < 16; a++) for (let b = 0; b < 16; b++) texts.push(pairOf(a, b).line, pairOf(a, b).together);
     const all = texts.join(' ');
     for (const w of BANNED) expect(all.includes(w), w).toBe(false);
+  });
+  it('운세처럼 보이는 낱말 없음(궁합·운세·행운·사주·타로·점괘·길일) — 화면·공유 카드·키워드 데이터', () => {
+    for (const src of [appSrc, shareSrc, keywordsSrc]) for (const w of FORTUNE) expect(src.includes(w), w).toBe(false);
   });
   it('그림 16장이 모두 서로 다르고 글자가 없음', () => {
     const svgs = KEYWORDS.map((k) => artSvg(k.id));
@@ -117,7 +123,7 @@ describe('친구 코드', () => {
   });
 });
 
-describe('궁합', () => {
+describe('친구 비교', () => {
   it('16 x 16 = 256조합 모두 이름·문구·함께 할 일이 있고 긍정적', () => {
     let n = 0;
     for (let a = 0; a < 16; a++)
@@ -132,7 +138,7 @@ describe('궁합', () => {
       }
     expect(n).toBe(256);
   });
-  it('순서를 바꿔도 같은 궁합 이름, 같은 키워드끼리는 쌍둥이', () => {
+  it('순서를 바꿔도 같은 조합 이름, 같은 키워드끼리는 쌍둥이', () => {
     for (let a = 0; a < 16; a++) {
       expect(pairOf(a, a).title).toBe('쌍둥이 같은 사이');
       for (let b = 0; b < 16; b++) expect(pairOf(a, b).title).toBe(pairOf(b, a).title);
