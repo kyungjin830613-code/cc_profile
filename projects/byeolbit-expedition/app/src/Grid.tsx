@@ -8,6 +8,8 @@ interface Props {
   grid: number[];
   pops: Record<number, number>;
   newCell: number | null;
+  /** 가만히 있을 때 살짝 알려 주는 합칠 짝 */
+  hint?: readonly [number, number] | null;
   onDrop: (from: number, to: number) => void;
 }
 
@@ -28,7 +30,7 @@ function cellAt(x: number, y: number): number | null {
   return Number.isInteger(n) ? n : null;
 }
 
-export function Grid({ grid, pops, newCell, onDrop }: Props) {
+export function Grid({ grid, pops, newCell, hint, onDrop }: Props) {
   const [drag, setDrag] = useState<Drag | null>(null);
   const [sel, setSel] = useState<number | null>(null);
   const dragRef = useRef<Drag | null>(null);
@@ -110,6 +112,7 @@ export function Grid({ grid, pops, newCell, onDrop }: Props) {
           drag?.moved && drag.over === i && i !== drag.from ? 'over' : '',
           pops[i] ? 'pop-in' : '',
           newCell === i ? 'new-in' : '',
+          hint && !drag && (hint[0] === i || hint[1] === i) ? 'hint-pulse' : '',
         ]
           .filter(Boolean)
           .join(' ');
