@@ -63,10 +63,10 @@ const shot = async (p, name) => {
 {
   // 첫 실행
   const { p, ctx } = await open({ save: null });
-  check('첫 실행: 안내 창', await p.isVisible('[aria-label="처음 안내"]'));
+  check('첫 실행: 따라 하기 안내', await p.isVisible('.tut[data-step=summon]'));
   await shot(p, '00-intro');
-  await p.click('text=원정 시작');
-  check('안내 닫힘', !(await p.isVisible('[aria-label="처음 안내"]')));
+  await p.click('.tut-skip');
+  check('안내 닫힘(건너뛰기)', !(await p.isVisible('.tut')));
   let t = await tiers(p);
   check('처음 요정 2명(1단계)', t.filter(Boolean).join() === '1,1', t.join(''));
   await p.click('[data-testid=summon]');
@@ -112,7 +112,7 @@ const shot = async (p, name) => {
   await p.clock.runFor(200);
   const after = { t: await tiers(p), st: await stageOf(p) };
   check('새로고침해도 요정·스테이지 그대로', before.t.join() === after.t.join() && after.st >= before.st, `${before.st} → ${after.st}`);
-  check('다시 열면 안내 안 나옴', !(await p.isVisible('[aria-label="처음 안내"]')));
+  check('다시 열면 안내 안 나옴', !(await p.isVisible('.tut')));
   await ctx.close();
 }
 

@@ -950,13 +950,217 @@ h2 {
   border-radius: 999px;
   padding: 2px 8px;
 }
-.intro ol {
-  text-align: left;
-  padding-left: 22px;
-  margin: 10px 0 4px;
-  font-size: 15px;
-  line-height: 1.6;
+/* ───── 첫 안내(따라 하기) ───── */
+/* 안내 중에는 위 오른쪽 버튼 자리에 '건너뛰기'가 온다 */
+.app.tutoring .hud-right {
+  visibility: hidden;
+}
+.tut {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+.tut-dim {
+  position: absolute;
+  inset: 0;
+}
+.tut-dim path {
+  fill: rgba(8, 6, 24, 0.72);
+  pointer-events: visiblePainted;
+}
+.tut-dim path.tut-ring {
+  fill: none;
+  stroke: #ffd84d;
+  stroke-width: 3;
+  pointer-events: none;
+  animation: tut-ring 1.2s ease-in-out infinite alternate;
+}
+@keyframes tut-ring {
+  from {
+    stroke-opacity: 1;
+  }
+  to {
+    stroke-opacity: 0.35;
+  }
+}
+.tut-catch {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+.tut-bubble {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  background: var(--panel);
   color: var(--text);
+  border-radius: 20px;
+  padding: 14px 18px 16px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  animation: appear 0.2s ease-out;
+}
+.tut-tail {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: var(--panel);
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 3px;
+}
+.tut-bubble.above .tut-tail {
+  bottom: -7px;
+}
+.tut-bubble.below .tut-tail {
+  top: -7px;
+}
+.tut-dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.tut-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cell-line);
+}
+.tut-dots i.done {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.tut-dots i.on {
+  width: 20px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+.tut-title {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin: 0;
+  word-break: keep-all;
+}
+.tut-sub {
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 6px 0 0;
+  color: var(--sub);
+  word-break: keep-all;
+}
+.tut-btn {
+  margin-top: 12px;
+}
+.tut-skip {
+  position: absolute;
+  top: calc(var(--safe-top) + 6px);
+  right: 12px;
+  min-width: 88px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #2a2160;
+  font-weight: 800;
+  font-size: 15px;
+  pointer-events: auto;
+}
+.tut-finger {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+}
+.tut-finger.tap {
+  --s: 1;
+  animation: tut-tap 1.1s ease-in-out infinite;
+}
+.tut-finger.flip {
+  --s: -1;
+}
+.tut-finger.flip .tut-finger-svg {
+  transform: rotate(180deg);
+  transform-origin: 14px 3px;
+}
+@keyframes tut-tap {
+  0%,
+  100% {
+    transform: translate(calc(6px * var(--s)), calc(10px * var(--s)));
+  }
+  45%,
+  55% {
+    transform: translate(0, 0) scale(0.94);
+  }
+}
+.tut-finger.drag {
+  animation: tut-drag 2s ease-in-out infinite;
+}
+@keyframes tut-drag {
+  0% {
+    transform: translate(0, 8px);
+    opacity: 0;
+  }
+  12% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  22% {
+    transform: translate(0, 0) scale(0.94);
+  }
+  72% {
+    transform: translate(var(--dx), var(--dy)) scale(0.94);
+    opacity: 1;
+  }
+  88%,
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+.tut-ripple {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  border: 3px solid #ffd84d;
+  pointer-events: none;
+  animation: tut-ripple 1.1s ease-out infinite;
+}
+@keyframes tut-ripple {
+  0%,
+  40% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+/* 가만히 있을 때 합칠 짝 알림 */
+.cell.hint-pulse {
+  border-color: #f0b429;
+  animation: hint-pulse 1.1s ease-in-out infinite;
+}
+@keyframes hint-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 216, 77, 0.55);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 6px rgba(255, 216, 77, 0);
+  }
+}
+.pause .ghost-btn {
+  margin-top: 8px;
 }
 .toggle {
   display: flex;
@@ -972,6 +1176,10 @@ h2 {
   height: 22px;
   accent-color: var(--accent);
 }
+.toast.top {
+  top: calc(var(--safe-top) + 58px);
+  bottom: auto;
+}
 .toast {
   position: fixed;
   left: 50%;
@@ -984,6 +1192,7 @@ h2 {
   font-weight: 600;
   padding: 10px 16px;
   border-radius: 14px;
+  width: max-content;
   max-width: calc(100% - 32px);
   text-align: center;
   pointer-events: none;
@@ -1015,5 +1224,9 @@ h2 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition: none !important;
+  }
+  .tut-finger.drag,
+  .tut-finger.tap {
+    animation: none !important;
   }
 }

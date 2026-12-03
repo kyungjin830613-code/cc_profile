@@ -29,7 +29,9 @@ import {
 } from './lib/game';
 import { haptic, inToss, leaderboardAvailable, loadItem, openLeaderboard, rewardedAdAvailable, saveItem, showRewardedAd, submitBestStage } from './lib/platform';
 import { SAVE_KEY, parseSave, serialize } from './lib/save';
+import { BATTLE_AUTO_MS, idleHintPair, startTut, tutNext, tutProgress, type Tut } from './lib/tutorial';
 import { unitInfo } from './lib/units';
+import { Tutorial } from './Tutorial';
 
 type SheetKind = 'upgrade' | 'quest' | 'attend' | 'prestige' | 'codex';
 const SHEET_TITLE: Record<SheetKind, string> = {
@@ -68,6 +70,8 @@ export default function App() {
   const [newCell, setNewCell] = useState<number | null>(null);
   const [banner, setBanner] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  const [tut, setTut] = useState<Tut | null>(null);
+  const [lastInput, setLastInput] = useState(() => Date.now());
   const reducedMotion = useReducedMotion();
   const floatSeq = useRef(0);
   const lastSave = useRef(0);
@@ -77,6 +81,8 @@ export default function App() {
   const commit = useCallback((next: GameState) => {
     game.current = next;
     setS(next);
+    // 첫 안내: 해야 할 일(부르기 2번·합치기)을 하면 다음 차례로
+    setTut((t) => (t ? tutProgress(t, next) : t));
   }, []);
 
   const save = useCallback(() => {
@@ -126,6 +132,7 @@ export default function App() {
       st = settleAway(st, t);
       commit(st);
       save();
+      if (!st.introSeen) setTut(startTut(st));
     })();
     return () => {
       alive = false;
@@ -148,8 +155,7 @@ export default function App() {
   }, []);
 
   const loaded = s !== null;
-  const intro = loaded && !s.introSeen;
-  const running = loaded && !paused && !intro && !confirmPrestige;
+  const running = loaded && !paused && !confirmPrestige;
   const runningRef = useRef(running);
   useEffect(() => {
     runningRef.current = running;
@@ -188,6 +194,42 @@ export default function App() {
     return () => clearInterval(id);
   }, [loaded, commit, save, showBanner, buzz]);
 
+  const finishTut = useCallback(() => {
+    setTut(null);
+    const cur = game.current;
+    if (cur && !cur.introSeen) {
+      commit({ ...cur, introSeen: true });
+      save();
+    }
+  }, [commit, save]);
+  const tutRef = useRef(tut);
+  useEffect(() => {
+    tutRef.current = tut;
+  });
+  const nextTut = useCallback(() => {
+    const t = tutRef.current;
+    if (!t || !game.current) return;
+    const n = tutNext(t, game.current);
+    tutRef.current = n;
+    if (n === null) finishTut();
+    else setTut(n);
+  }, [finishTut]);
+
+  // 전투 보기 차례는 잠시 뒤 저절로 넘어간다
+  const tutStep = tut?.step;
+  useEffect(() => {
+    if (tutStep !== 'battle') return;
+    const id = setTimeout(nextTut, BATTLE_AUTO_MS);
+    return () => clearTimeout(id);
+  }, [tutStep, nextTut]);
+
+  // 마지막으로 화면을 만진 시각(가만히 있으면 합칠 짝 알림)
+  useEffect(() => {
+    const on = () => setLastInput(Date.now());
+    window.addEventListener('pointerdown', on, true);
+    return () => window.removeEventListener('pointerdown', on, true);
+  }, []);
+
   // 시계(임무 남은 시간·출석) — 화면 표시용
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000);
@@ -225,6 +267,10 @@ export default function App() {
 
   // 휴대폰 뒤로: 창 닫기 → (첫 화면에서) 잠깐 멈춤 → 한 번 더 누르면 나가기
   useBackNav(loaded && !paused, () => {
+    if (tut) {
+      finishTut();
+      return true;
+    }
     if (offline) {
       setOffline(null);
       return true;
@@ -351,9 +397,12 @@ export default function App() {
     if (cur) commit(touch(cur, Date.now()));
     setPaused(false);
   };
-  const finishIntro = () => {
-    commit({ ...game.current!, introSeen: true });
-    save();
+  const openTut = () => {
+    const cur = game.current;
+    if (cur) commit(touch(cur, Date.now()));
+    setPaused(false);
+    setSheet(null);
+    setTut(startTut(game.current!));
   };
 
   const cost = currentSummonCost(s);
@@ -365,9 +414,10 @@ export default function App() {
   const questDot = questBadge(s);
   const prestigeDot = prestigeGain(s.runBest) > 0;
   const adOk = rewardedAdAvailable();
+  const hintPair = idleHintPair(s, now - lastInput, !!tut || !!sheet || paused || !!offline || confirmPrestige);
 
   return (
-    <div className="app">
+    <div className={`app${tut ? ' tutoring' : ''}`}>
       <header className="hud">
         <div className="money" aria-label={`별사탕 ${fmt(s.coins)}개`} data-testid="coins">
           <CandyIcon size={20} />
@@ -383,6 +433,9 @@ export default function App() {
               <Icon name="trophy" />
             </button>
           )}
+          <button type="button" className="icon-btn" aria-label="게임 방법" onClick={openTut}>
+            <Icon name="help" />
+          </button>
           <button
             type="button"
             className="icon-btn"
@@ -405,7 +458,7 @@ export default function App() {
       )}
 
       <main className="board">
-        <Grid grid={s.grid} pops={pops} newCell={newCell} onDrop={doDrop} />
+        <Grid grid={s.grid} pops={pops} newCell={newCell} hint={hintPair} onDrop={doDrop} />
         <div className="actions">
           <button type="button" className={`merge-all${canMergeAny(s.grid) ? '' : ' off'}`} onClick={doMergeAll}>
             <Icon name="merge" size={20} />
@@ -434,7 +487,7 @@ export default function App() {
             ['codex', '도감', 'book', false],
           ] as const
         ).map(([k, label, icon, dot]) => (
-          <button key={k} type="button" className="tab" onClick={() => setSheet(k)}>
+          <button key={k} type="button" className="tab" data-tab={k} onClick={() => setSheet(k)}>
             <Icon name={icon} />
             <span>{label}</span>
             {dot && <i className="dot" aria-label="받을 것 있음" />}
@@ -527,36 +580,17 @@ export default function App() {
             <button type="button" className="primary" onClick={resume}>
               계속하기
             </button>
-          </div>
-        </div>
-      )}
-
-      {intro && (
-        <div className="dim center">
-          <div className="modal intro" role="dialog" aria-modal="true" aria-label="처음 안내">
-            <div className="modal-art">
-              <UnitSprite tier={1} size={56} />
-              <UnitSprite tier={1} size={56} />
-              <span className="arrow" aria-hidden="true">
-                →
-              </span>
-              <UnitSprite tier={2} size={64} />
-            </div>
-            <h2>별빛 원정대</h2>
-            <ol>
-              <li>별사탕으로 별 요정을 불러요</li>
-              <li>같은 요정끼리 끌어다 겹치면 한 단계 커져요</li>
-              <li>원정대가 알아서 먹구름을 걷어 내고 별사탕을 모아요</li>
-            </ol>
-            <button type="button" className="primary" onClick={finishIntro}>
-              원정 시작
+            <button type="button" className="ghost-btn" onClick={openTut}>
+              게임 방법 다시 보기
             </button>
           </div>
         </div>
       )}
 
+      {tut && <Tutorial tut={tut} s={s} onNext={nextTut} onSkip={finishTut} />}
+
       {toast && (
-        <div className="toast" role="status">
+        <div className={`toast${tut ? ' top' : ''}`} role="status">
           {toast}
         </div>
       )}
