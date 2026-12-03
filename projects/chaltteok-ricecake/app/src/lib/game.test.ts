@@ -37,21 +37,22 @@ describe('기본 규칙', () => {
     expect(buyHelper(s, 'apprentice')).toBeNull();
     const rich = { ...s, coins: 100 };
     const after = buyHelper(rich, 'apprentice')!;
-    expect(after.coins).toBe(100 - 15);
+    expect(after.coins).toBe(100 - 10);
     expect(after.helpers.apprentice).toBe(1);
+    expect(after.stats.hires).toBe(1);
     expect(perSec(after)).toBe(1);
     expect(buyHelper(rich, 'nope')).toBeNull();
   });
 
   it('도우미 가격은 살 때마다 15%씩 오른다', () => {
     const h = HELPERS[0];
-    expect(helperCost(h, 0)).toBe(15);
-    expect(helperCost(h, 1)).toBe(18);
-    expect(helperCost(h, 10)).toBe(Math.ceil(15 * 1.15 ** 10));
+    expect(helperCost(h, 0)).toBe(10);
+    expect(helperCost(h, 1)).toBe(12);
+    expect(helperCost(h, 10)).toBe(Math.ceil(10 * 1.15 ** 10));
   });
 
   it('절구 강화로 한 번에 버는 떡이 늘어난다', () => {
-    const s = { ...newGame(T0), coins: 30 };
+    const s = { ...newGame(T0), coins: 25 };
     const up = buyTap(s)!;
     expect(up.coins).toBe(0);
     expect(tapValue(up)).toBe(2);
@@ -69,10 +70,10 @@ describe('기본 규칙', () => {
 describe('떡 메뉴 해금', () => {
   it('누적 판매량에 따라 열리고, 하나 열릴 때마다 10%씩 더 번다', () => {
     expect(unlockedCakes(0)).toBe(1);
-    expect(unlockedCakes(199)).toBe(1);
-    expect(unlockedCakes(200)).toBe(2);
+    expect(unlockedCakes(149)).toBe(1);
+    expect(unlockedCakes(150)).toBe(2);
     expect(unlockedCakes(1e12)).toBe(CAKES.length);
-    expect(multiplier({ ...newGame(T0), total: 2_000 })).toBeCloseTo(1.2);
+    expect(multiplier({ ...newGame(T0), total: 1_000 })).toBeCloseTo(1.2);
   });
   it('해금 기준은 점점 커진다', () => {
     for (let i = 1; i < CAKES.length; i++) expect(CAKES[i].unlockAt).toBeGreaterThan(CAKES[i - 1].unlockAt);
