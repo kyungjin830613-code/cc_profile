@@ -118,7 +118,7 @@ export async function drawShareCard(keywordId: number, code: string): Promise<st
   x.fill();
   x.fillStyle = '#4e5968';
   x.font = `600 32px ${FONT}`;
-  x.fillText(`궁합 코드  ${code}`, 540, 1210);
+  x.fillText(`비교 코드  ${code}`, 540, 1210);
 
   x.fillStyle = '#c8cfe8';
   x.font = `500 28px ${FONT}`;

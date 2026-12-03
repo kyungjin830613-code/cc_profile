@@ -1,4 +1,4 @@
-// 결과 계산, 친구 코드, 궁합, 1월 1일 잠금, 저장. 화면과 떼어 놓아 테스트하기 쉽게.
+// 결과 계산, 친구 코드, 친구 비교, 1월 1일 잠금, 저장. 화면과 떼어 놓아 테스트하기 쉽게.
 import { KEYWORDS, PAIR_TITLES, QUESTIONS, type Keyword } from './keywords';
 
 export const Q_COUNT = QUESTIONS.length;
@@ -79,7 +79,7 @@ export function friendCodeError(raw: string, myCode: string): string {
   return '';
 }
 
-// ── 궁합(16 x 16, 전부 긍정) ─────────────────────────────────
+// ── 친구 비교(16 x 16, 전부 긍정) ─────────────────────────────────
 /** 받침 여부로 조사 고르기 */
 export function josa(word: string, withFinal: string, without: string): string {
   const last = word.charCodeAt(word.length - 1);

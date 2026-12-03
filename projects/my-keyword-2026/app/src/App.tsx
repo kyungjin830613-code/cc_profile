@@ -15,7 +15,7 @@ const LOCK = svgUri(lockSvg());
 
 const INTRO = [
   { img: ART[3], title: '질문 8개, 1분이면 끝!', body: '올해를 떠올리며 마음 가는 보기를 골라 주세요.\n2026년을 한 단어로 정리해 드려요.' },
-  { img: ART[6], title: '친구와 2026 궁합 보기', body: '결과에 나오는 6자리 코드를 친구와 주고받으면\n우리 둘의 2026 궁합을 볼 수 있어요.' },
+  { img: ART[6], title: '친구와 키워드 비교', body: '결과에 나오는 6자리 코드를 친구와 주고받으면\n둘의 키워드 조합을 볼 수 있어요.' },
   { img: LOCK, title: '1월 1일엔 다짐 카드', body: '내 키워드에 맞춘 2027 다짐 카드가\n새해 첫날에 열려요. 결과는 이 기기에만 저장돼요.' },
 ];
 
@@ -182,7 +182,7 @@ export default function App() {
     try {
       const k = KEYWORDS[mine];
       const url = await drawShareCard(mine, myCode);
-      const msg = `[2026 나의 키워드] 내 올해 키워드는 '${k.name}'!\n“${k.summary}”\n내 궁합 코드 ${myCode} 를 넣으면 우리 둘의 2026 궁합을 볼 수 있어요.\n나도 해 보기: ${await appLink(`?friend=${myCode}`)}`;
+      const msg = `[2026 나의 키워드] 내 올해 키워드는 '${k.name}'!\n“${k.summary}”\n내 비교 코드 ${myCode} 를 넣으면 둘의 키워드 조합을 볼 수 있어요.\n나도 해 보기: ${await appLink(`?friend=${myCode}`)}`;
       const r = await shareCard(url, `my-keyword-2026-${k.name}.png`, msg);
       if (r === 'saved-shared') setStatus('카드 이미지를 사진첩에 저장했어요. 공유창에 붙여 보내 보세요.');
       else if (r === 'saved') setStatus('카드 이미지를 사진첩에 저장했어요.');
@@ -199,7 +199,7 @@ export default function App() {
 
   const shareCode = async () => {
     if (mine === null) return;
-    const msg = `[2026 나의 키워드] 우리 둘의 2026 궁합 볼래? 내 코드는 ${myCode}\n테스트하고 이 코드를 넣어 줘: ${await appLink(`?friend=${myCode}`)}`;
+    const msg = `[2026 나의 키워드] 우리 둘의 2026 키워드 비교해 볼래? 내 코드는 ${myCode}\n테스트하고 이 코드를 넣어 줘: ${await appLink(`?friend=${myCode}`)}`;
     const r = await shareText(msg);
     setStatus(r === 'shared' ? '' : r === 'copied' ? '코드와 링크를 복사했어요. 친구에게 붙여 보내 주세요.' : `내 코드는 ${myCode} 예요. 친구에게 알려 주세요.`);
   };
@@ -326,30 +326,21 @@ export default function App() {
           <h2>2027년에 어울리는 다짐</h2>
           <p>{`“${k.resolve}”`}</p>
         </section>
-        <section className="card">
-          <h2>나의 행운 색</h2>
-          <div className="lucky">
-            <span className="pill">
-              <i className="swatch" style={{ background: k.luckyHex }} aria-hidden />
-              {k.luckyColor}
-            </span>
-          </div>
-        </section>
         <section className="card code-card">
-          <h2>내 궁합 코드</h2>
+          <h2>내 비교 코드</h2>
           <strong className="code" aria-label={`내 코드 ${myCode.split('').join(' ')}`}>
             {myCode}
           </strong>
           <Paragraph.Text typography="t7" color="var(--sub)">
-            친구가 이 코드를 넣으면 우리 둘의 2026 궁합을 볼 수 있어요.
+            친구가 이 코드를 넣으면 둘의 키워드 조합을 볼 수 있어요.
           </Paragraph.Text>
         </section>
         {linkPending && (
           <section className="card invite">
             <h2>친구가 보낸 코드가 있어요</h2>
-            <Paragraph.Text typography="t7" color="var(--sub2)">{`코드 ${linkFriend}로 우리 둘의 궁합을 바로 볼 수 있어요.`}</Paragraph.Text>
+            <Paragraph.Text typography="t7" color="var(--sub2)">{`코드 ${linkFriend}로 둘의 키워드를 바로 비교할 수 있어요.`}</Paragraph.Text>
             <Button size="medium" onClick={() => go('friends')}>
-              친구와 궁합 보기
+              친구와 비교해 보기
             </Button>
           </section>
         )}
@@ -384,7 +375,7 @@ export default function App() {
     body = (
       <div className="page friends">
         <div className="head">
-          <h1>친구와 2026 궁합</h1>
+          <h1>친구와 키워드 비교</h1>
           <Paragraph.Text typography="t6" color="var(--sub)">
             친구의 6자리 코드를 넣어 보세요
           </Paragraph.Text>
@@ -402,14 +393,14 @@ export default function App() {
                     <figcaption>{`나 · ${KEYWORDS[mine].name}`}</figcaption>
                   </figure>
                   <span className="amp" aria-hidden>
-                    ♥
+                    +
                   </span>
                   <figure>
                     <img src={ART[v.keyword]} alt="" />
                     <figcaption>{`${vf?.name || '친구'} · ${KEYWORDS[v.keyword].name}`}</figcaption>
                   </figure>
                 </div>
-                <h2 className="pair-label">우리 둘의 2026 궁합</h2>
+                <h2 className="pair-label">둘의 키워드 조합</h2>
                 <strong className="pair-title">{pair.title}</strong>
                 <p className="pair-line">{pair.line}</p>
                 <p className="pair-together">{`🤝 함께 해 보면 좋을 일: ${pair.together}`}</p>
@@ -437,7 +428,7 @@ export default function App() {
               <TextField variant="box" label="친구 이름(선택)" labelOption="sustain" placeholder="목록에 보일 이름" maxLength={12} value={nameInput} onChange={(e) => setNameInput(e.target.value)} />
               {codeError && <p className="error">{codeError}</p>}
               <Button display="block" size="large" disabled={normalizeCode(codeInput).length !== 6} onClick={compare}>
-                궁합 보기
+                비교해 보기
               </Button>
             </section>
             <section className="card my-code">
@@ -562,12 +553,12 @@ export default function App() {
         </div>
         {linkPending && (
           <section className="card invite">
-            <h2>친구가 궁합을 보자고 했어요</h2>
-            <Paragraph.Text typography="t7" color="var(--sub2)">{`테스트를 마치면 코드 ${linkFriend}로 우리 둘의 궁합을 볼 수 있어요.`}</Paragraph.Text>
+            <h2>친구가 키워드를 비교해 보자고 했어요</h2>
+            <Paragraph.Text typography="t7" color="var(--sub2)">{`테스트를 마치면 코드 ${linkFriend}로 둘의 키워드를 비교할 수 있어요.`}</Paragraph.Text>
           </section>
         )}
         <ul className="list">
-          <ListRow onClick={() => go('friends')} right={<span className="chev" aria-hidden>›</span>} left={<span className="row-emoji">👯</span>} contents={<ListRow.Texts type="2RowTypeA" top="친구 결과 모음" bottom={data.friends.length ? `${data.friends.length}명과 궁합을 봤어요` : '코드를 주고받아 궁합을 봐요'} />} />
+          <ListRow onClick={() => go('friends')} right={<span className="chev" aria-hidden>›</span>} left={<span className="row-emoji">👯</span>} contents={<ListRow.Texts type="2RowTypeA" top="친구 결과 모음" bottom={data.friends.length ? `${data.friends.length}명과 비교했어요` : '코드를 주고받아 키워드를 비교해요'} />} />
           <ListRow onClick={() => go('resolution')} right={<span className="chev" aria-hidden>›</span>} left={<span className="row-emoji">{unlocked ? '🔓' : '🔒'}</span>} contents={<ListRow.Texts type="2RowTypeA" top="2027 다짐 카드" bottom={unlocked ? '지금 열 수 있어요' : `1월 1일에 열려요 · D-${cd.dday}`} />} />
         </ul>
         {foot}

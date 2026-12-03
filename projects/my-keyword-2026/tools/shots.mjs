@@ -68,7 +68,7 @@ await p.getByRole('button', { name: '친구와 비교하기' }).click();
 for (const f of FRIENDS) {
   await p.locator('.form input').nth(0).fill(f.code);
   await p.locator('.form input').nth(1).fill(f.name);
-  await p.getByRole('button', { name: '궁합 보기' }).click();
+  await p.getByRole('button', { name: '비교해 보기' }).click();
   await p.waitForSelector('.match');
 }
 await p.locator('.list li').nth(1).click(); // 하늘 다시 보기
