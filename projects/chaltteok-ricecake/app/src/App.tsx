@@ -38,7 +38,8 @@ import {
   type GameState,
 } from './lib/game';
 import { CUSTOMERS, FEVER_MS, FEVER_MULT, feverActive, orderTimeLeft } from './lib/orders';
-import { applySafeArea, appLink, enableFakeAdForPreview, haptic, inToss, leaderboard, loadItem, preloadRewardedAd, rewardedAd, saveItem, shareText } from './lib/platform';
+import { decideBack, listenBack, type BackController, type BackState } from './lib/backNav';
+import { applySafeArea, appLink, closeApp, enableFakeAdForPreview, haptic, inToss, leaderboard, loadItem, preloadRewardedAd, rewardedAd, saveItem, shareText, subscribeNativeBack } from './lib/platform';
 import { callCustomer, newWorld, tapCake, worldTick, type World, type WorldEvent } from './lib/session';
 import { TUT_STEPS, canPressNext, startTutorial, tutorialActive, tutorialReduce, type TutEvent, type TutProgress } from './lib/tutorial';
 
@@ -66,6 +67,7 @@ export default function App() {
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
   const [status, setStatus] = useState('');
   const [squish, setSquish] = useState(0);
+  const [exitAsk, setExitAsk] = useState(false);
   const worldRef = useRef<World | null>(null);
   const tutRef = useRef(tut);
   const popId = useRef(0);
@@ -205,6 +207,46 @@ export default function App() {
     document.addEventListener('visibilitychange', onShow);
     return () => document.removeEventListener('visibilitychange', onShow);
   }, [commit]);
+
+  // ---------- 휴대폰 뒤로 가기: 창 닫기 → 따라 하기 그만 → "게임을 종료할까요?" ----------
+  const backState = useRef<BackState>({ exitAsk: false, notice: false, tutorial: false });
+  const tutEventRef = useRef(tutEvent);
+  useEffect(() => {
+    backState.current = { exitAsk, notice: notice !== null, tutorial: tutorialActive(tut) };
+    tutEventRef.current = tutEvent;
+  });
+  const backCtl = useRef<BackController | null>(null);
+  useEffect(() => {
+    const ctl = listenBack(
+      () => {
+        const a = decideBack(backState.current);
+        if (a === 'closeExitAsk') setExitAsk(false);
+        else if (a === 'closeNotice') setNotice(null);
+        else if (a === 'skipTutorial') tutEventRef.current({ type: 'skip' });
+        else {
+          save();
+          setExitAsk(true);
+        }
+      },
+      window,
+      subscribeNativeBack,
+    );
+    backCtl.current = ctl;
+    return () => {
+      ctl.stop();
+      if (backCtl.current === ctl) backCtl.current = null;
+    };
+  }, [save]);
+
+  const exitGame = async () => {
+    save();
+    const w = worldRef.current;
+    if (w) leaderboard.submit(w.game.total);
+    if (await closeApp()) return;
+    setExitAsk(false);
+    backCtl.current?.leave();
+    if (!inToss()) showToast('미리보기 화면이라 여기서는 닫히지 않아요');
+  };
 
   // ---------- 새 떡 해금 축하 ----------
   const unlocked = world ? unlockedCakes(world.game.total) : 1;
@@ -679,6 +721,22 @@ export default function App() {
             )}
             <button className="primary wide" type="button" onClick={() => setNotice(null)} autoFocus={notice.kind !== 'offline' || !rewardedAd.available()}>
               {notice.kind === 'help' ? '닫기' : '좋아요'}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {exitAsk && (
+        <div className="modal" role="dialog" aria-modal="true" aria-labelledby="exit-title" onClick={() => setExitAsk(false)}>
+          <div className="sheet exit-sheet" onClick={(e) => e.stopPropagation()}>
+            <Cake index={current} className="sheet-cake small" />
+            <h2 id="exit-title">게임을 종료할까요?</h2>
+            <p>지금까지 번 떡은 저장돼요. 닫아 둔 동안에도 도우미가 최대 8시간 팔아 둬요.</p>
+            <button className="primary wide" type="button" onClick={() => setExitAsk(false)} autoFocus>
+              계속하기
+            </button>
+            <button className="ghost wide" type="button" onClick={exitGame}>
+              종료하기
             </button>
           </div>
         </div>

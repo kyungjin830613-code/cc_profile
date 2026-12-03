@@ -1,4 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap');
+/* 글꼴은 번들 안에 넣는다(바깥 주소 요청 없음). Jua·Gowun Dodum(SIL OFL 1.1, fonts/OFL-*.txt)에서
+   게임에 나오는 글자만 남긴 파일 — 문구를 바꾸면 `python3 tools/subset-fonts.py`로 다시 만든다. */
+@font-face {
+  font-family: 'Jua';
+  src: url('./fonts/jua-subset.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gowun Dodum';
+  src: url('./fonts/gowun-dodum-subset.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* 찰떡 떡집: 풀스크린 한 화면. 위(돈·버튼) → 가게 무대 → 미션 3개 → 탭 → 목록(이 부분만 스크롤).
    안전 영역: 토스 안에서는 SafeArea 값(--sa-*), 밖에서는 env()가 대신한다(lib/platform.ts applySafeArea). */
@@ -12,7 +27,7 @@
   --paper: #ffffff;
   --ink: #2b1720;
   --soft: #6b4a57;
-  --deep: #e0457b;
+  --deep: #c2185b; /* 흰 바탕·크림 바탕 모두 글자 대비 4.5:1 이상(예전 #e0457b는 3.6~4.0) */
   --butter: #ffd84d;
   --wood: #b8743f;
   color-scheme: light;
@@ -130,6 +145,18 @@ button { font-family: Jua, 'Gowun Dodum', sans-serif; color: var(--ink); -webkit
 .pop-num { position: absolute; transform: translate(-50%, -50%); color: var(--deep); font-size: 26px; pointer-events: none; text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff; animation: rise 0.8s ease-out forwards; }
 .pop-num.hot { color: #ff7a00; font-size: 32px; }
 @keyframes rise { to { transform: translate(-50%, -160%); opacity: 0; } }
+/* 키가 작은 화면(360x640 등)·큰 글자: 무대를 줄여 아래 목록이 보일 자리를 남긴다 */
+@media (max-height: 720px) {
+  .stage { padding-top: 36px; }
+  .stage-main { grid-template-columns: 96px 1fr; min-height: 150px; }
+  .customer-area { height: 150px; }
+  .critter { width: 66px; height: 72px; }
+  .cake-btn { width: 150px; height: 150px; }
+  .showcase { height: 136px; }
+  .bubble { grid-template-columns: 34px auto; padding: 3px 5px 5px; }
+  .bubble-cake { width: 34px; height: 34px; }
+  .bubble b { font-size: 20px; }
+}
 
 .fever-bar { position: relative; z-index: 1; height: 26px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
 .fever-bar i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #ffd84d, #ff9f43); transition: width 0.12s; }
@@ -149,7 +176,7 @@ button { font-family: Jua, 'Gowun Dodum', sans-serif; color: var(--ink); -webkit
 .m-bar i { display: block; height: 100%; background: #46b04a; }
 .m-num { font-family: 'Gowun Dodum', sans-serif; font-size: 11px; color: var(--soft); line-height: 1.1; }
 .mission.done { background: var(--butter); cursor: pointer; box-shadow: 0 4px 0 var(--ink); }
-.mission.done .m-claim { font-size: 15px; color: var(--deep); }
+.mission.done .m-claim { font-size: 15px; color: #8e1043; }
 @media (prefers-reduced-motion: no-preference) {
   .mission.done { animation: wiggle 1.2s ease-in-out infinite; }
   @keyframes wiggle { 0%, 80%, 100% { transform: none; } 85% { transform: rotate(-2deg); } 90% { transform: rotate(2deg); } 95% { transform: rotate(-1deg); } }
@@ -184,7 +211,7 @@ button { font-family: Jua, 'Gowun Dodum', sans-serif; color: var(--ink); -webkit
 .share { display: grid; gap: 6px; }
 .ghost { min-height: 50px; border: 3px solid var(--ink); border-radius: 16px; background: #fff; font-size: 17px; cursor: pointer; }
 .note { margin: 0; font-size: 13px; color: var(--ink); min-height: 1em; text-align: center; }
-.foot { color: #fff; font-size: 12px; text-align: center; text-shadow: 1px 1px 0 #0004; }
+.foot { color: var(--ink); font-size: 12px; text-align: center; }
 
 /* ---------- 알림 창 ---------- */
 .modal { position: fixed; inset: 0; background: #0008; display: grid; place-items: center; padding: calc(var(--sa-top) + 16px) 18px calc(var(--sa-bottom) + 16px); z-index: 30; }
@@ -194,6 +221,8 @@ button { font-family: Jua, 'Gowun Dodum', sans-serif; color: var(--ink); -webkit
 .sheet b { color: var(--deep); }
 .sheet .cap { display: block; font-size: 12px; color: var(--soft); }
 .sheet-cake { width: 130px; height: 130px; }
+.sheet-cake.small { width: 96px; height: 96px; }
+.exit-sheet p { font-size: 15px; color: var(--soft); }
 .kicker { margin: 0; color: var(--deep); font-size: 18px; }
 .primary { background: var(--deep); color: #fff; border: 3px solid var(--ink); border-radius: 16px; min-height: 52px; font-size: 20px; box-shadow: 0 5px 0 var(--ink); cursor: pointer; }
 .primary:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }

@@ -1,6 +1,6 @@
 // 토스 앱 기능 연결부(어댑터). 토스 밖(일반 브라우저)에서는 웹 대체 동작을 쓰고,
 // 리더보드·보상형 광고는 아직 '꺼진 자리'만 있다. 게임은 이것들 없이도 끝까지 동작한다.
-import { Device, Game, GoogleAdMob, SafeArea, Share, Storage, getOperationalEnvironment, type HapticFeedbackType } from '@apps-in-toss/web-framework';
+import { Device, Game, GoogleAdMob, SafeArea, Screen, Share, Storage, closeView, getOperationalEnvironment, graniteEvent, type HapticFeedbackType } from '@apps-in-toss/web-framework';
 
 export const APP_NAME = 'chaltteok-ricecake';
 
@@ -87,6 +87,38 @@ export function applySafeArea(): () => void {
     return SafeArea.subscribe({ onEvent: set });
   } catch {
     return () => {};
+  }
+}
+
+// ---------- 휴대폰 뒤로 가기·앱 닫기 ----------
+/**
+ * 토스 안: 시스템 뒤로 가기(안드로이드 뒤로 키·내비게이션 바 뒤로 버튼)를 graniteEvent 'backEvent'로 받는다.
+ * 구독하는 동안에는 토스가 화면을 바로 닫지 않고 cb만 부른다. 토스 밖이거나 구독이 안 되면 null(→ 웹 history로 대신, lib/backNav.ts).
+ */
+export function subscribeNativeBack(cb: () => void): (() => void) | null {
+  if (!inToss()) return null;
+  try {
+    const off = graniteEvent.addEventListener('backEvent', { onEvent: cb, onError: () => {} });
+    return typeof off === 'function' ? off : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 토스 안에서 미니앱 화면을 닫는다. 닫았으면 true, 토스 밖이거나 실패하면 false. */
+export async function closeApp(): Promise<boolean> {
+  if (!inToss()) return false;
+  try {
+    await Screen.close();
+    return true;
+  } catch {
+    /* 예전 토스 앱 */
+  }
+  try {
+    await closeView();
+    return true;
+  } catch {
+    return false;
   }
 }
 
