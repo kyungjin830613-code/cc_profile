@@ -75,6 +75,7 @@
 | 하루 영단어 | `projects/daily-words` | haru-eng-word | 코드·로고·PRD 완성(TDS), 콘솔 등록 대기 |
 | 냉장고 유통기한 | `projects/fridge-expiry` | naengjanggo-yutong-gihan | 코드·로고·PRD 완성(TDS), 정책 사전 검사 중 |
 | 찰떡 떡집 키우기 | `projects/chaltteok-ricecake` | chaltteok-ricecake | 사업자 업종 추가(홈택스) → 게임제작업 등록 → 등급분류 후 등록 |
+| 2027 새해 목표 빙고 | `projects/newyear-bingo-2027` | saehae-bingo-2027 | 코드·로고·PRD 완성(TDS, vitest 60·자체 QA 110화면 통과, 12-03), 정책 사전 검사 대기 |
 
 ## 5-1. 품질 기준 (2026-11-29 사용자 지시)
 
