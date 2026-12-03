@@ -1,6 +1,6 @@
 # 조각보 퍼즐 (`jogakbo-puzzle`)
 
-천 조각을 8×8 보자기에 놓고, 가로·세로 한 줄이 채워지면 바느질되어 사라지는 블록 배치 퍼즐. 토스 게임 미니앱 예시. 기획·규칙·출시 절차는 [PRD.md](PRD.md), 등급분류 신청용 설명은 [docs/RATING_DESCRIPTION.md](docs/RATING_DESCRIPTION.md).
+천 조각을 8×8 보자기에 놓고, 가로·세로 한 줄이 채워지면 바느질되어 사라지는 블록 배치 퍼즐. 토스 게임 미니앱 예시. 기획·규칙·출시 절차는 [PRD.md](PRD.md), 등급분류 신청용 설명은 [docs/RATING_DESCRIPTION.md](docs/RATING_DESCRIPTION.md), 콘솔 입력값·점검표는 [docs/LAUNCH.md](docs/LAUNCH.md)(콘솔 스크린샷 `assets/store-*.png` = `node tools/store-shots.mjs`, 번들 `release/`).
 
 ## 폴더
 | 경로 | 내용 |

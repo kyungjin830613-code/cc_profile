@@ -47,3 +47,7 @@
 - 플레이: `01-main.png`(자동 전투·요정 칸), `03-boss.png`(큰 먹구름), `02-drag-merge.png`(합치기)
 - 재화·광고: `05-upgrade.png`(강화, 결제 없음), `06-offline.png`(보상형 광고 2배)
 - 기타: `07-attend.png`, `08-quest.png`, `09-prestige.png`, `10-codex.png`
+- 알림(토스트)이 겹치지 않은 깔끔한 화면이 필요하면 콘솔용 `assets/store-01.png`~`store-05.png`(같은 실제 빌드, 2026-12-03)를 쓴다.
+
+## 6. 설문 답변·콘솔 입력
+문항별 예/아니요 답변지와 콘솔 칸은 [LAUNCH.md](LAUNCH.md) 2장. 폭력 문항은 위 4장대로 "비현실적 대상(구름)에 대한 만화적 표현"으로 답한다.

@@ -577,7 +577,7 @@ export default function App() {
         </section>
 
         <footer className="foot">
-          전체이용가 · 확률형 아이템 없음 · 게임 속 떡은 실제 돈이 아니에요.
+          전체이용가(예정) · 확률형 아이템 없음 · 게임 속 떡은 실제 돈이 아니에요.
           {!inToss() && ' 지금은 토스 밖 미리보기 화면이에요.'}
         </footer>
       </div>

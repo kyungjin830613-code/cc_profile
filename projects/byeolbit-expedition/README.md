@@ -1,6 +1,6 @@
 # 별빛 원정대 (`byeolbit-wonjeongdae`)
 
-별 요정을 불러 같은 요정끼리 합치고, 원정대가 자동으로 먹구름을 걷어 내는 머지 방치 게임(토스 미니앱 예시). 기획·밸런스 공식표는 [PRD.md](PRD.md), 등급 자료는 [docs/RATING_DESCRIPTION.md](docs/RATING_DESCRIPTION.md), 배경 분석은 [../game-research/TOP_GAMES_ANALYSIS.md](../game-research/TOP_GAMES_ANALYSIS.md).
+별 요정을 불러 같은 요정끼리 합치고, 원정대가 자동으로 먹구름을 걷어 내는 머지 방치 게임(토스 미니앱 예시). 기획·밸런스 공식표는 [PRD.md](PRD.md), 등급 자료는 [docs/RATING_DESCRIPTION.md](docs/RATING_DESCRIPTION.md), 콘솔 입력값·점검표는 [docs/LAUNCH.md](docs/LAUNCH.md)(콘솔 스크린샷 `assets/store-*.png` = `node tools/store-shots.mjs`, 번들 `release/`), 배경 분석은 [../game-research/TOP_GAMES_ANALYSIS.md](../game-research/TOP_GAMES_ANALYSIS.md).
 
 **베끼지 않은 오리지널**: 장르 규칙(합치기·자동 전투·귀환)만 빌렸고 이름·캐릭터·그림·수치는 모두 새로 만들었다. 그림은 직접 그린 SVG 도형(밖에서 받은 그림 0개).
 

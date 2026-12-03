@@ -4,6 +4,7 @@
 - 앱 이름(10자 이내): 찰떡 떡집 키우기 (9자)
 - 폴더: `projects/chaltteok-ricecake/app`, 로고: `assets/logo-1024.png`, `assets/logo-600.png`
 - 작성: 리야, 2026-11-23
+- 출시 키트(콘솔 입력값·등급 답변지·점검표): [docs/LAUNCH.md](docs/LAUNCH.md), 등급 설명 [docs/RATING_DESCRIPTION.md](docs/RATING_DESCRIPTION.md), 콘솔 그림 `assets/`(`tools/render-logo.mjs`, `tools/store-shots.mjs`), 번들 `release/`
 
 ## 1. 왜 만드나
 

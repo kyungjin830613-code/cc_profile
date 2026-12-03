@@ -250,7 +250,8 @@ const shot = async (p, name) => {
   const st2 = await stageOf(p);
   await p.clock.runFor(6000);
   check('화면 숨김 동안 멈춤', (await stageOf(p)) === st2);
-  await p.clock.setSystemTime(Date.now() + 2 * 3600_000);
+  // 페이지 시계 기준으로 2시간(Node의 실제 시각을 쓰면 실행 시각에 따라 '3시간' 등으로 어긋남)
+  await p.clock.setSystemTime((await p.evaluate(() => Date.now())) + 2 * 3600_000);
   await p.evaluate(() => {
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
     Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' });

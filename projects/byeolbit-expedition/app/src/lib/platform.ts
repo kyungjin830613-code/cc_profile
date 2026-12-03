@@ -149,8 +149,14 @@ export function showRewardedAd(): Promise<AdResult> {
 
 // ───────── 리더보드 ─────────
 
+/**
+ * TODO(리더보드): 토스 콘솔에서 리더보드를 등록한 뒤 true로 바꾼다(조각보 퍼즐·찰떡 떡집과 같은 방식).
+ * 등록 전에 켜 두면 검수 때 '순위 보기' 버튼이 보이는데 열리지 않을 수 있다.
+ */
+export const LEADERBOARD_ENABLED = false;
+
 export function leaderboardAvailable(): boolean {
-  if (!inToss()) return false;
+  if (!LEADERBOARD_ENABLED || !inToss()) return false;
   try {
     return submitGameCenterLeaderBoardScore.isSupported();
   } catch {
