@@ -211,9 +211,9 @@ th.hi{background:${C.wood}} th.hi .pr{color:#fff} th.hi .pk{color:#f0dfcf}
 </style>
 <table>
 <tr><th style="font-size:22px">패키지</th>
-<th><span class="pk">STANDARD</span><span class="nm">원페이지</span><span class="pr">190,000원</span></th>
-<th class="hi"><span class="pk">DELUXE</span><span class="nm">스탠다드</span><span class="pr">390,000원</span></th>
-<th><span class="pk">PREMIUM</span><span class="nm">프리미엄</span><span class="pr">790,000원</span></th></tr>
+<th><span class="pk">STANDARD</span><span class="nm">원페이지</span><span class="pr">149,000원</span></th>
+<th class="hi"><span class="pk">DELUXE</span><span class="nm">스탠다드</span><span class="pr">299,000원</span></th>
+<th><span class="pk">PREMIUM</span><span class="nm">프리미엄</span><span class="pr">599,000원</span></th></tr>
 ${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}
 </table>
 <p class="note" style="margin-top:18px">* 도메인 비용은 고객 부담입니다(연 2만 원 내외).</p>
