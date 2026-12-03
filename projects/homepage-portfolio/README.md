@@ -79,3 +79,7 @@
 - 지어낸 후기·숫자는 넣지 않습니다. 사장님이 확인한 사실만 씁니다.
 
 ※ 위 세 사이트는 제작 실력을 보여 드리기 위한 **샘플(가상 업체)**입니다. 사진은 AI로 만든 예시 이미지이며, 실제 납품 때는 사장님 가게 사진으로 만듭니다.
+
+## 배포 (2026-12-03)
+- Netlify 무료 요금제: https://gyeol-interior-sample.netlify.app · https://soom-pilates-sample.netlify.app · https://oven-grain-sample.netlify.app
+- 무료 요금제는 오른쪽 아래 'Powered by Netlify' 배지(약 202×64px)를 끌 수 없음 → 모바일 하단 고정 바 아래에 64px 여백을 둬서 겹치지 않게 함(styles.css의 "Netlify 무료 배지 자리" 주석). 고객 납품 시 다른 호스팅(Cloudflare Pages 등)을 쓰면 이 64px은 빼도 됨.

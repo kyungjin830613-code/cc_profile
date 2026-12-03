@@ -375,7 +375,7 @@ ul, ol { padding: 0; list-style: none; }
 .mobile-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  padding: 8px 12px calc(8px + 64px + env(safe-area-inset-bottom)); /* 64px: Netlify 무료 배지 자리 */
   background: rgba(255,255,255,.96); border-top: 1px solid var(--line);
 }
 .mobile-bar__btn {
@@ -384,7 +384,7 @@ ul, ol { padding: 0; list-style: none; }
   background: var(--ink); color: #fff;
 }
 .mobile-bar__btn--kakao { background: var(--kakao); color: var(--kakao-ink); }
-body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+body { padding-bottom: calc(64px + 64px + env(safe-area-inset-bottom)); }
 @media (min-width: 768px) {
   .mobile-bar { display: none; }
   body { padding-bottom: 0; }

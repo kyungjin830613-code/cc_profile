@@ -535,11 +535,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- 모바일 하단 고정 바 ---------- */
 .mobile-bar { display: none; }
 @media (max-width: 767px) {
-  .site-footer { padding-bottom: calc(40px + 68px + env(safe-area-inset-bottom)); }
+  .site-footer { padding-bottom: calc(40px + 68px + 64px + env(safe-area-inset-bottom)); }
   .mobile-bar {
     display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    padding: 8px 12px calc(8px + 64px + env(safe-area-inset-bottom)); /* 64px: Netlify 무료 배지 자리 */
     background: rgba(244,239,228,.97); border-top: 1px solid var(--line);
   }
   .mbar-btn {
