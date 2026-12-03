@@ -71,8 +71,8 @@ h1 em{font-style:normal;color:${pt}}
 .p2{left:562px;top:96px;width:74px;border-width:5px;border-radius:18px}
 </style>
 <div class="panel"></div>
-<div class="txt"><span class="tag">소상공인 가게 홈페이지</span>
-<h1>사진만 주세요,<br><em>2일부터 완성</em></h1>
+<div class="txt"><span class="tag">소상공인 반응형 홈페이지 제작</span>
+<h1>사진만 주시면,<br><em>2일부터 완성</em></h1>
 <div class="bar"></div>
 <p class="sub">전화·카톡·예약 연결<br>모바일 반응형</p></div>
 <div class="laptop"><div class="scr"><img src="${shot('interior', '1280x800')}"></div><div class="base"></div></div>
