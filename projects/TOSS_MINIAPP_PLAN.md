@@ -77,6 +77,7 @@
 | 찰떡 떡집 키우기 | `projects/chaltteok-ricecake` | chaltteok-ricecake | 사업자 업종 추가(홈택스) → 게임제작업 등록 → 등급분류 후 등록 |
 | 2027 새해 목표 빙고 | `projects/newyear-bingo-2027` | saehae-bingo-2027 | 코드·로고·PRD 완성(TDS, vitest 60·자체 QA 110화면 통과, 12-03), 정책 사전 검사 대기 |
 | 조각보 퍼즐 (게임) | `projects/jogakbo-puzzle` | jogakbo-puzzle | 예시 게임 완성(vitest 85·자체 QA 흐름 56/56·30화면 통과, 12-03), 게임제작업 등록·등급분류 전 · 리더보드·보상형 광고는 연결 자리만 |
+| 이사 체크리스트 D-day | `projects/moving-checklist` | isa-checklist-dday | 코드·로고·PRD 완성, 콘솔 등록 대기 (TDS, vitest 40·자체 QA 문제 0, 12-04. 2~3월 이사철용. 법·행정 사실 6개는 출처 2곳 확인 후 PRD에 인용. 디데이 모아보기와 겹쳐 보이지 않게 표시 이름은 '이사 체크리스트' 권장, 정책 사전 검사 먼저) |
 | 별빛 원정대 (게임·머지 방치 예시) | `projects/byeolbit-expedition` | byeolbit-wonjeongdae | 예시 게임 코드·로고·PRD·등급 자료 완성(vitest 99·자체 QA 47/47·55화면, 12-03). 오리지널(장르 규칙만 빌림). 출시는 떡집 → 조각보 다음 3순위 후보, 사용자 플레이 후 결정. 분석 `projects/game-research/TOP_GAMES_ANALYSIS.md` |
 
 ## 5-1. 품질 기준 (2026-11-29 사용자 지시)
