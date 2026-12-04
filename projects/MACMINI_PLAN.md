@@ -224,3 +224,13 @@
 - 앱 재시작은 `osascript -e 'quit app "ChatGPT"'` 후 Spotlight로 열기(⌘Q가 창에만 먹는 경우가 있음).
 - 맥 재부팅 뒤에는 riya-start 창 유지, Playwriter 재연결(일반 웹페이지 탭에서), 동기화 상태를 확인.
 - 크롬 "취소"(디버깅 바)를 누르면 Playwriter 연결이 끊김.
+
+## 9. 지숙이 '할 일 순환' 구조 (2026-12-04 밤, 리야)
+- 사용자 원문: "꼭 시간을 정해두지 말고 … 내가 내린 지침과 하루 프로젝트를 지숙이가 계속해서 뭐 시간과 상관없이 이렇게 발행하고 스스로 할 수 있는 건지"
+- 적용(사용자 터미널 실행, 모두 백업·자동 복구 포함):
+  1. `jisuk_autorun_20261204.py`: 시각 고정 자동화 10개 프롬프트 맨 앞에 '끝까지 실행 규칙'+사진 규칙(무료 이미지·직접 만든 도표로 채워 발행, 사진·검수 미완으로 미루지 않음).
+  2. `jisuk_cycle_setup_20261204.py`: `~/jisuk/하루_프로젝트_목록.md`, `작업방법/`(기존 프롬프트 11개+벤치마킹), `진행표/`, `벤치마킹/`, `.locks/`(계정 잠금), AGENTS.md 순환 절.
+  3. `go.sh` → `jisuk_cycle_create_20261204.py --pause-4 --add-subtitle-note`: 새 전용 대화 '지숙이 할 일 순환 이어가기'(전체 권한)에 20분 주기 `jisuk-cycle` 생성, 폴더 4(5분 준비 전용) PAUSED, 클립·Somewhere 작업방법에 자막 방식 추가.
+- 맥 ffmpeg(Homebrew 9.1)에 libass·freetype 없음 → 자막은 `~/jisuk/.venv`(Pillow 11.3) PNG+overlay. 시험 `~/shared/넘김/test_subs/`.
+- 첫 순환 12-05 00:19 정상(진행표 83항목). 남은 일: 처리량 조정(한 번 실행에 여러 항목, `jisuk_cycle_tune.py` 준비 중), 하루 시험 뒤 시각 고정 자동화 6개 PAUSED 검토.
+- 12-04 공개 4건: 한장너머 1, 카페 3곳. 세 번째 카페 사진 첨부는 `setInputFiles`로 해결.
