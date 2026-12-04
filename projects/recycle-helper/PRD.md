@@ -129,6 +129,7 @@
 ## 확인
 - vitest 33개 통과: 품목 사전(365개·이름 중복 없음·필드·분류 12개·공식 대표 품목 분류·지역 표시·물건용 단계·관련 품목), 검색(이름·띄어쓰기·초성·다른 이름·없는 말·최근 검색), 오늘/내일(요일·일요일 주 넘김·격주·자정 경계·프리셋 3종), 연휴(2025~2027·앞뒤만 배너), 링크(인코딩/디코딩·깨진 값), 연속 체크·끊김·주간 도장·배지, 오늘의 품목 고정, 저장 복원·깨진 값, 그림에 글자 없음, 금지어, 하단 고지.
 - `npm run build`, `npm run lint`(경고 0) 통과. `ait build`는 토스 콘솔 연결 후 사용자 PC에서.
+- 12-04 추가: 독립 QA에서 4건 고침(쉬는 날 "지금 내놓을 수 있어요", 연타 시 도장 취소, 요일 없는 저장값·링크) → vitest 40개. 로그인 없이 `npm run build:toss`로 `release/bunri-alimi-0.1.0.ait`, 스토어 스크린샷 `assets/store-01~05.png`(`tools/store-shots.mjs`). 콘솔 입력값·점검표는 [docs/LAUNCH.md](docs/LAUNCH.md).
 - 스크린샷(390x844, 2배, 2026-12-03 19:10 고정, `node tools/shots.mjs`, 콘솔 오류 0개):
   `00-intro` 안내, `01-setup-preset` 요일 방식 고르기, `02-setup-days`·`02-setup-days-full` 요일 고치기, `03-home`·`03-home-full` 홈, `04-checked` 체크 후(도장), `05-search-start`·`05-search`·`05-search-choseong` 검색, `06-item`·`06-item-full` 상세(아이스팩), `07-table` 배출표, `07-share-card` 공유 카드(1080x1350), `08-dark-home`·`08-dark-item` 다크모드, `09-import` 링크로 받은 배출표.
 

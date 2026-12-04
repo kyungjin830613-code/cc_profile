@@ -4,12 +4,12 @@ import { CATEGORIES, catById, type CatId } from './lib/categories';
 import { HOT_ITEMS, ITEMS, itemById, itemsOf, relatedItems, type Item } from './lib/items';
 import { matchedAlias, pushRecent, searchItems } from './lib/search';
 import {
-  DAY_LABELS, GROUPS, GROUP_IDS, PRESETS, RECYCLE, WEEK_ORDER, addDays, dayOf, groupLabel, groupOfCat, hasAnyDay, inWindow, nextDueDay, parityOf, prettyDay, presetSettings, ruleText,
+  DAY_LABELS, GROUPS, GROUP_IDS, PRESETS, RECYCLE, WEEK_ORDER, addDays, dayOf, groupLabel, groupOfCat, hasAnyDay, nextAnyDay, nextDueDay, nowStatus, parityOf, prettyDay, presetSettings, ruleText,
   timeText, todayTomorrow, weekTable, type GroupId, type PresetId, type Settings,
 } from './lib/schedule';
 import { holidayNotice } from './lib/holidays';
 import { PARAM, encodeSettings, settingsFromSearch } from './lib/link';
-import { BADGES, dailyItem, earnedBadges, emptyData, restore, streak, toggleCheck, weekStamps, type Data } from './lib/store';
+import { BADGES, acceptTap, dailyItem, earnedBadges, emptyData, restore, streak, toggleCheck, weekStamps, type Data } from './lib/store';
 import { catIcon, emptyArt, introArt, stampArt } from './lib/art';
 import { appLink, haptic, inToss, loadItem, saveItem, shareCard } from './lib/toss';
 import { drawScheduleCard, scheduleText } from './lib/shareImage';
@@ -87,6 +87,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [justStamped, setJustStamped] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
+  const lastTap = useRef(0);
   // 뒤로 한 칸 간 다음 그 칸을 이 화면으로 덮어쓴다(요일 저장 뒤 방식 고르기 화면이 '뒤로'에 남지 않게)
   const afterPop = useRef<Screen | null>(null);
 
@@ -206,6 +207,10 @@ export default function App() {
     go(data.settings ? 'home' : 'setup', { step: 0 }, true);
   };
   const stamp = () => {
+    // 연타로 도장이 찍혔다가 바로 취소되지 않게, 바로 이어진 두 번째 누름은 무시한다
+    const t = Date.now();
+    if (!acceptTap(lastTap.current, t)) return;
+    lastTap.current = t;
     const was = checkedToday;
     haptic(was ? 'tickWeak' : 'success');
     setData((d) => toggleCheck(d, today));
@@ -807,6 +812,8 @@ export default function App() {
   } else {
     // 홈
     const badges = earnedBadges(data.checks.length);
+    const status0 = settings ? nowStatus(now, settings) : 'rest';
+    const nextDay = settings && plan ? nextAnyDay(settings, plan.today.day) : null;
     body = (
       <div className="page home">
         <div className="head">
@@ -849,8 +856,8 @@ export default function App() {
               ) : (
                 <p className="rest-big">오늘은 내놓는 날이 아니에요</p>
               )}
-              <p className={`time ${inWindow(now, settings) ? 'open' : ''}`}>
-                <b>{inWindow(now, settings) ? '지금 내놓을 수 있어요' : '배출 시간이 아니에요'}</b>
+              <p className={`time ${status0 === 'open' ? 'open' : ''}`}>
+                <b>{status0 === 'open' ? '지금 내놓을 수 있어요' : status0 === 'closed' ? '배출 시간이 아니에요' : nextDay ? `다음은 ${prettyDay(nextDay)}` : '2주 안에 내놓는 날이 없어요'}</b>
                 <span>{`배출 시간 · ${timeText(settings)}`}</span>
               </p>
               {plan.today.groups.length > 0 && (

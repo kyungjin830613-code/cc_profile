@@ -12,6 +12,10 @@ export type Data = {
 };
 export const emptyData = (): Data => ({ v: 1, onboarded: false, settings: null, checks: [], recent: [] });
 
+/** '내놓았어요' 연타 막기: 직전 누름에서 이만큼(ms) 안의 두 번째 누름은 무시한다(두 번 눌러 도장이 바로 취소되지 않게) */
+export const TAP_GAP = 700;
+export const acceptTap = (last: number, now: number) => now - last >= TAP_GAP;
+
 export function toggleCheck(data: Data, day: string): Data {
   const has = data.checks.includes(day);
   return { ...data, checks: has ? data.checks.filter((d) => d !== day) : [...data.checks, day].sort() };
@@ -75,7 +79,9 @@ export function restore(raw: string | null): Data {
     const o = JSON.parse(raw);
     if (!o || typeof o !== 'object') return d;
     d.onboarded = o.onboarded === true;
-    d.settings = o.settings ? cleanSettings(o.settings) : null;
+    // 요일이 하나도 없는 설정은 '아직 안 정함'으로 본다(홈이 '오늘은 내놓는 날이 아니에요'에 멈추지 않게)
+    const s = o.settings ? cleanSettings(o.settings) : null;
+    d.settings = s && hasAnyDay(s) ? s : null;
     if (Array.isArray(o.checks)) d.checks = [...new Set((o.checks as unknown[]).filter((x): x is string => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x)))].sort();
     if (Array.isArray(o.recent)) d.recent = (o.recent as unknown[]).filter((x): x is string => typeof x === 'string' && !!x.trim()).map((x) => x.slice(0, 20)).slice(0, MAX_RECENT);
   } catch {

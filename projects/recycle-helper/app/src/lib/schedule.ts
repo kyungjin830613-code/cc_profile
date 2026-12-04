@@ -133,6 +133,25 @@ export function inWindow(now: Date, s: Settings): boolean {
   return h >= s.start && h < s.end;
 }
 
+/**
+ * 홈 '오늘 내놓을 것' 카드의 지금 상태.
+ * 오늘이 내놓는 날이 아니면 배출 시간 안이어도 '지금 내놓을 수 있어요'라고 하지 않는다(rest).
+ */
+export type NowStatus = 'open' | 'closed' | 'rest';
+export function nowStatus(now: Date, s: Settings): NowStatus {
+  if (!todayTomorrow(now, s).today.groups.length) return 'rest';
+  return inWindow(now, s) ? 'open' : 'closed';
+}
+
+/** 배출일(day) 다음으로 무엇이든 내놓는 날(최대 14일 앞까지, 없으면 null) */
+export function nextAnyDay(s: Settings, day: string): string | null {
+  for (let i = 1; i <= 14; i++) {
+    const d = addDays(day, i);
+    if (dueGroups(s, d).length) return d;
+  }
+  return null;
+}
+
 /** 요일 한 줄: "월·목" / "매일" / "격주 수" */
 export function ruleText(r: Rule): string {
   if (!r.days.length) return '정하지 않음';

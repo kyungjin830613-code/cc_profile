@@ -5,11 +5,11 @@ import { CATEGORIES, CAT_IDS } from './categories';
 import { HOT_ITEMS, ITEMS, OBJECT_NAMES, relatedItems } from './items';
 import { choseong, matchedAlias, pushRecent, searchItems } from './search';
 import {
-  GROUP_IDS, addDays, dueGroups, emptySettings, groupOfCat, inWindow, nextDueDay, parityOf, presetSettings, putOutDay, ruleText, timeText, todayTomorrow, type Settings,
+  GROUP_IDS, addDays, dueGroups, emptySettings, groupOfCat, inWindow, nextAnyDay, nextDueDay, nowStatus, parityOf, presetSettings, putOutDay, ruleText, timeText, todayTomorrow, type Settings,
 } from './schedule';
 import { HOLIDAYS, holidayNotice } from './holidays';
 import { decodeSettings, encodeSettings, settingsFromSearch } from './link';
-import { dailyItem, earnedBadges, emptyData, restore, streak, toggleCheck, weekStamps, type Data } from './store';
+import { TAP_GAP, acceptTap, dailyItem, earnedBadges, emptyData, restore, streak, toggleCheck, weekStamps, type Data } from './store';
 import { findBanned } from './banned';
 import { catIcon, emptyArt, introArt, logoSvg, stampArt } from './art';
 import { cardRows, scheduleText } from './shareImage';
@@ -305,5 +305,47 @@ describe('그림·문구 검수', () => {
   it('하단 고지 문구가 화면에 있음', () => {
     const app = readFileSync(join(__dirname, '..', 'App.tsx'), 'utf8');
     expect(app).toContain('지역마다 배출 기준이 다를 수 있어요. 정확한 기준은 거주지 구청·관리사무소 안내를 따르세요.');
+  });
+});
+
+describe('독립 QA에서 고친 것 (2026-12-04)', () => {
+  it('쉬는 날에는 배출 시간 안이어도 "지금 내놓을 수 있어요"가 아님', () => {
+    const s = presetSettings('house', 4); // 일·화·목 + 재활용 목, 저녁 6시~밤 12시
+    expect(nowStatus(at('2026-12-02T19:10:00'), s)).toBe('rest'); // 수요일
+    expect(nowStatus(at('2026-12-03T19:10:00'), s)).toBe('open'); // 목요일 배출 시간 안
+    expect(nowStatus(at('2026-12-03T10:00:00'), s)).toBe('closed'); // 목요일 배출 시간 전
+    expect(nextAnyDay(s, '2026-12-02')).toBe('2026-12-03');
+    expect(nextAnyDay(emptySettings(), '2026-12-02')).toBeNull();
+  });
+  it('자정 넘는 배출 시간: 새벽 1시는 어젯밤 배출일 기준', () => {
+    const s = presetSettings('house', 4);
+    s.start = 20;
+    s.end = 26;
+    expect(nowStatus(at('2026-12-04T01:00:00'), s)).toBe('open'); // 금 새벽 = 목 배출
+    expect(nowStatus(at('2026-12-05T01:00:00'), s)).toBe('rest'); // 토 새벽 = 금(쉬는 날)
+  });
+  it('"내놓았어요" 연타는 두 번째를 무시(도장이 바로 취소되지 않음)', () => {
+    expect(acceptTap(0, 10_000)).toBe(true);
+    expect(acceptTap(10_000, 10_000 + 200)).toBe(false);
+    expect(acceptTap(10_000, 10_000 + TAP_GAP)).toBe(true);
+  });
+  it('요일이 하나도 없는 저장값은 "아직 안 정함"으로 복원', () => {
+    const r = restore(JSON.stringify({ onboarded: true, settings: { rules: { general: { days: [9, -1, 'a'] } }, start: 50, end: 2 } }));
+    expect(r.onboarded).toBe(true);
+    expect(r.settings).toBeNull();
+  });
+  it('요일이 하나도 없는 링크·짝/홀만 있는 값은 거절', () => {
+    expect(decodeSettings(encodeSettings(emptySettings()))).toBeNull();
+    expect(decodeSettings('1.0.24.' + '75'.repeat(8))).toBeNull(); // 7*36+5 = 257: 격주 없이 짝/홀만
+  });
+  it('프리셋은 예시 요일로 표시', () => {
+    const app = readFileSync(join(__dirname, '..', 'App.tsx'), 'utf8');
+    expect(app).toContain('예시 요일이에요. 우리 동네·아파트 요일로 바꿔 주세요.');
+    expect(app).toContain("preset && preset !== 'daily'");
+  });
+  it('연휴 날짜는 PRD 출처(관공서 공휴일 규정)와 같음', () => {
+    expect(HOLIDAYS.map((h) => `${h.start}~${h.end}`)).toEqual([
+      '2025-01-28~2025-01-30', '2025-10-05~2025-10-08', '2026-02-16~2026-02-18', '2026-09-24~2026-09-26', '2027-02-06~2027-02-09', '2027-09-14~2027-09-16',
+    ]);
   });
 });
