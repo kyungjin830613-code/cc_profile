@@ -16,7 +16,7 @@
 | 검색 키워드 | 떡집, 키우기, 방치형, 클리커, 가게 운영, 떡, 힐링 게임 |
 | 앱 아이콘 | `assets/logo-600.png` (600×600, **12-03 새로 그림: 글자 없음**. 원본 `assets/logo-1024.png`, `node tools/render-logo.mjs`) |
 | 스크린샷 | `assets/store-01.png` ~ `store-05.png` (780×1688, 실제 빌드 화면) |
-| 번들 | `release/chaltteok-ricecake-0.1.0.ait` (12-03 다시 만듦: 뒤로 가기·글꼴 번들·대비 수정 반영) |
+| 번들 | `release/chaltteok-ricecake-0.1.0.ait` (12-03 다시 만듦: 뒤로 가기·글꼴 번들·대비 수정 반영. 12-04 테스트·QA 다시 통과 확인 후 다시 만듦, 268KB) |
 | 고객 문의 | [콘솔에 등록된 사업자 고객센터 연락처를 그대로 사용] — 이 저장소는 공개라 여기에 적지 않는다 |
 | 개인정보 처리 | 수집 없음(로그인 없음, 서버 전송 없음, 기록은 기기 안에만) |
 
@@ -75,6 +75,8 @@
 - 지금: `LEADERBOARD_ENABLED = false`(버튼 숨김). 콘솔에서 리더보드를 등록한 뒤 `true`로 바꾸고 다시 빌드.
 
 ## 6. 검수 전 점검표 (2026-12-03, 코드·빌드로 직접 확인)
+
+12-04 다시 확인: `npx vitest run` 65/65, `npx tsc -b` 오류 0, `node tools/qa.mjs` 23/23(60화면 문제 0·콘솔 오류 0·바깥 주소 요청 0), `npm run build:toss` 성공(로그인 없이, 배포 안 함).
 | # | 항목 | 결과 | 확인한 방법 |
 |---|---|---|---|
 | 1 | appName 일치 | 통과 | config `chaltteok-ricecake` = `package.json` name = `platform.ts` APP_NAME = 번들 `bundle.json` |
