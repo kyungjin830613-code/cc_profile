@@ -1,0 +1,95 @@
+@import '../../../_shared/tds-base.css';
+/* 월급 실수령액 계산기: 토스 파랑(실수령) + 공제 항목별 색 막대. 글자 크기는 rem. 다크모드는 [data-theme='dark'] */
+:root {
+  --bg: #f2f4f6; --card: #ffffff; --ink: #191f28; --sub: #4e5968; --sub2: #4e5968; --line: #e5e8eb;
+  --blue: #3182f6; --blue-ink: #1b64da; --blue-weak: #e8f3ff; --near: #e8f3ff;
+  --c-net: #3182f6; --c-pension: #8b5cf6; --c-health: #0f9d76; --c-employment: #f59e0b; --c-tax: #f04452;
+  --env: #ffe7a8; --env-line: #f2b632; --coin: #3182f6; --coin-ink: #ffffff; --minus: #6b7684;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #17171c; --card: #22222a; --ink: #f2f4f6; --sub: #b0b8c1; --sub2: #b0b8c1; --line: #33333d;
+  --blue: #4f97ff; --blue-ink: #8cbcff; --blue-weak: #1c2b44; --near: #1c2b44;
+  --c-net: #4f97ff; --c-pension: #a78bfa; --c-health: #34c79a; --c-employment: #fbbf24; --c-tax: #ff6b78;
+  --env: #4a3d1e; --env-line: #c99a2e; --coin: #4f97ff; --coin-ink: #10151f; --minus: #9aa4af;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); }
+body { color: var(--ink); font-family: 'Toss Product Sans', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; }
+.app { min-height: 100vh; color: var(--ink); }
+.page { background: var(--bg); }
+h1, h2, p, li, span, b, small, th, td, label, summary { word-break: keep-all; overflow-wrap: anywhere; }
+
+.head { padding: 20px 20px 12px; }
+.head h1 { margin: 0 0 4px; font-size: 1.375rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.sub { margin: 0; color: var(--sub); font-size: 0.9375rem; line-height: 1.5; }
+.hint { margin: 0; color: var(--sub); font-size: 0.8125rem; line-height: 1.5; }
+.kicker { margin: 0; color: var(--sub); font-size: 0.9375rem; font-weight: 700; }
+
+.card { background: var(--card); color: var(--ink); gap: 14px; }
+.tf { margin: 0 -18px; }
+.chips { margin-top: -6px; }
+
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.9375rem; font-weight: 600; color: var(--ink); cursor: pointer; }
+.switch-row small { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--sub); margin-top: 2px; }
+
+.step-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; }
+.step-text { display: grid; gap: 2px; min-width: 0; }
+.step-label { font-size: 0.9375rem; font-weight: 700; color: var(--ink); }
+.step-help { font-size: 0.8125rem; color: var(--sub); }
+.stepper { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.stepper b { min-width: 2.6em; text-align: center; font-size: 1rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+.stepper button { min-width: 44px; min-height: 44px; font-size: 1.25rem; }
+.year-row { display: grid; gap: 8px; }
+.year-row .tds-mobile-segmented-control, .year-row [role='radiogroup'] { width: 100%; }
+.year-row span, .year-row label { word-break: keep-all; overflow-wrap: normal; white-space: nowrap; }
+.result .sub span { display: block; }
+
+.result { background: var(--card); color: var(--ink); gap: 6px; padding: 22px 18px 18px; }
+.big-num { margin: 0; color: var(--blue); font-size: 2.375rem; }
+.bar { display: flex; width: 100%; height: 18px; margin: 14px 0 4px; border-radius: 9px; overflow: hidden; background: var(--line); gap: 2px; }
+.seg { display: block; height: 100%; min-width: 3px; }
+.seg.net, .dot.net { background: var(--c-net); }
+.seg.pension, .dot.pension { background: var(--c-pension); }
+.seg.health, .dot.health { background: var(--c-health); }
+.seg.employment, .dot.employment { background: var(--c-employment); }
+.seg.tax, .dot.tax { background: var(--c-tax); }
+.legend { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: 0.8125rem; color: var(--sub); }
+.legend li { display: inline-flex; align-items: center; gap: 4px; }
+.legend b { color: var(--ink); font-weight: 700; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+
+table.kv { color: var(--ink); }
+table.kv th { color: var(--sub); font-size: 0.9375rem; }
+table.kv th small { display: block; font-size: 0.75rem; font-weight: 400; color: var(--sub); opacity: 0.9; }
+table.kv td { color: var(--ink); white-space: nowrap; vertical-align: top; padding-top: 7px; }
+table.kv tr.sum th, table.kv tr.sum td { padding-top: 10px; color: var(--ink); }
+.breakdown { margin-top: 4px; text-align: left; }
+
+.empty { background: var(--card); color: var(--ink); display: grid; justify-items: center; gap: 8px; padding: 24px 16px; }
+.empty-title { margin: 0; font-size: 1.0625rem; font-weight: 700; color: var(--ink); }
+
+.note { color: var(--sub); }
+.basis { margin: 4px 20px 8px; background: var(--card); border-radius: 16px; padding: 12px 16px; color: var(--ink); }
+.basis summary { cursor: pointer; font-size: 0.9375rem; font-weight: 700; min-height: 32px; display: flex; align-items: center; color: var(--ink); }
+.basis ul { margin: 8px 0 4px; padding-left: 18px; font-size: 0.8125rem; line-height: 1.6; color: var(--sub); }
+.disclaimer { margin: 12px 20px 8px; font-size: 0.8125rem; line-height: 1.55; color: var(--sub); }
+.disclaimer p { margin: 0 0 6px; }
+.disclaimer b { color: var(--ink); }
+
+/* 연봉별 표 */
+.table-card { margin: 0 12px 12px; background: var(--card); border-radius: 20px; padding: 6px 4px; }
+.sal-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+.sal-table thead th { position: sticky; top: 0; background: var(--card); color: var(--sub); font-weight: 600; font-size: 0.75rem; padding: 10px 6px 8px; text-align: right; border-bottom: 1px solid var(--line); }
+.sal-table thead th:first-child { text-align: left; }
+.sal-table tbody th { text-align: left; font-weight: 700; padding: 9px 6px; white-space: nowrap; }
+.sal-table td { text-align: right; padding: 9px 6px; white-space: nowrap; }
+.sal-table td.minus { color: var(--minus); }
+.sal-table td.net { font-weight: 800; color: var(--blue-ink); }
+.sal-table tbody tr + tr { border-top: 1px solid var(--line); }
+.sal-table tr.near { background: var(--near); }
+.sal-table tr.near th, .sal-table tr.near td { color: var(--blue-ink); }
+
+button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+button:focus:not(:focus-visible) { outline: none; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--blue) !important; outline-offset: 2px; }

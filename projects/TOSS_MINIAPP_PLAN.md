@@ -42,7 +42,7 @@
 | 5 | N빵 정산기 (더치페이) | 생활 도구 | 모임마다, 정산 문구 공유로 확산 | ✅ 기획서·코드·로고 완성 `projects/nbbang` (appName `nbbang-jeongsan-gi`) |
 | 6 | 물 한 잔 습관 (물 마시기 + 건강 체크) | 건강 습관 | 하루 여러 번, 연속 일수 | ✅ 기획서·코드·로고 완성 `projects/water-habit` (appName `water-cup-habit`) |
 | 7 | 오늘 점심 룰렛 | 재미·생활 | 매일 점심시간, 최근 먹은 메뉴 기록 | ✅ 기획서·코드·로고 완성 `projects/lunch-roulette` (appName `lunch-roulette-today`) |
-| 8 | 월급 실수령액 계산기 | 금융 계산 | 토스 사용자와 맞는 주제 | ⬜ (13월의 월급과 기능이 겹치지 않게 주의) |
+| 8 | 월급 실수령액 계산기 | 금융 계산 | 토스 사용자와 맞는 주제 | ✅ 코드·로고·PRD 완성(TDS) `projects/salary-net` (appName `wolgeup-silsuryeong`, 12-04) · 월 실수령만(연말정산·환급 없음) · **정책 사전 검사 먼저(CARNIVAL 위험)** |
 | 9 | 하루 영단어 (단어·상식 퀴즈 칸) | 학습 습관 | 매일 새 단어 5개 + 간격 복습 | ✅ 기획서·코드·로고 완성(TDS) `projects/daily-words` (appName `haru-eng-word`) · 점수 경쟁 없는 학습 도구로 만들어 게임 분류 피함 |
 | 10 | 우리집 공과금 계산 (전기·가스요금) | 절약 | 겨울 난방철·여름 냉방철 | ✅ 기획서·코드·로고 완성 `projects/utility-bill` (appName `urizip-gonggwagum`) |
 
@@ -78,6 +78,7 @@
 | 2027 새해 목표 빙고 | `projects/newyear-bingo-2027` | saehae-bingo-2027 | 코드·로고·PRD 완성(TDS, vitest 60·자체 QA 110화면 통과, 12-03), 정책 사전 검사 대기 |
 | 조각보 퍼즐 (게임) | `projects/jogakbo-puzzle` | jogakbo-puzzle | 예시 게임 완성(vitest 85·자체 QA 흐름 56/56·30화면 통과, 12-03), 게임제작업 등록·등급분류 전 · 리더보드·보상형 광고는 연결 자리만 |
 | 별빛 원정대 (게임·머지 방치 예시) | `projects/byeolbit-expedition` | byeolbit-wonjeongdae | 예시 게임 코드·로고·PRD·등급 자료 완성(vitest 99·자체 QA 47/47·55화면, 12-03). 오리지널(장르 규칙만 빌림). 출시는 떡집 → 조각보 다음 3순위 후보, 사용자 플레이 후 결정. 분석 `projects/game-research/TOP_GAMES_ANALYSIS.md` |
+| 월급 실수령액 계산기 | `projects/salary-net` | wolgeup-silsuryeong | 코드·로고·PRD 완성, 콘솔 등록 대기(TDS, vitest 36·자체 QA 화면 문제 0, 12-04). 2026 요율·간이세액표(2026.2.27) 출처 2곳씩은 PRD sources. **11-23 13월의 월급 CARNIVAL 판정 때 이 앱도 '같은 이유로 제외'였으므로 정책 사전 검사(설명만) 후 APPROVED일 때만 등록** |
 
 ## 5-1. 품질 기준 (2026-11-29 사용자 지시)
 
