@@ -72,7 +72,7 @@
 | 디데이 모아보기 | `projects/dday` | dday-countdown-kr | 콘솔 등록 진행 중 |
 | 평수 계산기 | `projects/pyeong` | pyeongsu-calc-kr | 콘솔 등록 진행 중 |
 | 집중 타이머 | `projects/focus-timer` | jipjung-timer-kr | 코드·로고·PRD 완성, 콘솔 등록 대기 |
-| 하루 영단어 | `projects/daily-words` | haru-eng-word | 코드·로고·PRD 완성(TDS), 콘솔 등록 대기 |
+| 하루 영단어 | `projects/daily-words` | haru-eng-word | 0.1.0 출시. **0.2.0 업그레이드 완성(12-04, 승인 뒤 앱 업데이트로 올림)**: 경쟁 3앱 비교·차별점 3개(PRD), 첫 사용 안내·빈 화면, 연속 공부(KST)·7일 점·3일 연속 축하(포인트 API 없음), 단어 화분, 단어 카드 공유, 햅틱·다크모드, 점수 표시 제거. vitest 30·자체 QA 문제 0. 번들 `release/haru-eng-word-0.2.0.ait`, 콘솔 글 `docs/UPDATE.md` |
 | 냉장고 유통기한 | `projects/fridge-expiry` | naengjanggo-yutong-gihan | 코드·로고·PRD 완성(TDS), 정책 사전 검사 중 |
 | 찰떡 떡집 키우기 | `projects/chaltteok-ricecake` | chaltteok-ricecake | 사업자 업종 추가(홈택스) → 게임제작업 등록 → 등급분류 후 등록 |
 | 2027 새해 목표 빙고 | `projects/newyear-bingo-2027` | saehae-bingo-2027 | 코드·로고·PRD 완성(TDS, vitest 60·자체 QA 110화면 통과, 12-03), 정책 사전 검사 대기 |
@@ -95,6 +95,7 @@
 5. 개수보다 품질: 한 번에 하나씩, 잘된 앱(재방문율) 위주로 키운다.
 
 **기존 앱 업그레이드 후보(승인 후 업데이트)**: 선물 달력, 하루 영단어, 경조사비 장부, N빵 정산기 — 경쟁 미니앱 캡처 비교 후 재미 요소·공유 카드·첫 화면 개선.
+- 하루 영단어 0.2.0 완성(12-04): 앱스토어 인기 3앱 공개 자료 비교로 진행, 토스 미니앱 캡처 비교는 사장님 휴대폰 캡처 후 보강.
 
 ## 6. 공통 규칙
 

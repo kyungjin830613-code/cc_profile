@@ -1,4 +1,8 @@
 import { BY_ID, WORDS, type Level, type Word } from './words';
+import { addDays, isDay, kstDay } from './dates';
+
+export { addDays } from './dates';
+export { streak } from './streak';
 
 export const DAILY = 5;
 /** 맞힌 횟수(단계)별 다음 복습까지 날짜. 5단계를 넘기면 외운 단어 */
@@ -14,20 +18,14 @@ export interface Data {
   cards: Record<string, Card>;
   days: string[]; // 공부한 날
   today: { day: string; ids: string[] } | null; // 오늘의 새 단어
+  guide: boolean; // 첫 사용 안내를 봤는지
 }
 
-export const emptyData = (): Data => ({ level: 'basic', cards: {}, days: [], today: null });
+export const emptyData = (): Data => ({ level: 'basic', cards: {}, days: [], today: null, guide: false });
 
-export function dayOf(d: Date): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const dd = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${dd}`;
-}
-
-export function addDays(day: string, n: number): string {
-  const [y, m, d] = day.split('-').map(Number);
-  return dayOf(new Date(y, m - 1, d + n));
+/** 지금 한국 날짜 */
+export function todayKst(ms: number = Date.now()): string {
+  return kstDay(ms);
 }
 
 /** 날짜로 정해지는 난수(같은 날 같은 결과) */
@@ -77,18 +75,6 @@ export function grade(data: Data, id: string, correct: boolean, day: string): Da
   return { ...data, days, cards: { ...data.cards, [id]: { stage, due, wrong: prev.wrong + (correct ? 0 : 1) } } };
 }
 
-/** 오늘(또는 어제)까지 이어진 연속 공부 일수 */
-export function streak(days: string[], today: string): number {
-  const set = new Set(days);
-  let d = set.has(today) ? today : addDays(today, -1);
-  let n = 0;
-  while (set.has(d)) {
-    n++;
-    d = addDays(d, -1);
-  }
-  return n;
-}
-
 export interface Question {
   id: string;
   word: Word;
@@ -134,12 +120,15 @@ export function restore(raw: string | null): Data {
     const cards: Record<string, Card> = {};
     if (v.cards && typeof v.cards === 'object') {
       for (const [id, c] of Object.entries(v.cards as Record<string, Card>)) {
-        if (BY_ID[id] && c && Number.isInteger(c.stage) && /^\d{4}-\d{2}-\d{2}$/.test(c.due)) cards[id] = { stage: Math.max(0, Math.min(c.stage, INTERVALS.length)), due: c.due, wrong: Number.isInteger(c.wrong) ? c.wrong : 0 };
+        if (BY_ID[id] && c && Number.isInteger(c.stage) && isDay(c.due)) cards[id] = { stage: Math.max(0, Math.min(c.stage, INTERVALS.length)), due: c.due, wrong: Number.isInteger(c.wrong) ? c.wrong : 0 };
       }
     }
-    const days = Array.isArray(v.days) ? v.days.filter((d: unknown) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)).slice(-400) : [];
-    const today = v.today && typeof v.today.day === 'string' && Array.isArray(v.today.ids) ? { day: v.today.day, ids: v.today.ids.filter((id: string) => BY_ID[id]).slice(0, DAILY) } : null;
-    return { level, cards, days, today };
+    // 공부한 날: 실제 날짜만, 중복 없이, 날짜순, 최근 400일
+    const days: string[] = Array.isArray(v.days) ? [...new Set<string>(v.days.filter(isDay))].sort().slice(-400) : [];
+    const today = v.today && isDay(v.today.day) && Array.isArray(v.today.ids) ? { day: v.today.day, ids: v.today.ids.filter((id: unknown) => typeof id === 'string' && BY_ID[id]).slice(0, DAILY) } : null;
+    // 예전 버전(0.1.0) 기록이 있으면 안내는 이미 본 것으로 친다
+    const guide = v.guide === true || days.length > 0 || Object.keys(cards).length > 0;
+    return { level, cards, days, today, guide };
   } catch {
     return emptyData();
   }
