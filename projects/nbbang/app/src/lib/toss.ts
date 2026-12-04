@@ -1,5 +1,5 @@
 // 토스 앱 기능을 감싼다. 토스 밖(일반 브라우저)에서는 브릿지가 없으므로 웹 대체 동작을 쓴다.
-import { Share, Storage, getOperationalEnvironment } from '@apps-in-toss/web-framework';
+import { Device, File as TossFile, Share, Storage, getOperationalEnvironment, type HapticFeedbackType } from '@apps-in-toss/web-framework';
 
 export const APP_NAME = 'nbbang-jeongsan-gi';
 
@@ -46,6 +46,21 @@ export async function saveItem(key: string, value: string): Promise<void> {
   }
 }
 
+/** 손에 '톡' 느낌. 토스 안에서는 토스 햅틱, 밖에서는 진동(지원 기기만) */
+export function haptic(type: HapticFeedbackType = 'tickWeak'): void {
+  if (inToss()) {
+    Device.triggerHaptic({ type }).catch(() => {
+      /* 햅틱이 없어도 괜찮다 */
+    });
+    return;
+  }
+  try {
+    navigator.vibrate?.(type === 'success' || type === 'confetti' ? [20, 40, 30] : 15);
+  } catch {
+    /* 진동이 없어도 괜찮다 */
+  }
+}
+
 /** 친구에게 보낼 이 앱 링크. 토스 밖에서는 지금 주소. */
 export async function appLink(): Promise<string> {
   if (inToss()) {
@@ -74,4 +89,43 @@ export async function shareText(message: string): Promise<'shared' | 'copied' | 
   } catch {
     return 'failed';
   }
+}
+
+/** PNG data URL을 기기에 저장. 토스 밖이면 false (화면에 이미지를 띄워 길게 눌러 저장하게 한다) */
+export async function saveImage(dataUrl: string, fileName: string): Promise<boolean> {
+  if (!inToss()) return false;
+  try {
+    await TossFile.saveBase64({ data: dataUrl.split(',')[1], fileName, mimeType: 'image/png' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export type ShareResult = 'saved-shared' | 'saved' | 'web-shared' | 'copied' | 'show-image' | 'cancelled';
+
+/**
+ * 정산표 카드 공유.
+ * 토스 안: 사진첩에 카드 이미지 저장 + 토스 공유창으로 문구·링크 보내기.
+ * 토스 밖: 휴대폰 공유창(이미지 첨부) → 안 되면 문구 복사 + 이미지 띄우기.
+ */
+export async function shareCard(dataUrl: string, fileName: string, message: string): Promise<ShareResult> {
+  if (inToss()) {
+    const saved = await saveImage(dataUrl, fileName);
+    const r = await shareText(message);
+    if (r === 'shared') return saved ? 'saved-shared' : 'show-image';
+    return saved ? 'saved' : r === 'copied' ? 'copied' : 'show-image';
+  }
+  try {
+    const blob = await (await fetch(dataUrl)).blob();
+    const file = new File([blob], fileName, { type: 'image/png' });
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file], text: message });
+      return 'web-shared';
+    }
+  } catch (e) {
+    if (e instanceof DOMException && e.name === 'AbortError') return 'cancelled';
+  }
+  const r = await shareText(message);
+  return r === 'copied' ? 'copied' : 'show-image';
 }

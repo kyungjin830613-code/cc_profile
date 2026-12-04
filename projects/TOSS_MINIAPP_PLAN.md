@@ -64,7 +64,7 @@
 | 경조사비 장부 | `projects/gyeongjo-book` | gyeongjo-memo | 검토 요청 직전 |
 | 나의 돈 습관 결산 | `projects/money-habit` | money-habit-test | 검토 요청 직전(서약·휴대폰 테스트 대기) |
 | 무지출 도장판 | `projects/no-spend` | mujichul-dojangpan | 콘솔 등록 진행 중(앱 이름 '무지출 챌린지'는 토스 서비스명이라 불가) |
-| N빵 정산기 | `projects/nbbang` | nbbang-jeongsan-gi | 코드·로고·PRD 완성, 콘솔 등록 대기 |
+| N빵 정산기 | `projects/nbbang` | nbbang-jeongsan-gi | 출시됨(0.1.0). **0.2.0 업그레이드 완성(12-04)**: 1~5차·빠진 사람·항목 고치기·최소 송금·끝전 규칙·정산표 카드·지난 모임 5개·첫 안내·다크모드. vitest 38·자체 QA 문제 0. 번들 `release/nbbang-jeongsan-gi-0.2.0.ait`, 올리는 법 `docs/UPDATE.md`. 토스 '모임정산'과 계산이 겹쳐 계산기로만 유지(PRD 정책 메모), 휴대폰 샌드박스 확인 뒤 업데이트 |
 | 물 한 잔 습관 | `projects/water-habit` | water-cup-habit | 검토 요청 직전 |
 | 오늘 점심 룰렛 | `projects/lunch-roulette` | lunch-roulette-today | 검토 요청 직전 |
 | 우리집 공과금 계산 | `projects/utility-bill` | urizip-gonggwagum | 검토 요청 직전 |
