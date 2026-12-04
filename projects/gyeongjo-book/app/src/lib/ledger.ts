@@ -79,7 +79,27 @@ export interface Advice {
   basis: Entry | null;
 }
 
-const norm = (s: string) => s.replace(/\s+/g, '').toLowerCase();
+/**
+ * 같은 사람인지 볼 때 쓰는 이름 열쇠.
+ * 띄어쓰기·대소문자·보이지 않는 글자·끝의 '님'을 무시한다("김 민수님" = "김민수").
+ */
+export function normName(s: string): string {
+  let k = s.normalize('NFC').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\s+/g, '').toLowerCase();
+  if (k.length > 1 && k.endsWith('님')) k = k.slice(0, -1);
+  return k;
+}
+const norm = normName;
+
+/** '김민수' → '김민수님' (이미 '님'이 붙어 있으면 그대로) */
+export function hon(name: string): string {
+  const n = cleanName(name);
+  return n.endsWith('님') ? n : `${n}님`;
+}
+
+/** 화면에 보일 이름: 앞뒤 공백을 지우고 가운데 공백은 한 칸으로 */
+export function cleanName(s: string): string {
+  return s.normalize('NFC').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\s+/g, ' ').trim().slice(0, 30);
+}
 
 export function sameName(a: string, b: string): boolean {
   return norm(a) !== '' && norm(a) === norm(b);
@@ -106,7 +126,7 @@ export function advise(entries: Entry[], input: AdviceInput): Advice {
   const got = input.name.trim() ? lastReceived(entries, input.name, input.event) : null;
 
   if (got) {
-    reasons.push(`${got.name}님이 ${got.date.slice(0, 4)}년 ${EVENT_NAME[got.event]}에 ${won(got.amount)}을 냈어요. 받은 만큼 돌려주는 게 가장 무난해요.`);
+    reasons.push(`${hon(got.name)}이 ${got.date.slice(0, 4)}년 ${EVENT_NAME[got.event]}에 ${won(got.amount)}을 주셨어요. 받은 만큼 드리는 게 가장 무난하다는 말이 많아요.`);
     if (input.event === 'wedding' && input.attend && input.companions > 0)
       reasons.push(`같이 가는 ${input.companions}명의 식대를 생각하면 조금 더 얹어도 좋아요.`);
     return { amount: got.amount, range: null, reasons, basis: got };
@@ -123,7 +143,7 @@ export function advise(entries: Entry[], input: AdviceInput): Advice {
   const table = input.event === 'wedding' ? WEDDING : FUNERAL;
   let [lo, hi] = table[input.relation];
   let pick = lo;
-  reasons.push(`${RELATION_NAME[input.relation]} ${input.event === 'wedding' ? '축의금' : '조의금'}은 보통 ${lo === hi ? `${lo}만원` : `${lo}~${hi}만원`}이에요.`);
+  reasons.push(`${RELATION_NAME[input.relation]} ${input.event === 'wedding' ? '축의금' : '조의금'}은 흔히 ${lo === hi ? `${lo}만원` : `${lo}~${hi}만원`} 정도로 말해요.`);
 
   if (input.event === 'wedding') {
     if (!input.attend) {
@@ -153,11 +173,13 @@ export function advise(entries: Entry[], input: AdviceInput): Advice {
 }
 
 export interface PersonSummary {
+  /** 같은 사람을 묶는 열쇠(normName) */
+  key: string;
   name: string;
   relation: Relation;
   gave: number;
   received: number;
-  /** 받은 것 - 낸 것 (양수면 내가 갚을 마음의 빚) */
+  /** 받은 것 - 드린 것 (양수면 받은 쪽이 더 많음) */
   balance: number;
   last: string;
   entries: Entry[];
@@ -170,7 +192,7 @@ export function byPerson(entries: Entry[]): PersonSummary[] {
     if (!key) continue;
     let p = map.get(key);
     if (!p) {
-      p = { name: e.name.trim(), relation: e.relation, gave: 0, received: 0, balance: 0, last: e.date, entries: [] };
+      p = { key, name: cleanName(e.name), relation: e.relation, gave: 0, received: 0, balance: 0, last: e.date, entries: [] };
       map.set(key, p);
     }
     if (e.direction === 'gave') p.gave += e.amount;
@@ -189,8 +211,8 @@ export function totals(entries: Entry[], year?: number): { gave: number; receive
   };
 }
 
-const EVENTS = Object.keys(EVENT_NAME) as EventType[];
-const RELATIONS = Object.keys(RELATION_NAME) as Relation[];
+export const EVENTS = Object.keys(EVENT_NAME) as EventType[];
+export const RELATIONS = Object.keys(RELATION_NAME) as Relation[];
 
 export function validEntry(v: unknown): v is Entry {
   if (!v || typeof v !== 'object') return false;
@@ -208,7 +230,7 @@ export function validEntry(v: unknown): v is Entry {
     e.amount > 0 &&
     e.amount <= 100_000_000 &&
     typeof e.date === 'string' &&
-    /^\d{4}-\d{2}-\d{2}$/.test(e.date) &&
+    isDay(e.date) &&
     typeof e.memo === 'string' &&
     e.memo.length <= 100
   );
@@ -229,4 +251,108 @@ export function won(n: number): string {
   const v = Math.round(n);
   if (v !== 0 && v % MAN === 0) return `${(v / MAN).toLocaleString('ko-KR')}만원`;
   return `${v.toLocaleString('ko-KR')}원`;
+}
+
+/** 실제로 있는 날짜인지(YYYY-MM-DD, 2026-02-30 같은 날은 거른다) */
+export function isDay(s: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const [y, m, d] = s.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return y >= 1900 && y <= 2100 && t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+}
+
+/** 한 사람과 주고받은 내역(이름 열쇠로 찾기) */
+export function personOf(entries: Entry[], key: string): PersonSummary | null {
+  return byPerson(entries).find((p) => p.key === key) ?? null;
+}
+
+/** 빠른 기록에 띄울 최근 이름: 최근에 적은 순서, 같은 사람은 한 번만 */
+export function recentNames(entries: Entry[], n = 6): { name: string; relation: Relation }[] {
+  const seen = new Set<string>();
+  const out: { name: string; relation: Relation }[] = [];
+  for (const e of entries) {
+    const k = norm(e.name);
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    out.push({ name: cleanName(e.name), relation: e.relation });
+    if (out.length >= n) break;
+  }
+  return out;
+}
+
+/** 이름 검색: 띄어쓰기·'님' 무시, 글자 일부만 맞아도 */
+export function matchName(name: string, query: string): boolean {
+  const q = norm(query);
+  return q === '' || norm(name).includes(q);
+}
+
+export interface EventSum {
+  gave: number;
+  received: number;
+  count: number;
+}
+export interface YearSummary extends EventSum {
+  year: number;
+  people: number;
+  byEvent: Record<EventType, EventSum>;
+  /** 1~12월 기록 수 */
+  byMonth: number[];
+}
+
+/** 한 해 정리: 합계, 경조사 종류별, 달별 기록 수, 주고받은 사람 수 */
+export function yearSummary(entries: Entry[], year: number): YearSummary {
+  const list = entries.filter((e) => e.date.startsWith(`${year}-`));
+  const byEvent = Object.fromEntries(EVENTS.map((ev) => [ev, { gave: 0, received: 0, count: 0 }])) as Record<EventType, EventSum>;
+  const byMonth = Array.from({ length: 12 }, () => 0);
+  const people = new Set<string>();
+  let gave = 0;
+  let received = 0;
+  for (const e of list) {
+    const b = byEvent[e.event];
+    b.count++;
+    if (e.direction === 'gave') {
+      b.gave += e.amount;
+      gave += e.amount;
+    } else {
+      b.received += e.amount;
+      received += e.amount;
+    }
+    byMonth[Number(e.date.slice(5, 7)) - 1]++;
+    people.add(norm(e.name));
+  }
+  return { year, gave, received, count: list.length, people: people.size, byEvent, byMonth };
+}
+
+/** 기록이 있는 해(최근 해 먼저). 기록이 없으면 올해만 */
+export function yearsOf(entries: Entry[], thisYear: number): number[] {
+  const ys = new Set<number>([thisYear]);
+  for (const e of entries) ys.add(Number(e.date.slice(0, 4)));
+  return [...ys].sort((a, b) => b - a);
+}
+
+/** 다가오는 경조사: 오늘 이후 날짜로 적어 둔 기록(가까운 날 먼저) */
+export function upcoming(entries: Entry[], today: string, n = 3): { entry: Entry; days: number }[] {
+  const t0 = Date.parse(`${today}T00:00:00Z`);
+  return entries
+    .filter((e) => e.date > today)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(0, n)
+    .map((entry) => ({ entry, days: Math.round((Date.parse(`${entry.date}T00:00:00Z`) - t0) / 86_400_000) }));
+}
+
+/**
+ * 저장했을 때의 반응. 장례식(조사)은 차분하게: 햅틱·움직임 없음.
+ * 결혼식·돌잔치·기타는 가벼운 손 떨림과 짧은 강조만(축하 효과는 쓰지 않는다).
+ */
+export function feedbackFor(event: EventType): { haptic: 'tickWeak' | null; motion: boolean } {
+  if (event === 'funeral') return { haptic: null, motion: false };
+  return { haptic: 'tickWeak', motion: true };
+}
+
+/** 사람별 주고받은 차이를 중립적인 말로(돈을 꾸고 돌려주는 말투는 쓰지 않는다) */
+export function balanceLine(p: Pick<PersonSummary, 'gave' | 'received'>): string {
+  if (p.gave === 0 && p.received === 0) return '아직 기록이 없어요';
+  if (p.received === p.gave) return '주고받은 금액이 같아요';
+  const d = Math.abs(p.received - p.gave);
+  return p.received > p.gave ? `받은 것이 ${won(d)} 더 많아요` : `드린 것이 ${won(d)} 더 많아요`;
 }

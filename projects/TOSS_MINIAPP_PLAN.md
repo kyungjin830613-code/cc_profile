@@ -61,7 +61,7 @@
 | 찰떡 지갑궁합 | `projects/chaltteok-wallet` | chaltteok-wallet | 토스 검수 승인 → 출시하기 대기 |
 | 찰떡 신년운세 | `projects/chaltteok-newyear-2027` | chaltteok-newyear | 토스 검수 승인 → 출시하기 대기 |
 | 13월의 월급 | `projects/bonus13` | bonus13 | **보류**(토스 정책 CARNIVAL) |
-| 경조사비 장부 | `projects/gyeongjo-book` | gyeongjo-memo | 검토 요청 직전 |
+| 경조사비 장부 | `projects/gyeongjo-book` | gyeongjo-memo | 검토 요청 직전 → LIVE. 0.2.0 업데이트 번들 준비(12-04, `docs/UPDATE.md`) |
 | 나의 돈 습관 결산 | `projects/money-habit` | money-habit-test | 검토 요청 직전(서약·휴대폰 테스트 대기) |
 | 무지출 도장판 | `projects/no-spend` | mujichul-dojangpan | 콘솔 등록 진행 중(앱 이름 '무지출 챌린지'는 토스 서비스명이라 불가) |
 | N빵 정산기 | `projects/nbbang` | nbbang-jeongsan-gi | 출시됨(0.1.0). **0.2.0 업그레이드 완성(12-04)**: 1~5차·빠진 사람·항목 고치기·최소 송금·끝전 규칙·정산표 카드·지난 모임 5개·첫 안내·다크모드. vitest 38·자체 QA 문제 0. 번들 `release/nbbang-jeongsan-gi-0.2.0.ait`, 올리는 법 `docs/UPDATE.md`. 토스 '모임정산'과 계산이 겹쳐 계산기로만 유지(PRD 정책 메모), 휴대폰 샌드박스 확인 뒤 업데이트 |
@@ -96,6 +96,7 @@
 
 **기존 앱 업그레이드 후보(승인 후 업데이트)**: 선물 달력, 하루 영단어, 경조사비 장부, N빵 정산기 — 경쟁 미니앱 캡처 비교 후 재미 요소·공유 카드·첫 화면 개선.
 - 하루 영단어 0.2.0 완성(12-04): 앱스토어 인기 3앱 공개 자료 비교로 진행, 토스 미니앱 캡처 비교는 사장님 휴대폰 캡처 후 보강.
+- 경조사비 장부 0.2.0 완성(12-04): 경조사 장부 앱 4개·은행·송금봉투 공개 자료 비교, 사람별 '받은 것/드린 것' 화면·빠른 기록·한 해 정리(이름 없는 공유 카드)·백업(글·JSON·CSV)·다크모드, 장례 기록은 진동·움직임 없음. vitest 44·자체 QA 문제 0, `release/gyeongjo-memo-0.2.0.ait`. 콘솔 업데이트는 사장님.
 
 ## 6. 공통 규칙
 
