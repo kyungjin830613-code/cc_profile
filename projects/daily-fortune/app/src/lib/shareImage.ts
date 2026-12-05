@@ -114,7 +114,9 @@ export async function drawShareCard(input: CardInput): Promise<string> {
   g.font = `700 50px ${FONT}`;
   // 문장마다 새 줄에서 시작(흐름 한 문장 + 해 볼 행동 한 문장)
   const lines = f.total
-    .split(/(?<=\.) /)
+    // 뒤돌아보기 정규식((?<=…))은 iOS 16.3 이하에서 앱 전체를 멈추게 해서 쓰지 않는다
+    .replace(/\. /g, '.\n')
+    .split('\n')
     .flatMap((sentence) => wrapText((s) => g.measureText(s).width, sentence, CARD_W - 200))
     .slice(0, 4);
   lines.forEach((l, i) => g.fillText(l, CARD_W / 2, 920 + i * 70));

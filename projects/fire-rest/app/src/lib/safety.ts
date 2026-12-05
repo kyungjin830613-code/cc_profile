@@ -131,7 +131,8 @@ export function isRisky(text: string): boolean {
   for (const re of NOT_RISK) t = t.replace(re, '');
   if (!t) return false;
   // 글자 사이에 숫자를 끼워 쓴 말('자1살')도 잡는다
-  const noDigits = t.replace(/(?<=[가-힣ㄱ-ㅎ])\d+(?=[가-힣ㄱ-ㅎ])/g, '');
+  // 뒤돌아보기 정규식((?<=…))은 iOS 16.3 이하에서 앱 전체를 멈추게 해서 쓰지 않는다
+  const noDigits = t.replace(/([가-힣ㄱ-ㅎ])\d+(?=[가-힣ㄱ-ㅎ])/g, '$1');
   return RISK.some((re) => re.test(t) || re.test(noDigits));
 }
 
