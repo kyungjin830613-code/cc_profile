@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { dayTimes, hhmm, horizonDip, kstMidnight, sunAltitude, KST_OFFSET_MS } from './sun';
-import { addDays, isDay, kstDay, monthDays } from './dates';
+import { addDays, isDay, kstDay, monthDays, prettyDay } from './dates';
 import { countdown, newYearDay, newYearTarget, phaseOf } from './season';
 import { SPOTS, SAFETY, SPOT_NOTICE, firstOnLand, spotById, spotTimes } from './spots';
 import { PLACES, placeById, searchPlaces } from './places';
 import { cleanWish, emptyData, lastWeek, restore, serialize, toggleNewYear, toggleSeen, WISH_MAX, type Data } from './store';
 import { BANNED, findBanned } from './banned';
-import { NOTICE, dayDiffText, untilText } from './copy';
+import { NOTICE, dayDiffText, eunNeun, euroRo, untilText } from './copy';
 import { logoSvg, sceneSvg, stampSvg } from './art';
 import { cardMessage, cardTitle } from './shareImage';
 import { skyPhase, starAlpha } from './sky';
@@ -34,11 +34,13 @@ function diffSec(day: string, computed: number | null, published: string): numbe
 //  D. 2013-12-22 동지 서울 일출 07:43:30·일몰 17:17:30: 위키백과 '동지' https://ko.wikipedia.org/wiki/%EB%8F%99%EC%A7%80
 //  E. 2026-05-03 서울 05:35/19:24, 강릉 일출 05:27(천문연 자료 인용): 한국강사신문 https://www.lecturernews.com/news/articleView.html?idxno=201510
 //  F. 2026-09-19 서울 06:17/18:34(천문연 자료 인용): 한국강사신문 https://www.lecturernews.com/news/articleView.html?idxno=210665
+//  G. 2027-01-01 부산·울산 7시32분(천문연 '월별 해/달 출몰시각' 인용 글, 해발 0m): https://www.yugacrew.com/crewletter/busan-sunrise-spots
+//  (2026-12-05 확인: 천문연의 2027년 새해 해돋이 공식 발표는 아직 없다. 나오면 독도·간절곶·서울을 B·G처럼 추가)
 // ─────────────────────────────────────────────
 const C = {
   서울: [37.5665, 126.978], 강릉: [37.7519, 128.8761], 대전: [36.3504, 127.3845], 청주: [36.6424, 127.489], 전주: [35.8242, 127.148],
   광주: [35.1595, 126.8526], 대구: [35.8714, 128.6014], 부산: [35.1796, 129.0756], 제주: [33.4996, 126.5312], 독도: [37.241, 131.865],
-  간절곶: [35.359, 129.3606], 속초: [38.207, 128.5918], 동해: [37.5247, 129.1143], 포항: [36.019, 129.3435],
+  간절곶: [35.359, 129.3606], 속초: [38.207, 128.5918], 동해: [37.5247, 129.1143], 포항: [36.019, 129.3435], 울산: [35.5384, 129.3114],
 } as const;
 type K = keyof typeof C;
 const KASI: [string, string, K, 'rise' | 'set', string][] = [
@@ -57,6 +59,8 @@ const KASI: [string, string, K, 'rise' | 'set', string][] = [
   ['B', '2027-01-01', '속초', 'rise', '07:42'],
   ['B', '2027-01-01', '동해', 'rise', '07:38'],
   ['B', '2027-01-01', '포항', 'rise', '07:33'],
+  ['G', '2027-01-01', '부산', 'rise', '07:32'],
+  ['G', '2027-01-01', '울산', 'rise', '07:32'],
   ['C', '2024-06-21', '서울', 'rise', '05:11'],
   ['C', '2024-06-21', '서울', 'set', '19:57'],
   ['E', '2026-05-03', '서울', 'rise', '05:35'],
@@ -80,7 +84,7 @@ describe('일출·일몰 계산 — 한국천문연구원 공표값 대조(±1�
     expect(Math.abs((t.sunrise as number) - at('2013-12-22T07:43:30+09:00')) / 1000).toBeLessThanOrEqual(60);
     expect(Math.abs((t.sunset as number) - at('2013-12-22T17:17:30+09:00')) / 1000).toBeLessThanOrEqual(60);
   });
-  it('대조 22건의 최대 오차가 1분 이내', () => {
+  it('대조 24건의 최대 오차가 1분 이내', () => {
     const max = Math.max(...KASI.map(([, day, place, kind, pub]) => {
       const [la, lo] = C[place];
       const t = dayTimes(day, la, lo);
@@ -317,5 +321,103 @@ describe('금지어(광고·보상·확정·종교)', () => {
     const hits = files.flatMap((f) => findBanned(readFileSync(f, 'utf8')).map((w) => `${f}: ${w}`));
     expect(hits).toEqual([]);
     expect(BANNED.length).toBeGreaterThan(20);
+  });
+});
+
+// ─────────────────────────────────────────────
+// 명소 좌표 그대로 공표값과 대조(2026-12-05 추가). 시청 좌표가 아니라 앱이 쓰는 명소 좌표로 계산한다.
+//  A. 2026-01-01 독도 7:26, 간절곶 7:31(위 출처 A)
+//  H. 2026-01-01 부산 해운대 7:32, 제주 성산일출봉 7:36, 강릉 정동진 7:39(천문연 인용 기사·안내 글, 검색 결과 요약으로 확인.
+//     정동진은 7:38로 적은 블로그도 있어 ±1분 대조만 한다)
+// ─────────────────────────────────────────────
+describe('명소 좌표로 계산한 새해 일출 — 공표값 대조(±1분)', () => {
+  const cases: [string, string, string][] = [
+    ['2026-01-01', 'dokdo', '07:26'],
+    ['2026-01-01', 'ganjeolgot', '07:31'],
+    ['2026-01-01', 'haeundae', '07:32'],
+    ['2026-01-01', 'seongsan', '07:36'],
+    ['2026-01-01', 'jeongdongjin', '07:39'],
+  ];
+  it.each(cases)('%s %s %s', (day, id, pub) => {
+    const s = spotById(id)!;
+    expect(diffSec(day, dayTimes(day, s.lat, s.lon).sunrise, pub)).toBeLessThanOrEqual(60);
+  });
+  it('2027-01-01 앱에 보이는 시각(해발 0m): 독도 07:26 · 간절곶 07:31 · 호미곶 07:32 · 해운대 07:32 · 정동진 07:39 · 서울 07:47', () => {
+    const show = (id: string) => hhmm(spotTimes('2027-01-01').find((r) => r.spot.id === id)!.sunrise);
+    expect(show('dokdo')).toBe('07:26');
+    expect(show('ganjeolgot')).toBe('07:31');
+    expect(show('homigot')).toBe('07:32');
+    expect(show('haeundae')).toBe('07:32');
+    expect(show('jeongdongjin')).toBe('07:39');
+    expect(hhmm(dayTimes('2027-01-01', ...C.서울).sunrise)).toBe('07:47');
+  });
+});
+
+describe('명소 좌표 확인(2026-12-05, 두 곳 이상 대조)', () => {
+  /** 두 좌표 사이 거리(km) */
+  const km = (a: [number, number], b: [number, number]) => {
+    const R = 6371, r = Math.PI / 180;
+    const dLat = (b[0] - a[0]) * r, dLon = (b[1] - a[1]) * r;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  };
+  const at2 = (id: string): [number, number] => [spotById(id)!.lat, spotById(id)!.lon];
+  it('영덕 해맞이공원 = 창포말등대 옆(36°25′42″N 129°26′05″E, 영덕읍 창포리)', () => {
+    expect(km(at2('yeongdeok'), [36.4284, 129.4348])).toBeLessThan(0.3);
+  });
+  it('마니산 = 정상·참성단(37°36′42″N 126°26′05″E, 해발 약 470m)', () => {
+    expect(km(at2('manisan'), [37.6116, 126.4348])).toBeLessThan(0.3);
+    expect(Math.abs(spotById('manisan')!.elev - 470)).toBeLessThan(5);
+  });
+  it('화진포해변 = 화진포호(38.467N 128.434E) 동쪽 바닷가, 2km 안', () => {
+    const d = km(at2('hwajinpo'), [38.467, 128.434]);
+    expect(d).toBeLessThan(2);
+    expect(spotById('hwajinpo')!.lon).toBeGreaterThan(128.434);
+  });
+});
+
+describe('기기 시간대와 상관없이 KST로 계산', () => {
+  const zones = ['Asia/Seoul', 'UTC', 'America/Los_Angeles', 'Pacific/Kiritimati', 'Europe/London'];
+  const snapshot = () => {
+    const now = at('2026-12-31T23:30:00+09:00');
+    const t = dayTimes('2027-01-01', ...C.서울);
+    return JSON.stringify({
+      day: kstDay(now),
+      next: addDays(kstDay(now), 1),
+      target: newYearTarget(now),
+      rise: hhmm(t.sunrise),
+      riseDay: kstDay(t.sunrise as number),
+      noon: hhmm(t.noon),
+      cd: countdown(now, t.sunrise as number),
+      pretty: prettyDay('2027-01-01'),
+      first: spotTimes('2027-01-01')[0].spot.id,
+    });
+  };
+  it.each(zones)('%s', (tz) => {
+    const keep = process.env.TZ;
+    process.env.TZ = 'Asia/Seoul';
+    const base = snapshot();
+    process.env.TZ = tz;
+    try {
+      // 시간대가 실제로 바뀌었는지(서울이 아니면 오프셋이 -540분이 아니다)
+      if (tz !== 'Asia/Seoul') expect(new Date(at('2027-01-01T00:00:00Z')).getTimezoneOffset()).not.toBe(-540);
+      expect(snapshot()).toBe(base);
+      expect(JSON.parse(base).rise).toBe('07:47');
+      expect(JSON.parse(base).pretty).toBe('1월 1일 금요일');
+    } finally {
+      process.env.TZ = keep;
+    }
+  });
+});
+
+describe('조사(은/는, 으로/로)', () => {
+  it('받침에 맞게 붙는다', () => {
+    expect(eunNeun('부산')).toBe('부산은');
+    expect(eunNeun('마포구')).toBe('마포구는');
+    expect(eunNeun('제주시')).toBe('제주시는');
+    expect(euroRo('인천')).toBe('인천으로');
+    expect(euroRo('서귀포')).toBe('서귀포로');
+    expect(euroRo('서울')).toBe('서울로');
+    expect(euroRo('강릉')).toBe('강릉으로');
   });
 });

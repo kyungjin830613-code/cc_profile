@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, useAppearance } from '@toss/tds-mobile';
 import { SkyCanvas, type Rise } from './SkyCanvas';
 import { sceneSvg, stampSvg } from './lib/art';
@@ -10,13 +10,21 @@ import { cssSky, skyColors, skyPhase, rgb, type SkyPhase } from './lib/sky';
 import { AREAS, SAFETY, SPOTS, SPOT_NOTICE, firstOnLand, spotById, spotTimes, type Spot, type SpotArea } from './lib/spots';
 import { emptyData, cleanWish, lastWeek, restore, seenInMonth, serialize, toggleNewYear, toggleSeen, WISH_MAX, type Data } from './lib/store';
 import { dayTimes, durationText, hhmm, kstMidnight, sunAltitude, type DayTimes } from './lib/sun';
-import { NOTICE, dayDiffText, untilText } from './lib/copy';
+import { NOTICE, dayDiffText, eunNeun, euroRo, untilText } from './lib/copy';
 import { haptic, inToss, loadItem, saveItem, shareCard } from './lib/toss';
 
 const STORE_KEY = 'haemaji-alimi.v1';
 type Screen = 'intro' | 'pick' | 'home' | 'spots' | 'spot' | 'order' | 'wish' | 'rise' | 'week' | 'record' | 'share';
 type Tab = 'newyear' | 'daily';
-type Nav = { screen: Screen; spot?: string; share?: Tab };
+/** 화면 이동 기록. depth = 첫 화면(홈)에서 몇 칸 들어왔는지, step = 안내 몇 번째 장 */
+type Nav = { screen: Screen; spot?: string; share?: Tab; step?: number; depth?: number };
+const navState = (): Nav | null => {
+  try {
+    return window.history.state as Nav | null;
+  } catch {
+    return null;
+  }
+};
 
 const PHASE_LABEL: Record<SkyPhase, string> = { night: '밤', twilight: '새벽빛이 도는 시간', blue: '블루아워', golden: '골든아워', day: '낮' };
 
@@ -110,7 +118,7 @@ export default function App() {
       setScreen(first);
       setTab(newYearTarget(Date.now()) ? 'newyear' : 'daily');
       try {
-        window.history.replaceState({ screen: first } satisfies Nav, '');
+        window.history.replaceState({ screen: first, depth: 0 } satisfies Nav, '');
       } catch {
         /* 기록 못 해도 화면은 뜬다 */
       }
@@ -143,33 +151,60 @@ export default function App() {
   }, [fast]);
 
   // 휴대폰 '뒤로'
+  // toHome: 여러 칸을 한 번에 거슬러 홈으로 돌아가는 중(첫 안내를 마쳤을 때·명소를 골랐을 때).
+  // 돌아간 맨 앞 칸을 홈으로 바꿔 두어, 홈에서 '뒤로'를 누르면 안내·명소 화면이 다시 나오지 않고 앱을 닫는다.
+  const toHome = useRef(false);
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
       const st = e.state as Nav | null;
       setStatus('');
       setShareImg('');
+      if (toHome.current) {
+        toHome.current = false;
+        try {
+          window.history.replaceState({ screen: 'home', depth: 0 } satisfies Nav, '');
+        } catch {
+          /* 기록 못 해도 화면은 바뀐다 */
+        }
+        setScreen('home');
+        return;
+      }
       if (st?.spot) setDetail(st.spot);
       if (st?.share) setShareKind(st.share);
+      if (st?.screen === 'intro') setIntroStep(st.step ?? 0);
       setScreen(st?.screen ?? 'home');
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+  // 화면이 바뀌면 맨 위로, 화면 읽기 프로그램은 새 화면 제목부터 읽게 제목에 초점
+  const firstPaint = useRef(true);
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [screen, detail]);
+    if (!loaded) return;
+    if (firstPaint.current) {
+      firstPaint.current = false;
+      return;
+    }
+    const h = document.querySelector<HTMLElement>('main h1');
+    if (h) {
+      h.tabIndex = -1;
+      h.focus({ preventScroll: true });
+    }
+  }, [screen, detail, introStep, loaded]);
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(''), 2200);
     return () => clearTimeout(t);
   }, [toast]);
 
-  const go = (s: Screen, extra: Omit<Nav, 'screen'> = {}, replace = false) => {
+  const go = (s: Screen, extra: Omit<Nav, 'screen' | 'depth'> = {}, replace = false) => {
     setStatus('');
     setShareImg('');
     if (extra.spot) setDetail(extra.spot);
     if (extra.share) setShareKind(extra.share);
-    const st: Nav = { screen: s, ...extra };
+    const depth = navState()?.depth ?? 0;
+    const st: Nav = { screen: s, ...extra, depth: replace ? depth : depth + 1 };
     try {
       if (replace) window.history.replaceState(st, '');
       else window.history.pushState(st, '');
@@ -179,9 +214,26 @@ export default function App() {
     setScreen(s);
   };
   const back = () => {
-    const st = window.history.state as Nav | null;
+    const st = navState();
     if (st?.screen && st.screen !== 'home' && window.history.length > 1) window.history.back();
     else go('home', {}, true);
+  };
+  /** 지나온 화면을 모두 거슬러 홈으로(홈 위에 같은 화면이 쌓이지 않게) */
+  const goHome = () => {
+    const d = navState()?.depth ?? 0;
+    if (d <= 0) {
+      go('home', {}, true);
+      return;
+    }
+    toHome.current = true;
+    window.history.go(-d);
+    // 기록 이동이 안 되는 환경이면 그 자리에서 홈으로
+    setTimeout(() => {
+      if (toHome.current) {
+        toHome.current = false;
+        go('home', {}, true);
+      }
+    }, 500);
   };
 
   // ── 계산 ──
@@ -215,15 +267,15 @@ export default function App() {
     setData((d) => ({ ...d, placeId: id, onboarded: true }));
     if (first) {
       setTab(newYearTarget(Date.now()) ? 'newyear' : 'daily');
-      go('home', {}, true);
+      goHome();
     } else back();
-    setToast(`${shortName(placeById(id)!)}(으)로 정했어요`);
+    setToast(`${euroRo(shortName(placeById(id)!))} 정했어요`);
   };
   const chooseSpot = (s: Spot | null) => {
     haptic('success');
     setData((d) => ({ ...d, spotId: s ? s.id : null }));
     setToast(s ? `${s.name}에서 해맞이해요` : '내 동네에서 해맞이해요');
-    go('home', {}, true);
+    goHome();
   };
   const startRise = () => {
     haptic('tickWeak');
@@ -316,15 +368,25 @@ export default function App() {
       { svg: sceneSvg('sea', 1.2, { id: 'i1' }), title: '새해 첫 해, 어디서 몇 시에?', body: '해맞이 명소 38곳의 1월 1일 해 뜨는 시각과\n가장 먼저 해가 뜨는 곳을 알려 드려요.' },
       { svg: sceneSvg('city', -4.6, { id: 'i2', stars: 30 }), title: '매일의 해도 챙겨요', body: '오늘 해 뜨고 지는 시각, 골든아워·블루아워,\n어제보다 늘어난 낮 길이까지 한눈에.' },
     ];
-    const s = steps[introStep];
+    const s = steps[introStep] ?? steps[0];
+    // 처음엔 안내 2장 + 동네 고르기 = 3단계, 다시 볼 때는 안내 2장
+    const total = data.onboarded ? 2 : 3;
+    const introNext = () => {
+      haptic('tickWeak');
+      if (introStep === 0) {
+        setIntroStep(1);
+        go('intro', { step: 1 });
+      } else if (data.onboarded) goHome();
+      else go('pick');
+    };
     return (
       <main className="page intro">
         <div className="intro-art">
           <Svg svg={s.svg} className="intro-svg" />
         </div>
         <section className="intro-card" aria-live="polite">
-          <p className="step-dots" aria-label={`안내 ${introStep + 1}/3`}>
-            {[0, 1, 2].map((i) => (
+          <p className="step-dots" role="img" aria-label={`${total}단계 중 ${introStep + 1}단계`}>
+            {Array.from({ length: total }, (_, i) => (
               <span key={i} className={i === introStep ? 'on' : ''} />
             ))}
           </p>
@@ -332,7 +394,7 @@ export default function App() {
           <p className="muted pre">{s.body}</p>
         </section>
         <div className="cta">
-          <Button display="block" size="xlarge" onClick={() => (haptic('tickWeak'), introStep === 0 ? setIntroStep(1) : data.onboarded ? go('home', {}, true) : go('pick'))}>
+          <Button display="block" size="xlarge" onClick={introNext}>
             {introStep === 0 ? '다음' : data.onboarded ? '확인했어요' : '내 동네 고르기'}
           </Button>
         </div>
@@ -347,7 +409,7 @@ export default function App() {
       <main className="page">
         {data.onboarded ? backBar('내 동네 바꾸기') : (
           <header className="head">
-            <p className="step-dots" aria-label="안내 3/3">
+            <p className="step-dots" role="img" aria-label="3단계 중 3단계">
               <span />
               <span />
               <span className="on" />
@@ -592,7 +654,7 @@ export default function App() {
           </p>
           {homeNy?.sunrise && (
             <p className="mine">
-              내 동네 {shortName(place)}는 <b>{hhmm(homeNy.sunrise)}</b>, {rows[0].spot.name}보다 {diff}분 늦게 떠요.
+              내 동네 {eunNeun(shortName(place))} <b>{hhmm(homeNy.sunrise)}</b>, {rows[0].spot.name}보다 {diff}분 늦게 떠요.
             </p>
           )}
         </section>
@@ -762,6 +824,7 @@ export default function App() {
 
   return (
     <main className="page home">
+      <h1 className="sr-only">해맞이 알리미</h1>
       <header className="home-head">
         <button className="place-btn" onClick={() => go('pick')} aria-label={`내 동네 ${place.name}, 바꾸기`}>
           <span className="pin" aria-hidden />
@@ -975,7 +1038,7 @@ export default function App() {
         <button className="link" onClick={() => go('record')}>
           해돋이 기록
         </button>
-        <button className="link" onClick={() => (setIntroStep(0), go('intro'))}>
+        <button className="link" onClick={() => (setIntroStep(0), go('intro', { step: 0 }))}>
           사용 방법 다시 보기
         </button>
       </div>

@@ -2,7 +2,8 @@
 // 흐름: 첫 실행 → 안내 → 동네 고르기(찾기) → 해맞이 모드 → 명소(지역 고르기) → 명소 상세 → 이곳으로 정하기 → 가장 먼저 순서
 //   → 카운트다운(초가 흐름) → 소원 쓰기(기억하기) → 해 떠오르는 순간(소원 뜸) → 공유 카드 → 뒤로 3번 → 매일 모드 → 도장
 //   → 7일 표 → 기록 → 새로고침 복원 → 1월 1일 0시 넘김(새해가 밝았어요) → 해 뜬 뒤(첫 해 봤어요) → 1월 2일(매일 모드만)
-// 화면 설정 5가지: 390x844 밝게·어둡게, 360x640, 430x932, 360x640+글자 120%.
+// 화면 설정 6가지: 390x844 밝게·어둡게, 360x640, 430x932, 360x640+글자 120%, 320x568+기기 시간대 LA(KST 고정 확인).
+// 화면 읽기 전용 제목(.sr-only)은 일부러 1px로 숨긴 것이라 잘림 검사에서 뺀다.
 // 화면마다 잰다: 콘솔 오류, 가로 넘침, 화면 밖 요소, 글자 잘림, 탭 44px 미만, 탭 겹침, 글자 대비 4.5:1 미만.
 // 끝으로: 움직임 줄이기(연출 없이 바로 끝·루프 없음), 성능(fps·숨기면 멈춤·화면 오간 뒤 루프 1개·메모리).
 import { createRequire } from 'node:module';
@@ -79,7 +80,7 @@ function measure() {
         if (ratio < 4.5) out.lowContrast.push(`${name(el)} ${ratio.toFixed(2)}`);
       }
     }
-    if (textish && (cs.overflow === 'hidden' || cs.textOverflow === 'ellipsis' || cs.whiteSpace === 'nowrap') && el.scrollWidth > el.clientWidth + 1) out.clipped.push(name(el));
+    if (textish && !el.classList.contains('sr-only') && (cs.overflow === 'hidden' || cs.textOverflow === 'ellipsis' || cs.whiteSpace === 'nowrap') && el.scrollWidth > el.clientWidth + 1) out.clipped.push(name(el));
   }
   const taps = [...document.querySelectorAll('button, a[href], input, textarea, select, [role="button"], [role="switch"], [role="tab"]')].filter((el) => vis(el) && !el.disabled);
   const rects = taps.map((el) => [el, el.getBoundingClientRect()]);
@@ -130,6 +131,8 @@ const CONFIGS = [
   { id: '360x640', vp: { width: 360, height: 640 }, scheme: 'light' },
   { id: '430x932', vp: { width: 430, height: 932 }, scheme: 'dark' },
   { id: '360x640 글자120%', vp: { width: 360, height: 640 }, scheme: 'dark', big: true },
+  // 가장 좁은 화면 + 기기 시간대가 한국이 아닐 때(해외 체류·시간대 설정이 다른 폰): 화면 시각·날짜는 그대로 KST여야 한다
+  { id: '320x568 LA시간대', vp: { width: 320, height: 568 }, scheme: 'light', tz: 'America/Los_Angeles' },
 ];
 const WISH = '우리 가족 모두 건강하게';
 const b = await chromium.launch();
@@ -137,7 +140,7 @@ const report = [];
 let fail = 0;
 for (const cfg of CONFIGS) {
   const errors = [];
-  const c = await b.newContext({ viewport: cfg.vp, deviceScaleFactor: 2, colorScheme: cfg.scheme, locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
+  const c = await b.newContext({ viewport: cfg.vp, deviceScaleFactor: 2, colorScheme: cfg.scheme, locale: 'ko-KR', timezoneId: cfg.tz ?? 'Asia/Seoul' });
   if (cfg.big) await c.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = 'html{font-size:120%}'; document.head.appendChild(s); }));
   const p = await c.newPage();
   p.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
@@ -162,6 +165,11 @@ for (const cfg of CONFIGS) {
   await check('안내 1/3');
   await p.getByRole('button', { name: '다음' }).click();
   await check('안내 2/3');
+  // 안내 2장에서 휴대폰 '뒤로' → 1장(앱이 닫히지 않음)
+  await p.goBack();
+  await p.waitForSelector('.intro-card');
+  ok.introBack = (await p.getByRole('button', { name: '다음' }).count()) === 1;
+  await p.getByRole('button', { name: '다음' }).click();
   await p.getByRole('button', { name: '내 동네 고르기' }).click();
   await p.waitForSelector('.search-input');
   await check('동네 고르기');
@@ -172,6 +180,11 @@ for (const cfg of CONFIGS) {
   await p.getByRole('button', { name: /서울 마포구/ }).click();
   await p.waitForSelector('.countdown-card');
   ok.onboard = (await p.getByRole('tab', { name: /새해 해맞이/ }).getAttribute('aria-selected')) === 'true';
+  // 시간대와 상관없이 오늘 날짜(KST 12월 3일 목요일)·내 동네 첫 해(마포 07:47)
+  ok.kst = (await p.locator('.today-label').textContent()) === '12월 3일 목요일' && (await p.locator('.hero-time').textContent()) === '07:47';
+  // 안내를 마치면 홈이 기록의 맨 앞 칸(홈에서 '뒤로' = 앱 닫기, 안내가 다시 나오지 않음)
+  await wait(300);
+  ok.navRootOnboard = await p.evaluate(() => history.state?.screen === 'home' && history.state?.depth === 0);
   await check('해맞이 모드(내 동네)');
   // 명소
   await p.getByRole('button', { name: '명소 고르기' }).click();
@@ -184,6 +197,9 @@ for (const cfg of CONFIGS) {
   await check('명소 상세');
   await p.getByRole('button', { name: '여기서 해맞이할래요' }).click();
   await p.waitForSelector('.countdown-card');
+  await wait(300);
+  // 명소를 고르고 홈에 오면 명소 목록·상세가 홈 뒤에 쌓이지 않는다
+  ok.navRootSpot = await p.evaluate(() => history.state?.screen === 'home' && history.state?.depth === 0);
   ok.spot = (await p.locator('.hero-where').textContent()) === '정동진' && (await p.locator('.hero-time').textContent()) === '07:39';
   // 가장 먼저
   await p.getByRole('button', { name: /곳 모두/ }).click();
@@ -366,7 +382,7 @@ const P = await perf();
 await b.close();
 server.kill();
 
-const LABEL = { onboard: '첫 실행 → 해맞이 모드', area: '지역 고르기(강원 10곳)', spot: '명소 정하기(정동진 07:39)', order: '가장 먼저(독도 → 간절곶)', countdown: '카운트다운 흐름', wishLimit: '소원 30자 제한', wishFloat: '해 위에 소원', shareSwitch: '카드 소원 스위치', back: '뒤로 가기(공유→연출→소원→홈)', daily: '매일 모드', stamp: '일출 도장', week: '7일 표', record: '기록 달력', backPick: '동네 바꾸기에서 뒤로', restore: '새로고침 복원(명소·소원)', restoreStamp: '새로고침 복원(도장)', newYearNight: '1월 1일 0시 넘김', risen: '첫 해 봤어요', offSeason: '1월 2일 매일 모드만' };
+const LABEL = { onboard: '첫 실행 → 해맞이 모드', area: '지역 고르기(강원 10곳)', spot: '명소 정하기(정동진 07:39)', order: '가장 먼저(독도 → 간절곶)', countdown: '카운트다운 흐름', wishLimit: '소원 30자 제한', wishFloat: '해 위에 소원', shareSwitch: '카드 소원 스위치', back: '뒤로 가기(공유→연출→소원→홈)', daily: '매일 모드', stamp: '일출 도장', week: '7일 표', record: '기록 달력', backPick: '동네 바꾸기에서 뒤로', restore: '새로고침 복원(명소·소원)', restoreStamp: '새로고침 복원(도장)', newYearNight: '1월 1일 0시 넘김', risen: '첫 해 봤어요', offSeason: '1월 2일 매일 모드만', kst: '기기 시간대 달라도 KST(12월 3일·07:47)', navRootOnboard: '안내 마친 뒤 홈이 맨 앞 칸', navRootSpot: '명소 고른 뒤 홈이 맨 앞 칸', introBack: '안내 2장에서 뒤로 → 1장' };
 for (const r of report) {
   const bad = Object.entries(r.ok).filter(([, v]) => !v).map(([k]) => LABEL[k] || k);
   console.log(`\n== ${r.cfg} == 콘솔 오류 ${r.errors.length}개 · 흐름 ${Object.keys(r.ok).length - bad.length}/${Object.keys(r.ok).length} 통과${bad.length ? ' · 실패: ' + bad.join(', ') : ''}`);

@@ -17,3 +17,20 @@ export function dayDiffText(todaySec: number, yesterdaySec: number): string {
   const t = a >= 60 ? `${Math.floor(a / 60)}분 ${a % 60}초` : `${a}초`;
   return `어제보다 ${t} ${d > 0 ? '늘었어요' : '줄었어요'}`;
 }
+
+/** 마지막 글자에 받침이 있는지(한글이 아니면 숫자·영문 끝소리로 대략 판단) */
+function lastBatchim(word: string): number {
+  const c = word.trim().slice(-1);
+  const code = c.charCodeAt(0) - 0xac00;
+  if (code >= 0 && code <= 11171) return code % 28; // 0 = 받침 없음, 8 = ㄹ
+  return /[013678mnl]$/i.test(c) ? 1 : 0;
+}
+
+/** '부산은' / '마포구는' */
+export const eunNeun = (word: string) => `${word}${lastBatchim(word) ? '은' : '는'}`;
+
+/** '부산으로' / '마포구로' / '울릉도로' / '서울로'(ㄹ 받침은 '로') */
+export const euroRo = (word: string) => {
+  const b = lastBatchim(word);
+  return `${word}${b && b !== 8 ? '으로' : '로'}`;
+};
