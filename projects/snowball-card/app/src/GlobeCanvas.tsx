@@ -1,5 +1,7 @@
 // 살아 있는 스노우볼(canvas). 화면 문지르기·톡 누르기·기기 흔들기(DeviceMotion)로 눈보라를 일으킨다.
-// - requestAnimationFrame 한 개만 돌리고, 화면이 숨으면 멈춘다(visibilitychange). 사라질 때 rAF·리스너를 모두 정리한다.
+// - requestAnimationFrame 한 개만 돌리고, 앱이 숨거나(visibilitychange) 스노우볼이 화면 밖으로 스크롤되면(IntersectionObserver) 멈춘다.
+//   사라질 때 rAF·리스너를 모두 정리한다.
+// - 눈이 다 가라앉은 뒤 특별한 날(반짝이는 불빛)만 계속 그리는데, 이때는 초당 약 20번으로 낮춰 배터리를 아낀다.
 // - 움직임 줄이기: 실시간 움직임 없이 정지 그림만(흔들면 눈이 흩어진 그림으로 바뀐다).
 // - 1초마다 fps를 재서 canvas의 data-fps에 적고, 느린 기기면 그리는 눈송이 수를 줄인다.
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
@@ -22,6 +24,8 @@ type Props = {
 };
 
 const DPR_MAX = 2;
+/** 다 가라앉은 특별한 날의 반짝임은 이 간격(ms)으로만 그린다 */
+const IDLE_TWINKLE_MS = 40;
 
 export const GlobeCanvas = forwardRef<GlobeHandle, Props>(function GlobeCanvas({ scene, look, reduced, start = 'settled', motion = false, onShake, label, className }, ref) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -83,6 +87,9 @@ export const GlobeCanvas = forwardRef<GlobeHandle, Props>(function GlobeCanvas({
     let winStart = 0;
     let slowSecs = 0;
     let idleDrawn = false;
+    let lastPaint = 0;
+    /** 스노우볼이 화면 안에 보이는지(스크롤로 벗어나면 그리지 않는다) */
+    let onScreen = true;
 
     const paint = () => {
       const { w, h, dpr } = sizeRef.current;
@@ -111,6 +118,8 @@ export const GlobeCanvas = forwardRef<GlobeHandle, Props>(function GlobeCanvas({
 
     const frame = (t: number) => {
       raf = requestAnimationFrame(frame);
+      // 다 가라앉았는데 반짝이만 남은 특별한 날: 프레임을 건너뛰어 초당 약 20번만 그린다
+      if (idleDrawn && t - lastPaint < IDLE_TWINKLE_MS) return;
       const dt = last ? (t - last) / 1000 : 0;
       last = t;
       // fps 재기(1초 창)
@@ -119,7 +128,8 @@ export const GlobeCanvas = forwardRef<GlobeHandle, Props>(function GlobeCanvas({
       if (t - winStart >= 1000) {
         const fps = (frames * 1000) / (t - winStart);
         cv.dataset.fps = fps.toFixed(1);
-        slowSecs = fps < 42 ? slowSecs + 1 : 0;
+        // 일부러 프레임을 건너뛰는 '반짝임만 남은' 상태는 느린 기기로 치지 않는다
+        slowSecs = fps < 42 && !idleDrawn ? slowSecs + 1 : 0;
         if (slowSecs >= 3 && r.drawCount > 220) {
           r.drawCount = Math.round(r.drawCount * 0.75);
           cv.dataset.quality = String(r.drawCount);
@@ -129,19 +139,20 @@ export const GlobeCanvas = forwardRef<GlobeHandle, Props>(function GlobeCanvas({
         winStart = t;
       }
       r.step(dt);
-      // 다 가라앉고 출렁임도 멈췄으면(평범한 날) 다시 그리지 않는다
-      const still = r.look === 'normal' && r.sim.energy < 0.002 && r.sim.flying() === 0 && r.isSteady();
-      if (still && idleDrawn) {
+      // 다 가라앉고 출렁임도 멈췄으면: 평범한 날은 다시 그리지 않고, 특별한 날(반짝임)은 초당 약 20번만 그린다
+      const still = r.sim.energy < 0.002 && r.sim.flying() === 0 && r.isSteady();
+      if (still && idleDrawn && r.look === 'normal') {
         // 다 멈춘 그림은 이미 그렸다: 루프를 쉬어 배터리를 아낀다(흔들면 wake로 다시 돈다)
         cancelAnimationFrame(raf);
         raf = 0;
         return;
       }
       idleDrawn = still;
+      lastPaint = t;
       paint();
     };
     const startLoop = () => {
-      if (raf || reducedRef.current || document.hidden) return;
+      if (raf || reducedRef.current || document.hidden || !onScreen) return;
       last = 0;
       winStart = 0;
       frames = 0;
@@ -157,6 +168,17 @@ export const GlobeCanvas = forwardRef<GlobeHandle, Props>(function GlobeCanvas({
     };
     const onVis = () => (document.hidden ? stopLoop() : startLoop());
     document.addEventListener('visibilitychange', onVis);
+    let io: IntersectionObserver | undefined;
+    if (typeof IntersectionObserver === 'function') {
+      io = new IntersectionObserver((entries) => {
+        const e = entries[entries.length - 1];
+        if (!e) return;
+        onScreen = e.isIntersecting;
+        if (onScreen) startLoop();
+        else stopLoop();
+      });
+      io.observe(cv);
+    }
     if (reduced) {
       stopLoop();
       paint();
@@ -164,6 +186,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, Props>(function GlobeCanvas({
     return () => {
       stopLoop();
       ro.disconnect();
+      io?.disconnect();
       document.removeEventListener('visibilitychange', onVis);
       redrawRef.current = () => {};
       wakeRef.current = () => {};

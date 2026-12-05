@@ -386,7 +386,7 @@ describe('독립 검수: 링크 왕복 36가지', () => {
       expect(decodeCard(ch + good.slice(1)).ok, ch).toBe(false);
     }
     for (const s of ['<script>alert(1)</script>', 'javascript:alert(1)', '%3Cscript%3E', 'A'.repeat(100_000), `${good}<`, ' ' + good]) expect(decodeCard(s).ok).toBe(false);
-    expect(codeFromSearch('?s=%3Cscript%3E')).toBe('<script>');
+    expect(codeFromSearch('?s=%3Cscript%3E')).toBe('<script'); // 0.1.1: 끝에 붙은 기호는 떼어 낸다
     expect(decodeCard(codeFromSearch('?s=%3Cscript%3E')).ok).toBe(false);
   });
   it('화면에 HTML로 넣는 코드가 없다(React 글자로만 그린다)', () => {
@@ -457,5 +457,86 @@ describe('독립 검수: 날짜·저장·문구', () => {
     expect(PHRASES.some((p) => p.includes('엄마 아빠'))).toBe(true);
     expect(PHRASES.some((p) => p.includes('사랑해'))).toBe(true);
     expect(PHRASES.some((p) => p.includes('이끌어 주셔서'))).toBe(true);
+  });
+});
+
+describe('0.1.1 다듬기: 받은 링크 튼튼하게', () => {
+  const good = encodeCard(card({ msg: '메리 🎄 해피 뉴이어 👨‍👩‍👧‍👦🇰🇷 고마워요 ♡\n내년에도 잘 부탁해요' }));
+  it('이모지·줄바꿈 카드: URL로 만들고 다시 읽어도 한 글자도 안 틀린다', () => {
+    const u = new URL(`https://example.invalid/${linkQuery(good)}`);
+    const r = decodeCard(codeFromSearch(u.search));
+    expect(r.ok && r.card.msg).toBe('메리 🎄 해피 뉴이어 👨‍👩‍👧‍👦🇰🇷 고마워요 ♡\n내년에도 잘 부탁해요');
+  });
+  it('메신저가 링크 끝에 붙인 마침표·괄호·따옴표·공백·한글이 있어도 열린다', () => {
+    for (const tail of ['.', ')', '"', '!', ' ', '%20', '%E3%80%82', '>', '…', '요']) {
+      const r = decodeCard(codeFromSearch(`?s=${good}${tail}`));
+      expect(r.ok, tail).toBe(true);
+    }
+    // 다른 꼬리표가 뒤에 붙어도
+    expect(decodeCard(codeFromSearch(`?s=${good}&utm_source=x`)).ok).toBe(true);
+    expect(decodeCard(codeFromSearch(`?ref=a&s=${good}`)).ok).toBe(true);
+  });
+  it('이상한 주소·값은 앱을 멈추지 않고 거절로 끝난다', () => {
+    const odd = ['?s=', '?s', '?s=%', '?s=%E0%A4%A', '?s=😀😀', '?s=<script>alert(1)</script>', '?s=' + 'A'.repeat(100_000), '?s=' + '!'.repeat(50_000) + 'A', '?s=%00%01', '?s=‮', 's=abc', ''];
+    for (const q of odd) {
+      const t0 = Date.now();
+      expect(() => decodeCard(codeFromSearch(q))).not.toThrow();
+      const r = decodeCard(codeFromSearch(q));
+      expect(r.ok, q.slice(0, 30)).toBe(false);
+      expect(Date.now() - t0).toBeLessThan(500);
+    }
+    expect(decodeCard(undefined).ok).toBe(false);
+    expect(decodeCard(null).ok).toBe(false);
+    expect(decodeCard(123 as unknown as string).ok).toBe(false);
+    expect(codeFromSearch('?t=1')).toBeNull();
+  });
+  it('거대한 꼬리표는 too-long, 잘린 꼬리표는 broken', () => {
+    expect(decodeCard(codeFromSearch('?s=' + 'A'.repeat(REJECT_CODE + 1)))).toEqual({ ok: false, reason: 'too-long' });
+    expect(decodeCard(good.slice(0, good.length - 3))).toEqual({ ok: false, reason: 'broken' });
+  });
+  it('이모지만 가득해도 왕복이 정확하고, 상한 안이면 받는 쪽에서 열린다', () => {
+    const emo = Array.from({ length: MAX_MSG }, (_, i) => String.fromCodePoint(0x1f600 + (i % 60))).join('');
+    const c = encodeCard(card({ msg: emo }));
+    const r = decodeCard(c);
+    expect(r.ok && r.card.msg).toBe(emo);
+    expect(c.length).toBeLessThanOrEqual(REJECT_CODE);
+  });
+});
+
+describe('0.1.1 다듬기: 필터·호환성', () => {
+  it('글자 사이 숫자를 끼운 욕도 잡고, 숫자 낀 일상 문장은 통과', () => {
+    for (const s of ['씨1발', '씨12발', '병1신', '개1새1끼']) expect(flagsOf(s).length, s).toBeGreaterThan(0);
+    for (const s of ['2시 1발 쏘기 대회 아님', '오후 3시 반에 봐요', '1등 축하해']) expect(flagsOf(s), s).toEqual([]);
+  });
+  it('받은 링크에 금지어가 들어 있으면 거절 대상이 된다(이모지·띄어쓰기로 숨겨도)', () => {
+    for (const msg of ['씨🎄발 고마워', 'ㅅ ㅂ 진짜', '개 새 끼야']) {
+      const r = decodeCard(encodeCard(card({ msg })));
+      expect(r.ok).toBe(true);
+      if (r.ok) expect(flagsOf(`${r.card.to}\n${r.card.msg}\n${r.card.from}`).length, msg).toBeGreaterThan(0);
+    }
+  });
+  it('개인정보 경고는 문장 맨 앞·중간·여러 개에서도 동작', () => {
+    expect(piiKinds('010-1234-5678')).toEqual(['전화번호']);
+    expect(piiKinds('번호는010-1234-5678이고 메일은 a@b.co')).toEqual(['전화번호', '이메일 주소']);
+    expect(piiKinds('110-123-456789 로 보내줘')).toEqual(['계좌번호']);
+    expect(piiKinds('12345678901234567')).toEqual([]); // 17자리는 계좌로 보지 않음
+    expect(piiKinds('2026-12-31 오후 7시')).toEqual([]);
+  });
+  it('앱 소스에 iOS 16.3 이하가 읽지 못하는 정규식 뒤돌아보기((?<=, (?<!)가 없다', () => {
+    const dir = join(__dirname, '..');
+    const files = [...readdirSync(dir).map((f) => join(dir, f)), ...readdirSync(__dirname).map((f) => join(__dirname, f))].filter((f) => /\.tsx?$/.test(f) && !f.endsWith('.test.ts'));
+    for (const f of files) {
+      const code = readFileSync(f, 'utf8')
+        .split('\n')
+        .filter((l) => !l.trim().startsWith('//'))
+        .join('\n');
+      expect(/\(\?<[=!]/.test(code), f).toBe(false);
+    }
+  });
+  it('보내기 전 다듬기: 호칭에 HTML·제어 문자가 있어도 글자 그대로 왕복(화면은 텍스트로만)', () => {
+    const c = tidy(card({ to: '<b>팀장</b>', from: 'a\u0007b' }));
+    expect(c.from).toBe('ab');
+    const r = decodeCard(encodeCard(card({ to: '<b>팀장</b>' })));
+    expect(r.ok && r.card.to).toBe('<b>팀장</b>');
   });
 });

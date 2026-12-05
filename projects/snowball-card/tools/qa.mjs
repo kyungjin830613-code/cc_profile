@@ -4,7 +4,7 @@
 //   → 휴대폰 뒤로(미리보기 → 쓰기, 쓴 글 유지 → 장면 → 처음)
 //   → [친구 기기] 받은 링크 → 주소 정리 → 톡톡 눌러 열기 → 메시지 → 답장(호칭 자동 채움) → 뒤로 → 선반(받은 1) → 새로고침 복원
 //   → 잘못된 링크(잘림·너무 김·금지어) 거절 → 12/24 23:59:50 → 자정 넘김 → 크리스마스 연출
-// 화면 설정 5가지: 390x844 밝게·어둡게, 360x640, 430x932 어둡게, 360x640 + 글자 120%. 끝으로 움직임 줄이기.
+// 화면 설정 7가지: 390x844 밝게·어둡게, 360x640, 430x932 어둡게, 360x640 + 글자 120%, 320x640 어둡게, 320x568 + 글자 120%. 끝으로 움직임 줄이기.
 // 화면마다 잰다: 콘솔 오류, 가로 넘침, 화면 밖 요소, 글자 잘림, 탭 44px 미만, 탭 겹침, 글자 대비 4.5:1 미만. 흔드는 동안 fps.
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
@@ -118,6 +118,8 @@ const CONFIGS = [
   { id: '360x640', vp: { width: 360, height: 640 }, scheme: 'light' },
   { id: '430x932', vp: { width: 430, height: 932 }, scheme: 'dark' },
   { id: '360x640 글자120%', vp: { width: 360, height: 640 }, scheme: 'light', big: true },
+  { id: '320x640', vp: { width: 320, height: 640 }, scheme: 'dark' },
+  { id: '320x568 글자120%', vp: { width: 320, height: 568 }, scheme: 'light', big: true },
 ];
 const b = await chromium.launch();
 const report = [];
@@ -178,6 +180,11 @@ for (const cfg of CONFIGS) {
   await check('선반(빈 상태)');
   await p.goBack();
   await p.waitForSelector('.home-head');
+  // 사용 방법 다시 보기 → 휴대폰 뒤로 = 처음 화면(앱 밖으로 나가지 않음)
+  await p.getByRole('button', { name: '사용 방법 다시 보기' }).click();
+  await p.waitForSelector('.intro-body');
+  await p.goBack();
+  ok.introBack = await p.waitForSelector('.home-head', { timeout: 3000 }).then(() => true, () => false);
   // 만들기
   await p.getByRole('button', { name: '스노우볼 카드 만들기' }).click();
   await p.waitForSelector('.scenes');
@@ -258,6 +265,7 @@ for (const cfg of CONFIGS) {
   const box = await p.locator('canvas.globe').boundingBox();
   await p.mouse.click(box.x + box.width / 2, box.y + box.height * 0.4);
   await wait(150);
+  ok.nudge = (await p.locator('.hint').textContent()) === '조금만 더 흔들어 보세요';
   await p.mouse.click(box.x + box.width / 2, box.y + box.height * 0.4);
   await p.waitForSelector('.paper', { timeout: 6000 });
   ok.openMsg = (await p.locator('.paper-msg').textContent()) === '한 해 동안 든든하게 이끌어 주셔서 감사합니다.\n내년에도 잘 부탁드려요 🎄';
@@ -305,6 +313,11 @@ for (const cfg of CONFIGS) {
     if (!(await p.locator('.bad-art .sub').textContent()).includes(word)) ok.badLinks = false;
   }
   await check('열 수 없는 링크');
+  // 메신저가 끝에 마침표·괄호를 붙인 링크도 열린다, 깨진 퍼센트·이모지 꼬리표는 앱이 멈추지 않고 거절
+  await p.goto(`${URL}?s=${goodFriendCode}).`);
+  ok.tailLink = await p.waitForSelector('.reveal', { timeout: 4000 }).then(() => true, () => false);
+  await p.goto(`${URL}?s=%E0%A4%A😀`);
+  ok.oddLink = await p.waitForSelector('.bad-art', { timeout: 4000 }).then(() => true, () => false);
   // 자정 넘김: 12/24 23:59:50 → 12/25
   if (cfg.midnight) {
     await p.clock.setSystemTime(new Date('2026-12-24T23:59:50+09:00'));
@@ -341,7 +354,7 @@ const R = await reducedCheck();
 await b.close();
 server.kill();
 
-const LABEL = { dday: 'D-day 배지(D-23·D-30)', homeFps: '처음 화면 실시간 눈', emptyShelf: '빈 선반', scenes: '장면 8개', emptyErr: '빈 칸 오류', toLimit: '호칭 10자 제한', banned: '금지어 경고·막힘', pii: '개인정보 안내', phrase: '추천 문구', storm: '흔들면 눈보라', paper: '메시지 카드', linkCopied: '링크 복사(짧은 코드)', shareImg: '공유 이미지 1080x1350', backWrite: '뒤로 → 쓰기(글 유지)', backPick: '뒤로 → 장면', sentCount: '보낸 1개', stayInApp: '앱 안에 머묾', openTitle: '받은 링크 제목', cleanUrl: '주소 꼬리표 정리', openMsg: '받은 메시지(줄바꿈·이모지)', replyScene: '답장 장면 그대로', replyTo: '답장 호칭 자동 채움', shelf: '선반 받은 1', restore: '새로고침 복원', viewAgain: '선반에서 다시 보기', badLinks: '잘못된 링크 4종 거절', eve: '12/24 D-1', midnight: '자정 넘김 → 크리스마스 연출' };
+const LABEL = { dday: 'D-day 배지(D-23·D-30)', homeFps: '처음 화면 실시간 눈', emptyShelf: '빈 선반', scenes: '장면 8개', emptyErr: '빈 칸 오류', toLimit: '호칭 10자 제한', banned: '금지어 경고·막힘', pii: '개인정보 안내', phrase: '추천 문구', storm: '흔들면 눈보라', paper: '메시지 카드', linkCopied: '링크 복사(짧은 코드)', shareImg: '공유 이미지 1080x1350', backWrite: '뒤로 → 쓰기(글 유지)', backPick: '뒤로 → 장면', sentCount: '보낸 1개', stayInApp: '앱 안에 머묾', openTitle: '받은 링크 제목', cleanUrl: '주소 꼬리표 정리', openMsg: '받은 메시지(줄바꿈·이모지)', replyScene: '답장 장면 그대로', replyTo: '답장 호칭 자동 채움', shelf: '선반 받은 1', restore: '새로고침 복원', viewAgain: '선반에서 다시 보기', badLinks: '잘못된 링크 4종 거절', tailLink: '끝에 기호 붙은 링크 열림', oddLink: '깨진 퍼센트·이모지 링크 거절', nudge: '한 번 누르면 “조금만 더”', introBack: '안내 다시 보기 → 뒤로 = 처음', eve: '12/24 D-1', midnight: '자정 넘김 → 크리스마스 연출' };
 for (const r of report) {
   const bad = Object.entries(r.ok).filter(([, v]) => !v).map(([k]) => LABEL[k] || k);
   console.log(`\n== ${r.cfg} == 콘솔 오류 ${r.errors.length}개 · 흐름 ${Object.keys(r.ok).length - bad.length}/${Object.keys(r.ok).length} 통과${bad.length ? ' · 실패: ' + bad.join(', ') : ''}`);

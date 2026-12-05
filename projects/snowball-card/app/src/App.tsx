@@ -359,7 +359,7 @@ export default function App() {
         <p className="note" role="status">
           {status}
         </p>
-        <button className="btn ghost small center" onClick={() => { setIntroStep(0); setStack([{ s: 'intro' }]); }}>
+        <button className="btn ghost small center" onClick={() => { setIntroStep(0); go({ s: 'intro' }); }}>
           사용 방법 다시 보기
         </button>
         <Foot />
@@ -590,6 +590,8 @@ type RevealProps = {
 function Reveal(p: RevealProps) {
   const { card, kind, reduced } = p;
   const [phase, setPhase] = useState<'sealed' | 'storm' | 'shown'>(p.opened ? 'shown' : 'sealed');
+  /** 한 번 흔들었지만 아직 열리지 않음(“조금만 더” 안내) */
+  const [nudged, setNudged] = useState(false);
   const acc = useRef(0);
   const timer = useRef<number | undefined>(undefined);
   const globe = useRef<GlobeHandle>(null);
@@ -606,7 +608,8 @@ function Reveal(p: RevealProps) {
     }
     acc.current += s;
     haptic('tickMedium');
-    if (acc.current >= 0.9) {
+    if (acc.current < 0.9) setNudged(true);
+    else {
       setPhase('storm');
       haptic('basicMedium');
       timer.current = window.setTimeout(
@@ -622,12 +625,13 @@ function Reveal(p: RevealProps) {
   const replay = () => {
     window.clearTimeout(timer.current);
     acc.current = 0;
+    setNudged(false);
     setPhase('sealed');
   };
 
   const from = card.from.trim();
   const title = kind === 'preview' ? '받는 사람에게 이렇게 보여요' : kind === 'sent' ? `${card.to}에게 보낸 스노우볼` : from ? `${from}님이 스노우볼을 보냈어요` : '스노우볼이 도착했어요';
-  const hint = phase === 'sealed' ? '흔들어서 열어 보세요' : phase === 'storm' ? '눈이 가라앉는 중…' : '';
+  const hint = phase === 'sealed' ? (nudged ? '조금만 더 흔들어 보세요' : '흔들어서 열어 보세요') : phase === 'storm' ? '눈이 가라앉는 중…' : '';
 
   return (
     <div className="page reveal">
@@ -657,7 +661,7 @@ function Reveal(p: RevealProps) {
         </div>
       ) : (
         <>
-          <div className={`paper${reduced ? '' : ' rise'}`} ref={paperRef} tabIndex={-1} aria-label="메시지 카드">
+          <div className={`paper${reduced ? '' : ' rise'}`} ref={paperRef} tabIndex={-1} role="group" aria-roledescription="메시지 카드">
             <p className="paper-to">To. {card.to}</p>
             <p className="paper-msg">{card.msg}</p>
             {from && <p className="paper-from">From. {from}</p>}

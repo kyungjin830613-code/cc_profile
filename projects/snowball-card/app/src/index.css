@@ -70,15 +70,16 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .shelf-icons { display: flex; }
 .shelf-icons img { width: 40px; height: 40px; margin-right: -10px; }
 .shelf-text { flex: 1; display: grid; gap: 2px; padding-left: 10px; }
-.shelf-text strong { font-size: 1rem; }
+.shelf-text strong { font-size: 1rem; word-break: keep-all; }
+.shelf-text .sub { word-break: keep-all; }
 .chev { font-size: 1.5rem; color: var(--sub); }
 
 /* 안내 */
-.intro-body { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 16px 28px 24px; }
+.intro-body { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 16px 20px 24px; }
 .intro-art { display: flex; justify-content: center; align-items: flex-end; gap: 4px; margin-bottom: 4px; }
-.intro-art img { width: min(110px, 28vw); height: min(110px, 28vw); }
+.intro-art img { width: min(110px, 24vw); height: min(110px, 24vw); }
 .intro-art.n1 img { width: min(180px, 46vw); height: min(180px, 46vw); }
-.intro-art.n3 img:nth-child(2) { width: min(136px, 34vw); height: min(136px, 34vw); }
+.intro-art.n3 img:nth-child(2) { width: min(136px, 30vw); height: min(136px, 30vw); }
 .intro-body h1 { margin: 8px 0 0; font-size: 1.5rem; font-weight: 800; color: var(--ink); }
 .intro-body p { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--sub); white-space: pre-line; }
 .dots { display: flex; gap: 6px; margin-top: 4px; }
@@ -155,6 +156,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .shelf-board { width: 160px; height: 70px; border-bottom: 10px solid #a87448; border-radius: 4px; background: radial-gradient(circle at 30% 70%, var(--line) 0 18px, transparent 19px), radial-gradient(circle at 70% 70%, var(--line) 0 18px, transparent 19px); opacity: 0.9; }
 
 .foot { font-size: 0.75rem; }
+
+/* 아주 좁은 화면(320px대): 선반 줄의 작은 스노우볼을 줄여 글자가 한 줄에 들어가게 */
+@media (max-width: 359px) {
+  .shelf-row { gap: 8px; }
+  .shelf-icons img { width: 30px; height: 30px; margin-right: -8px; }
+  .shelf-text { padding-left: 8px; }
+  .head h1 { font-size: 1.375rem; }
+  .home-head h1 { font-size: 1.5rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

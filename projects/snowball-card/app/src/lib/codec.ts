@@ -147,7 +147,7 @@ export type DecodeFail = 'empty' | 'too-long' | 'broken';
 export type Decoded = { ok: true; card: CardData } | { ok: false; reason: DecodeFail };
 
 export function decodeCard(code: string | null | undefined): Decoded {
-  if (!code) return { ok: false, reason: 'empty' };
+  if (typeof code !== 'string' || !code) return { ok: false, reason: 'empty' };
   if (code.length > REJECT_CODE) return { ok: false, reason: 'too-long' };
   if (!/^[A-Za-z0-9_-]+$/.test(code)) return { ok: false, reason: 'broken' };
   const bits: number[] = [];
@@ -194,9 +194,15 @@ export const linkQuery = (code: string) => `?s=${code}`;
 
 /** 주소의 꼬리표에서 코드 꺼내기(없으면 null) */
 export function codeFromSearch(search: string): string | null {
+  let raw: string | null;
   try {
-    return new URLSearchParams(search).get('s');
+    raw = new URLSearchParams(search).get('s');
   } catch {
     return null;
   }
+  if (raw === null) return null;
+  // 너무 긴 값은 손대지 않고 넘긴다(decodeCard가 'too-long'으로 거절)
+  if (raw.length > REJECT_CODE + 16) return raw;
+  // 메신저가 링크 끝에 붙이는 공백·마침표·괄호·따옴표 등을 떼어 낸다(검사값이 있어 잘못 열리지는 않는다)
+  return raw.trim().replace(/[^A-Za-z0-9_-]+$/, '');
 }
