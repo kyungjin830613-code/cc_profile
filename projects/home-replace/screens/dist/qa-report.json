@@ -1,0 +1,11 @@
+{
+  "dist": "dist",
+  "problems": [
+    "06-otherday-390-dark: 대비 1.16: 바텀시트",
+    "08-share-390-dark: 대비 1.16: 바텀시트",
+    "06-otherday-320-dark: 대비 1.16: 바텀시트",
+    "08-share-320-dark: 대비 1.16: 바텀시트",
+    "13-empty-390: 대비 1.00: 첫 항목 추가하기"
+  ],
+  "errors": []
+}
