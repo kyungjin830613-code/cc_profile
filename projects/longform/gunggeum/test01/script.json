@@ -1,0 +1,24 @@
+{
+  "title": "엘리베이터에서 정전, 옆 사람이 치킨을 들고 있다 #shorts",
+  "thumb_text": "정전 1분",
+  "top_label": "정전 생존기 · DAY 1",
+  "voices": {
+    "gung": "궁금이: 20대 초반 남자, 밝고 장난스럽고 빠른 말투",
+    "keun": "큰일이: 20대 여자, 차분하지만 걱정 많은 말투, 또박또박",
+    "office": "관리실: 50대 남자, 건조한 안내 방송 말투"
+  },
+  "lines": [
+    {"id": "L01", "who": "keun", "text": "…멈췄어.", "bg": 1, "shot": "heads", "gung": "shock", "keun": "shock"},
+    {"id": "L02", "who": "gung", "text": "걱정 마. 나 손전등 있어.", "bg": 1, "shot": "bodies"},
+    {"id": "L03", "who": "keun", "text": "왜 엘리베이터에 손전등을 들고 다녀?", "bg": 1, "shot": "heads", "gung": "laugh", "keun": "angry"},
+    {"id": "L04", "who": "gung", "text": "오늘 같은 날을 위해서.", "bg": 1, "shot": "heads", "gung": "laugh", "keun": "sleepy"},
+    {"id": "L05", "who": "gung", "text": "큰일아. 치킨 냄새 나.", "bg": 2, "shot": "one", "gung": "shock"},
+    {"id": "L06", "who": "keun", "text": "지금 그게 중요해?", "bg": 1, "shot": "heads", "gung": "laugh", "keun": "angry"},
+    {"id": "L07", "who": "keun", "text": "비상벨로 알리고, 문은 억지로 열지 말고, 기다리는 거야.", "bg": 3, "shot": "keunbody"},
+    {"id": "L08", "who": "gung", "text": "벌써 눌렀어. 치킨 나눠 먹어도 되는지도 물어봤어.", "bg": 3, "shot": "heads", "gung": "laugh", "keun": "shock"},
+    {"id": "L09", "who": "office", "text": "관리실입니다. 건물 전체가 정전이에요. 복구까지 시간이 꽤 걸릴 것 같습니다.", "bg": 3, "shot": "none"},
+    {"id": "L10", "who": "gung", "text": "…꽤?", "bg": 1, "shot": "heads", "gung": "panic", "keun": "panic"},
+    {"id": "L11", "who": "keun", "text": "그때는 몰랐다. 이게 30일짜리 정전의 시작이라는 걸.", "bg": 4, "shot": "none", "hud": "DAY 1", "end_text": "풀버전은 채널에서"}
+  ],
+  "fact_check": "엘리베이터 갇힘 시: 비상호출버튼(인터폰)으로 알림, 문 강제 개방 금지, 침착하게 대기 — korea.kr 정책뉴스(148936122), 전주시 승강기 안내서, 서울시 안전 누리집"
+}
