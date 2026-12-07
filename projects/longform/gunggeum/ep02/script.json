@@ -33,7 +33,7 @@
    "time": "22:10",
    "temp": "4℃",
    "battery": "1칸",
-   "cash": "0원",
+   "cash": "21,000원",
    "img": "pitch-dark Korean apartment living room at night in winter, frost on the window, the black t-shirt boy wrapped in three blankets with visible white breath and shivering, the glasses girl in a beanie holding a small thermometer under the flashlight with a deadpan face",
    "lines": [
     {
@@ -64,7 +64,7 @@
    "time": "22:12",
    "temp": "4℃",
    "battery": "1칸",
-   "cash": "0원",
+   "cash": "21,000원",
    "img": "same dark living room, close up of the boy's face half hidden in blankets, tearful, the girl sitting next to him with a flashlight, a dead boiler controller on the wall with a blank screen",
    "lines": [
     {
@@ -316,7 +316,7 @@
   {
    "id": "S11",
    "day": "DAY 15",
-   "time": "15:00",
+   "time": "11:00",
    "temp": "6℃",
    "battery": "1칸",
    "cash": "21,000원",
@@ -732,7 +732,7 @@
   },
   {
    "id": "S26",
-   "day": "DAY 20",
+   "day": "DAY 19",
    "time": "21:00",
    "temp": "4℃",
    "battery": "0칸",
