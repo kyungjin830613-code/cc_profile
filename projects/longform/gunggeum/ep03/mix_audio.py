@@ -10,6 +10,7 @@ SECTIONS = [('S01', 'S02', 'tense'), ('S03', 'S05', 'eerie'), ('S06', 'S08', 'co
             ('S09', 'S11', 'tense'), ('S12', 'S16', 'tense'), ('S17', 'S20', 'warm'),
             ('S21', 'S22', 'comedy'), ('S23', 'S24', 'eerie'), ('S25', 'S28', 'warm')]
 
+TARGET = -33.0
 SFX = [('S23', 0.0, 'radio.mp3', -16, 3), ('S14', 0.0, 'knock.mp3', -4, 4),
        ('S13', 0.0, 'stairs.mp3', -14, 6), ('S18', 0.5, 'stairs.mp3', -16, 6),
        ('S25', 2.0, 'hum.mp3', -12, 3), ('S10', 2.0, 'boing.mp3', -12, 2),
