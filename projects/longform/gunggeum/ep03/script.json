@@ -1,0 +1,770 @@
+{
+ "title": "전기가 30일 끊긴 한국 아파트에서 살아남기 (21~30일, 마지막)",
+ "thumb_text": [
+  "정전 DAY 22",
+  "옥상의 SOS",
+  "30일 생존 기록 · 마지막 편"
+ ],
+ "status": "초안 — 썸네일 A(추천안) 기준. 사장님이 썸네일을 바꾸면 훅(S01~S02)만 맞춰 고침.",
+ "cast": {
+  "nar": "궁금이 독백 — 1·2화와 같은 목소리",
+  "gung": "궁금이 — 같은 목소리",
+  "keun": "큰일이 — 같은 목소리",
+  "aj": "이웃 아주머니 — 같은 목소리",
+  "radio": "라디오 — 같은 목소리",
+  "grandpa": "1층 할아버지 — 같은 목소리",
+  "son": "할아버지 아들 — 2화 목소리",
+  "youngmom": "20층 젊은 엄마(30대, 지치고 다급) — 새 목소리",
+  "halmeoni": "20층 할머니(80대, 다정, 느림) — 새 목소리"
+ },
+ "facts": [
+  "손전등 SOS: 짧게 3·길게 3·짧게 3 (모스 부호 ··· --- ···) — Wikipedia SOS, Olight SOS 안내, MyBoatCard 학습 자료",
+  "전기가 돌아올 때 순간적으로 세게 들어올 수 있어 가전 플러그를 뽑아 두고, 복구 뒤 하나씩 켠다 — Ready.gov Power Outages, 미국 인디애나 국토안보부 정전 안내, 캘리포니아 공공요금위원회(CPUC)",
+  "정전 때 냉장실은 약 4시간, 꽉 찬 냉동실은 약 48시간(반쯤 찬 냉동실 24시간). 맛보고 판단하지 말고 애매하면 버린다 — CDC Discarding Food After a Power Outage, USDA FSIS/FoodSafety.gov",
+  "수도계량기 동파 예방: 계량기함을 헌 옷·뽁뽁이로 채우고, 한파 때 수도꼭지를 조금 틀어 둔다(0~-10℃: 종이컵 45초) — 서울시 미디어허브, 강남구청 동파 예방 안내",
+  "눈은 녹이기만 해서는 세균이 죽지 않아 끓여야 하고, 도로가·변색된 눈은 피한다 — Scout Life, MSR(Cascade Designs) 안내"
+ ],
+ "notes": [
+  "20층 할머니·젊은 엄마, 계단 릴레이, 우리 단지 복구 시각은 이야기 설정(가상).",
+  "\"종이컵 45초\"는 강남구청 안내 수치.",
+  "정전 복구 방식(구역별)은 일반적 서술로만, 특정 기관 이름은 쓰지 않음."
+ ],
+ "shots": [
+  {
+   "id": "S01",
+   "day": "DAY 22",
+   "time": "23:50",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "late night, view from a dark 15th floor apartment window, across the snowy dark complex a small flashlight blinking on the rooftop of the opposite building, the boy pressed against the frosty glass in shock, the girl beside him counting on her fingers with a serious face",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "정전 22일째 밤. 건너편 동 옥상에서 또 그 불빛이 깜빡였다."
+    },
+    {
+     "who": "keun",
+     "text": "짧게 세 번. 길게 세 번. 다시 짧게 세 번."
+    },
+    {
+     "who": "gung",
+     "text": "그게 뭔데? 암호야?"
+    },
+    {
+     "who": "keun",
+     "text": "…구조 신호야. SOS."
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "day": "DAY 22",
+   "time": "23:51",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "close up of the girl in a beanie holding a flashlight under her chin, deadpan but worried face, the boy behind her with wide eyes, dark room, breath visible",
+   "lines": [
+    {
+     "who": "gung",
+     "text": "장난 아니야? 이틀 전에도 깜빡였잖아."
+    },
+    {
+     "who": "keun",
+     "text": "장난으로 이틀 밤을 새우진 않아."
+    },
+    {
+     "who": "nar",
+     "text": "그 불빛을 처음 본 건 이틀 전 새벽이었다. 그 다음 날로 돌아가 보자."
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "day": "DAY 21",
+   "time": "09:00",
+   "temp": "5℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "morning in the cold apartment lobby, a handwritten bulletin board, the boy and the girl in winter clothes looking at a sign-up sheet, neighbors in padded coats behind them, snowy glass door",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "지난 이야기. 11월 중순에 시작된 전국 정전. 한파가 오고, 1층 할아버지 집 발전기는 산소 기계를 돌리고 있었다."
+    },
+    {
+     "who": "nar",
+     "text": "그런데 라디오가 말했다. 기름이 바닥나고 있다고."
+    },
+    {
+     "who": "aj",
+     "text": "이제 발전기는 하루 네 시간만 돌려요. 산소 기계 먼저, 휴대폰은 그다음."
+    },
+    {
+     "who": "gung",
+     "text": "네 시간이요? 나머지 스무 시간은요?"
+    },
+    {
+     "who": "aj",
+     "text": "기도해야지 뭐."
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "day": "DAY 21",
+   "time": "09:10",
+   "temp": "5℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "the girl writing a neat duty roster on a paper on the lobby table, the boy peeking over her shoulder, the grandpa in his chair with a blanket nodding, the generator son standing nearby",
+   "lines": [
+    {
+     "who": "keun",
+     "text": "당번표 만들어요. 기름 지키는 사람, 발전기 켜고 끄는 사람, 할아버지 옆에 있는 사람."
+    },
+    {
+     "who": "grandpa",
+     "text": "허허, 우리 동이 이제야 반상회를 하네."
+    },
+    {
+     "who": "gung",
+     "text": "저는 뭐 해요?"
+    },
+    {
+     "who": "keun",
+     "text": "넌 계단. 15층 다리 근육은 너밖에 없어."
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "day": "DAY 21",
+   "time": "22:00",
+   "temp": "4℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "night, the boy and the girl at their dark window with binoculars looking at the opposite building rooftop, nothing there now, only darkness and snow",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "그날 밤부터 우리는 창가를 지켰다. 하지만 불빛은 나타나지 않았다."
+    },
+    {
+     "who": "gung",
+     "text": "어제 그거, 꿈이었나?"
+    },
+    {
+     "who": "keun",
+     "text": "둘이 같은 꿈을 꾸진 않아."
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "day": "DAY 22",
+   "time": "08:00",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "small frozen balcony utility room, the girl wrapping old clothes and bubble wrap around a water meter box near the floor, the boy holding a paper cup under a barely dripping faucet, frost on window",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "22일째 아침. 영하 10도. 이번엔 물이 걱정이었다."
+    },
+    {
+     "who": "keun",
+     "text": "계량기함엔 헌 옷이랑 뽁뽁이 채우고. 수도꼭지는 아주 조금 틀어 둬."
+    },
+    {
+     "who": "gung",
+     "text": "물 아까운데?"
+    },
+    {
+     "who": "keun",
+     "text": "얼어서 터지면 물이 아예 안 나와. 종이컵 하나가 45초쯤에 차는 정도면 돼."
+    },
+    {
+     "who": "gung",
+     "text": "…너 진짜 이런 거 어디서 배워?"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "day": "DAY 22",
+   "time": "12:00",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "the boy proudly holding a big pot full of fresh white snow scooped from the balcony, grinning, the girl staring at him with a flat unimpressed face, winter balcony",
+   "lines": [
+    {
+     "who": "gung",
+     "text": "큰일아! 물 걱정 끝! 눈을 녹여서 라면 끓이자!"
+    },
+    {
+     "who": "keun",
+     "text": "그 눈, 어디서 퍼 왔어?"
+    },
+    {
+     "who": "gung",
+     "text": "베란다 난간! 비둘기가 앉았던 데 빼고!"
+    },
+    {
+     "who": "keun",
+     "text": "눈도 끓여야 돼. 녹이기만 하면 그냥 더러운 물이야."
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "day": "DAY 22",
+   "time": "12:30",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "the pot of melted snow on a small portable gas stove by the open balcony window, grey dirty specks floating in the water, the boy staring at it in disgust, the girl holding the lid",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "녹은 눈 위에 까만 점이 둥둥 떠 있었다. 하얀 눈이 하얀 게 아니었다."
+    },
+    {
+     "who": "gung",
+     "text": "…나 라면 안 먹을래."
+    },
+    {
+     "who": "keun",
+     "text": "끓이면 먹어도 돼. 근데 너 표정 보니까 오늘은 그냥 생수 마셔."
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "day": "DAY 22",
+   "time": "23:50",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "night, the opposite rooftop with the blinking flashlight again, the boy jumping up from blankets pointing, the girl already standing at the window counting",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "그리고 그날 밤. 불빛이 다시 나타났다."
+    },
+    {
+     "who": "gung",
+     "text": "왔다! 큰일아, 왔어!"
+    },
+    {
+     "who": "keun",
+     "text": "짧게 셋, 길게 셋, 짧게 셋. 또 SOS야."
+    },
+    {
+     "who": "gung",
+     "text": "우리도 답하자! 손전등 줘!"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "day": "DAY 22",
+   "time": "23:52",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "the boy waving a flashlight wildly at the window, light going everywhere, the girl calmly grabbing his wrist, dark room, comedic",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "나는 손전등을 미친 듯이 흔들었다."
+    },
+    {
+     "who": "keun",
+     "text": "그렇게 흔들면 그냥 디스코야."
+    },
+    {
+     "who": "gung",
+     "text": "그럼 뭐라고 해?"
+    },
+    {
+     "who": "keun",
+     "text": "짧게, 짧게. 봤다는 뜻으로 두 번만."
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "day": "DAY 22",
+   "time": "23:55",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "the opposite rooftop light answering with two short blinks, the boy and the girl looking at each other in surprise at the window",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "잠시 뒤. 건너편 불빛도 짧게 두 번 깜빡였다."
+    },
+    {
+     "who": "gung",
+     "text": "…대답했어."
+    },
+    {
+     "who": "keun",
+     "text": "누가 진짜 있어. 그리고 우리가 본 걸 알아."
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "day": "DAY 23",
+   "time": "07:00",
+   "temp": "2℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "early morning, the boy and the girl in the snowy courtyard looking up at the tall opposite building, counting floors with fingers, breath visible",
+   "lines": [
+    {
+     "who": "keun",
+     "text": "어제 불빛은 맨 위. 그 동 꼭대기는 20층이야."
+    },
+    {
+     "who": "gung",
+     "text": "20층이면… 우리보다 다섯 층 더."
+    },
+    {
+     "who": "nar",
+     "text": "엘리베이터는 23일째 멈춰 있었다. 20층에서 내려오지 못하는 사람이 있다면."
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "day": "DAY 23",
+   "time": "07:30",
+   "temp": "2℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "the dark stairwell of the opposite building, the boy climbing fast with a flashlight, the girl behind him out of breath, floor number painted on wall is blurred, cold breath",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "나는 계단을 올랐다. 15층 다리 근육이 처음으로 쓸모가 있었다."
+    },
+    {
+     "who": "keun",
+     "text": "궁금아… 같이 가… 나는… 1층 다리야…"
+    },
+    {
+     "who": "gung",
+     "text": "먼저 가서 문 두드릴게!"
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "day": "DAY 23",
+   "time": "07:45",
+   "temp": "2℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "top floor corridor, the boy knocking on an apartment door, the door slightly opening, a tired young mother holding a baby wrapped in blankets peeking out, relief on her face",
+   "lines": [
+    {
+     "who": "gung",
+     "text": "저기요! 혹시 옥상에서 불빛…"
+    },
+    {
+     "who": "youngmom",
+     "text": "…보셨어요? 정말 보셨어요?"
+    },
+    {
+     "who": "nar",
+     "text": "문 뒤에는 아기를 안은 젊은 엄마가 있었다. 그리고 안쪽 방에는, 걷지 못하는 할머니가 있었다."
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "day": "DAY 23",
+   "time": "07:50",
+   "temp": "2℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "inside the cold top floor apartment, an elderly grandmother in a wheelchair wrapped in blankets smiling weakly, the young mother with the baby, the boy standing awkwardly, empty water bottles on the floor",
+   "lines": [
+    {
+     "who": "youngmom",
+     "text": "남편이 지방에 갔다가 길이 막혀서 못 와요. 휴대폰은 일주일 전에 꺼졌고요."
+    },
+    {
+     "who": "youngmom",
+     "text": "아기 분유 물이 이틀 치밖에 안 남았어요. 할머니는 계단을 못 내려가시고요."
+    },
+    {
+     "who": "halmeoni",
+     "text": "우리 손주 며느리가 밤마다 옥상에 올라가서 손전등을 켰어. 나는 말렸는데."
+    },
+    {
+     "who": "gung",
+     "text": "…사흘 동안요?"
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "day": "DAY 23",
+   "time": "08:10",
+   "temp": "2℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "the girl finally arriving out of breath at the top floor door, holding her knees, the boy waving at her, the young mother smiling, comedic relief",
+   "lines": [
+    {
+     "who": "keun",
+     "text": "헉… 헉… 20층… 사람이… 살 데가… 아니야…"
+    },
+    {
+     "who": "gung",
+     "text": "큰일아, 여기 아기랑 할머니가 있어!"
+    },
+    {
+     "who": "keun",
+     "text": "…알았어. 계획 세우자. 숨 좀 쉬고."
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "day": "DAY 23",
+   "time": "09:00",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "the lobby of the boys building, the girl standing on a chair explaining to a crowd of neighbors in padded coats, the boy holding a list, the grandpa in his chair, the lady with a scarf listening",
+   "lines": [
+    {
+     "who": "keun",
+     "text": "20층에 아기랑 할머니가 있어요. 물이랑 분유, 담요가 필요해요."
+    },
+    {
+     "who": "aj",
+     "text": "20층? 우리 동도 아니잖아."
+    },
+    {
+     "who": "grandpa",
+     "text": "아이고. 우리 동, 남의 동이 어디 있어. 내 산소 기계 돌려 준 게 누구였는데."
+    },
+    {
+     "who": "aj",
+     "text": "…알았어요, 알았어. 내 생수 두 병 낼게."
+    }
+   ]
+  },
+  {
+   "id": "S18",
+   "day": "DAY 23",
+   "time": "11:00",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "a relay line of neighbors on the dark stairwell passing water bottles, blankets and a baby formula can hand to hand up the stairs, the boy at the top, flashlights on each landing",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "그날 오전, 계단에 사람이 줄을 섰다. 3층에 한 명, 6층에 한 명, 9층에 한 명."
+    },
+    {
+     "who": "nar",
+     "text": "물병이 손에서 손으로 올라갔다. 20층까지, 아무도 꼭대기까지 다 걸어 올라가지 않아도 됐다."
+    },
+    {
+     "who": "gung",
+     "text": "다음! 담요 올라갑니다!"
+    }
+   ]
+  },
+  {
+   "id": "S19",
+   "day": "DAY 23",
+   "time": "15:00",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "the son of the grandpa and two neighbors carefully carrying the elderly grandmother down the stairs in a sturdy chair, the young mother following with the baby, the girl lighting the way with a flashlight",
+   "lines": [
+    {
+     "who": "son",
+     "text": "할머니, 꽉 잡으세요. 천천히 내려갑니다."
+    },
+    {
+     "who": "halmeoni",
+     "text": "아이고, 무거운 할매를 다 큰 사람들이…"
+    },
+    {
+     "who": "nar",
+     "text": "할머니는 1층 할아버지 집으로 옮겼다. 발전기 네 시간, 따뜻한 방 하나. 그걸 둘이 나눠 쓰기로 했다."
+    }
+   ]
+  },
+  {
+   "id": "S20",
+   "day": "DAY 23",
+   "time": "23:40",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "night, the girl on the rooftop of their own building blinking a flashlight toward the opposite rooftop where another small light answers, the boy beside her wrapped in a blanket, starry cold sky",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "그리고 그날 밤. 우리가 처음 그 불빛을 본 지 사흘째 되는 밤이었다."
+    },
+    {
+     "who": "gung",
+     "text": "이번엔 우리가 보내는 거야?"
+    },
+    {
+     "who": "keun",
+     "text": "응. 짧게, 짧게. 다 끝났다는 뜻."
+    },
+    {
+     "who": "nar",
+     "text": "건너편 옥상에서, 짧게 두 번. 그날 밤은 손전등 두 개가 서로에게 인사를 했다."
+    }
+   ]
+  },
+  {
+   "id": "S21",
+   "day": "DAY 26",
+   "time": "10:00",
+   "temp": "2℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "the boy holding upside down an empty red fuel can shaking it, nothing comes out, the girl beside him with a flat face, the grandpa son looking worried, lobby",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "26일째. 발전기 기름이 결국 바닥났다."
+    },
+    {
+     "who": "gung",
+     "text": "한 방울도 안 나와!"
+    },
+    {
+     "who": "son",
+     "text": "산소 기계는 보조 배터리로 하루 버팁니다. 그다음은…"
+    },
+    {
+     "who": "keun",
+     "text": "그다음 생각은 내일 해요. 오늘 할 수 있는 걸 해요."
+    }
+   ]
+  },
+  {
+   "id": "S22",
+   "day": "DAY 26",
+   "time": "18:00",
+   "temp": "2℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "the girl opening the freezer of a dark refrigerator and checking food with a thermometer, the boy holding a trash bag, both serious, flashlight",
+   "lines": [
+    {
+     "who": "keun",
+     "text": "냉동실 꽉 차 있을 땐 이틀 정도 버텨. 근데 지금은 26일째야."
+    },
+    {
+     "who": "gung",
+     "text": "그럼 이거 다 버려?"
+    },
+    {
+     "who": "keun",
+     "text": "녹았다 다시 언 고기, 생선, 우유는 버려. 맛보고 판단하는 거 아니야. 애매하면 버리는 거야."
+    },
+    {
+     "who": "gung",
+     "text": "…만두 오십 개."
+    }
+   ]
+  },
+  {
+   "id": "S23",
+   "day": "DAY 28",
+   "time": "14:00",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "the boy and the girl on their balcony, in the far distance a few buildings of another apartment complex have lights back on, they point excitedly, winter afternoon",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "28일째 오후. 멀리 다른 단지에 불이 하나둘 켜지기 시작했다."
+    },
+    {
+     "who": "radio",
+     "text": "전력이 구역별로 차례대로 복구되고 있습니다. 전기가 들어오기 전에 가전제품 플러그는 미리 뽑아 두시기 바랍니다."
+    },
+    {
+     "who": "gung",
+     "text": "왜? 전기 오면 바로 켜야지!"
+    },
+    {
+     "who": "keun",
+     "text": "전기가 다시 들어올 때 한꺼번에 세게 들어올 수 있대. 그럼 가전이 망가질 수도 있어."
+    }
+   ]
+  },
+  {
+   "id": "S24",
+   "day": "DAY 29",
+   "time": "19:00",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "the boy and the girl going around their apartment pulling plugs from sockets, the boy holding a bundle of cords, the girl leaving only one lamp plugged in, flashlight",
+   "lines": [
+    {
+     "who": "keun",
+     "text": "다 뽑고. 스탠드 하나만 꽂아 둬. 그게 켜지면 전기 온 거야."
+    },
+    {
+     "who": "gung",
+     "text": "텔레비전도? 보일러도? 냉장고도?"
+    },
+    {
+     "who": "keun",
+     "text": "다. 들어오면 하나씩 천천히 다시 꽂아."
+    },
+    {
+     "who": "nar",
+     "text": "그날 밤 우리 동 위층에서 퍽 소리가 났다는 건, 나중에 들은 이야기다."
+    }
+   ]
+  },
+  {
+   "id": "S25",
+   "day": "DAY 30",
+   "time": "06:12",
+   "temp": "3℃",
+   "battery": "0칸",
+   "cash": "21,000원",
+   "img": "dawn, the single desk lamp in the dark living room suddenly glowing warmly, the boy and the girl in blankets on the sofa waking up and staring at the lamp in disbelief",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "정전 30일째. 새벽 6시 12분."
+    },
+    {
+     "who": "nar",
+     "text": "스탠드가, 켜졌다."
+    },
+    {
+     "who": "gung",
+     "text": "…큰일아."
+    },
+    {
+     "who": "keun",
+     "text": "…응. 봤어."
+    }
+   ]
+  },
+  {
+   "id": "S26",
+   "day": "DAY 30",
+   "time": "06:20",
+   "temp": "4℃",
+   "battery": "1칸",
+   "cash": "21,000원",
+   "img": "view from the balcony at dawn, the whole apartment complex lighting up window by window, neighbors on balconies cheering, the boy shouting with arms up, the girl smiling for once",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "창문이 하나둘 켜졌다. 누군가 베란다에서 소리를 질렀고, 누군가는 울었다."
+    },
+    {
+     "who": "gung",
+     "text": "전기다아아아!"
+    },
+    {
+     "who": "keun",
+     "text": "궁금아. 보일러는 천천히. 하나씩."
+    },
+    {
+     "who": "gung",
+     "text": "지금 그 말이 나와?!"
+    }
+   ]
+  },
+  {
+   "id": "S27",
+   "day": "DAY 30",
+   "time": "10:00",
+   "temp": "12℃",
+   "battery": "2칸",
+   "cash": "21,000원",
+   "img": "the lobby full of neighbors, the grandpa with his oxygen machine, the elderly grandmother from 20th floor beside him holding the baby, the young mother, the lady, the son, everyone smiling, the boy and girl in the middle, warm light",
+   "lines": [
+    {
+     "who": "grandpa",
+     "text": "15층 총각, 아가씨. 고마웠어."
+    },
+    {
+     "who": "halmeoni",
+     "text": "손전등 봐 줘서 고마워. 안 봐 줬으면 우리 아직 거기 있었을 거야."
+    },
+    {
+     "who": "aj",
+     "text": "…생수 두 병 아직 안 받았어요. 농담이에요."
+    },
+    {
+     "who": "nar",
+     "text": "30일 동안 전기는 없었다. 대신 우리 단지에는 연락망이 생겼다."
+    }
+   ]
+  },
+  {
+   "id": "S28",
+   "day": "DAY 30",
+   "time": "20:00",
+   "temp": "18℃",
+   "battery": "100%",
+   "cash": "21,000원",
+   "img": "warm cozy living room with lights on, the boy and the girl on the sofa, the boy holding up three fingers counting, the girl raising one more finger with a deadpan face, cute ending scene",
+   "lines": [
+    {
+     "who": "nar",
+     "text": "30일 동안 마지막으로 배운 것 세 가지."
+    },
+    {
+     "who": "nar",
+     "text": "하나. 휴대폰이 꺼져도 신호는 보낼 수 있다. 짧게 셋, 길게 셋, 짧게 셋. SOS."
+    },
+    {
+     "who": "nar",
+     "text": "둘. 정전 땐 냉동실도 시계다. 애매하면 버린다."
+    },
+    {
+     "who": "nar",
+     "text": "셋. 전기가 돌아오기 전에 플러그부터 뽑는다. 그리고 하나씩 천천히."
+    },
+    {
+     "who": "keun",
+     "text": "넷. 이웃 얼굴은 정전 전에 알아 두기."
+    },
+    {
+     "who": "gung",
+     "text": "이번엔 좀 감동인데?"
+    },
+    {
+     "who": "nar",
+     "text": "30일 정전 생존 기록은 여기까지. 다음엔 어떤 30일을 버텨 볼까요? 단수 30일, 폭염 30일, 무인도 30일. 댓글로 골라 주세요."
+    }
+   ]
+  }
+ ]
+}
