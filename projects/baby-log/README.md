@@ -24,7 +24,7 @@
 | `app/src/lib/draft.ts` | 고치기·지난 시간 넣기 입력 ↔ 기록(입력 오류 문장) |
 | `app/src/lib/store.ts` · `limits.ts` | 버전 있는 저장·복원(v0 옮기기, 깨진 값 backup), 90일·6000개 정리, 아기 더하기·빼기 |
 | `app/src/lib/share.ts` | 오늘 요약 글, 아래 안내 문구 |
-| `app/src/lib/app.test.ts` | vitest 64개(정책 금지어 소스 검사 포함) |
+| `app/src/lib/app.test.ts` | vitest 63개(정책 금지어 소스 검사 포함) |
 | `app/src/_preview/` + `app/vite.preview.config.ts` | 토스 밖 미리보기용 TDS 대체품(`npm run build:preview` → `dist-preview/`) |
 | `tools/shots.mjs` | 스크린샷 + 자체 QA(390·320, 밝게·어둡게, 글자 120%, 연타, 새로고침 뒤 타이머, 자정 넘김, LA 시간대, 깨진 저장값) |
 | `tools/logo.mjs`, `tools/render-logo.mjs` | 로고 1024·600, 파비콘 |
@@ -47,7 +47,7 @@ node tools/render-logo.mjs    # 로고
 ```
 
 ## 자체 QA (2026-12-08)
-QA_RESULT
+미리보기 빌드 문제 0건·콘솔 오류 0(390·320 × 밝게·어둡게, 글자 120%, 자정 넘김, LA 시간대, 깨진 저장값). 실제 TDS 빌드 흐름 모두 통과·콘솔 오류 0(남은 33건은 대비 측정 오탐: TDS 버튼 배경이 CSS 변수라 재지 못함 '오늘 요약 보내기', TDS 바텀시트 숨은 이름표). 테스트 63/63(LA·서울·키리티마티), tsc 0, oxlint 0.
 
 ### QA·자체 검토에서 찾아 고친 것
 | 문제 | 고친 방법 |
