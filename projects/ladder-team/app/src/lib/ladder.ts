@@ -31,14 +31,12 @@ export function buildLadder(n: number, seed: number): Ladder {
   for (let g = 0; g < N - 1; g++) {
     if (rungs.some((row) => row[g])) continue;
     const free = [];
-    for (let y = 0; y < R; y++) if (!rungs[y][g - 1] && !rungs[y][g + 1]) free.push(y);
-    const y = free.length ? free[r.int(free.length)] : r.int(R);
-    rungs[y][g] = true;
-    if (rungs[y][g - 1] !== undefined) rungs[y][g - 1] = false;
-    if (rungs[y][g + 1] !== undefined) rungs[y][g + 1] = false;
+    for (let y = 0; y < rungs.length; y++) if (!rungs[y][g - 1] && !rungs[y][g + 1]) free.push(y);
+    if (free.length) rungs[free[r.int(free.length)]][g] = true;
+    else rungs.splice(r.int(rungs.length + 1), 0, Array.from({ length: N - 1 }, (_, k) => k === g)); // 빈 줄을 하나 더 넣어 놓는다
   }
   const bottom = rng(seed, 2).shuffle(Array.from({ length: N }, (_, i) => i));
-  return { n: N, rows: R, rungs, bottom };
+  return { n: N, rows: rungs.length, rungs, bottom };
 }
 
 /** 세로줄 col에서 출발해 내려가며 지나는 칸. path는 [세로줄, 줄 번호] 꼭짓점 목록 */

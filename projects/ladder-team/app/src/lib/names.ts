@@ -6,7 +6,13 @@ export const EXAMPLE_MORE = ['유나', '태오', '수아', '건우', '하린', '
 
 /** 한 사람 이름 다듬기: 앞뒤 공백·제어 문자 빼고 8자까지 */
 export const cleanName = (s: string) =>
-  Array.from(s.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim())
+  Array.from(
+    Array.from(s)
+      .map((ch) => (ch.charCodeAt(0) < 32 || ch.charCodeAt(0) === 127 ? ' ' : ch))
+      .join('')
+      .replace(/\s+/g, ' ')
+      .trim(),
+  )
     .slice(0, NAME_MAX)
     .join('')
     .trim();

@@ -3,7 +3,7 @@
 import { LABEL_MAX, LADDER_MAX, type LadderPreset, type LadderSet } from './ladder';
 import { NAMES_MAX, cleanName } from './names';
 import { SEED_MAX } from './rng';
-import { PAIR_MAX, TEAM_MAX, TEAM_MIN, type Pair, type TeamSet } from './teams';
+import { PAIR_MAX, TEAM_MAX, TEAM_MIN, livePairs, type Pair, type TeamSet } from './teams';
 
 export const STORE_KEY = 'sadari-team.v1';
 export const BACKUP_KEY = 'sadari-team.backup';
@@ -160,6 +160,6 @@ export function saveList(d: Data, title: string, names: string[]): { data: Data;
 /** 결과가 지금 입력과 맞는지 보는 열쇠: 모드마다 결과에 영향을 주는 값만 */
 export function sigOf(d: Pick<Data, 'names' | 'ladder' | 'team'>, mode: Mode, labels?: string[]): string {
   if (mode === 'ladder') return JSON.stringify(['L', d.names.slice(0, LADDER_MAX), labels ?? []]);
-  if (mode === 'team') return JSON.stringify(['T', d.names, d.team.by, d.team.by === 'count' ? d.team.count : d.team.size, d.team.pairs.map((p) => [p.a, p.b, p.kind])]);
+  if (mode === 'team') return JSON.stringify(['T', d.names, d.team.by, d.team.by === 'count' ? d.team.count : d.team.size, livePairs(d.names, d.team.pairs).map((p) => [p.a, p.b, p.kind])]);
   return JSON.stringify(['O', d.names]);
 }
