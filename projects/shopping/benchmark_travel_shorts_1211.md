@@ -101,3 +101,6 @@
 - [Blitzcut — Travel reel hooks 2026](https://blitzcutai.com/blog/travel-creator-reel-hooks-2026), [Houfy — Reels ideas for rental hosts](https://www.houfy.com/blog/instagram-reels-ideas-for-rental-hosts), [Cvent — hotel video tips](https://www.cvent.com/en/blog/hospitality/hotel-video-tips), [Matador — travel TikTok](https://matadornetwork.com/read/how-to-create-compelling-travel-tiktok-video/)
 - [하이아웃풋클럽 — 릴스 첫 3초](https://blog.highoutputclub.com/insta-reels-view-tips/)
 - [정책브리핑 — 공정위 추천·보증 심사지침(광고 표시 위치)](https://www.korea.kr/news/policyNewsView.do?newsId=148969359), [이지로](https://www.easylaw.go.kr/CSA/template/hwp/csm/1575/2-3-1-5/parsed/content.view.html)
+
+## 사장님 결정 (12-11)
+- 숙소에 영상 사용 허락 메일을 보내자는 리야 제안에 대한 사장님 원문: "아니 전혀 절대 그런거 하지마" → 허락 메일은 보내지 않고, 앞으로 다시 제안하지 않는다.
