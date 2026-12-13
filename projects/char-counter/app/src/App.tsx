@@ -566,10 +566,7 @@ function LimitSheet({ draft, nl, onClose, onApply }: { draft: Draft; nl: Newline
       }
     >
       <div className="sheet">
-        <p className="field-label" id="lim-label">
-          제한
-        </p>
-        <div className="chips" role="radiogroup" aria-labelledby="lim-label">
+        <div className="chips" role="radiogroup" aria-label="제한 글자 수">
           {PRESETS.map((n) => (
             <button
               key={n}
@@ -619,13 +616,13 @@ function LimitSheet({ draft, nl, onClose, onApply }: { draft: Draft; nl: Newline
             </button>
           ))}
         </div>
-        <p className="hint">채용 사이트 안내에 '공백 포함'이 많아요. 바이트로 세는 곳은 대부분 한글 2바이트예요.</p>
-        <p className="field-label">줄바꿈 세는 법</p>
+        <p className="hint">사이트 안내를 따라 고르세요. 보통 '공백 포함'이에요.</p>
+        <p className="field-label">줄바꿈 세는 법(모든 문항)</p>
         <SegmentedControl value={String(rule)} onChange={(v: string) => setRule(v === '2' ? 2 : 1)}>
           <SegmentedControl.Item value="1">1자로</SegmentedControl.Item>
           <SegmentedControl.Item value="2">2자로</SegmentedControl.Item>
         </SegmentedControl>
-        <p className="hint">사이트에 붙여 넣었더니 줄 수만큼 더 많게 나오면 '2자로'를 고르세요. 모든 문항에 같이 적용돼요.</p>
+        <p className="hint">줄 수만큼 더 많게 세는 사이트라면 '2자로'.</p>
       </div>
     </BottomSheet>
   );

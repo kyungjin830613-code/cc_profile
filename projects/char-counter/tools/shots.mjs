@@ -70,12 +70,13 @@ await p.waitForSelector('.drafts');
 await shot(p, '04-list');
 await p.context().close();
 
-// 5) 자세한 수(공백·바이트·줄·문단) + 복사, 어두운 화면
+// 5) 자세한 수(공백·바이트·줄·문단), 어두운 화면 + (덤) 복사 알림
 p = await open('d1', true);
 await p.evaluate(() => window.scrollTo(0, document.scrollingElement.scrollHeight));
+await shot(p, '05-stats-dark');
 await p.getByRole('button', { name: '복사', exact: true }).click();
 await p.waitForSelector('.toast');
-await shot(p, '05-stats-dark');
+await shot(p, '08-copy-dark');
 await p.context().close();
 
 // 덤: 밝은 화면 자세한 수, 안내 시트
