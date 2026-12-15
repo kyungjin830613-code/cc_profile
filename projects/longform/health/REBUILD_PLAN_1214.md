@@ -76,3 +76,4 @@
 - 2편 대본 v1: `ep02_glute/script_v1_1215.md`
 - 목소리 샘플 3개(12-15 새벽, 노트북): 1_Namchun(5ON5Fnz24cnOozEQfGAm, 21.7초) · 2_Sooni(YasXAJ86oMCnOWZRSa3h, 23.8초) · 3_Rei(nw7o9nqXCkQKoAs59z99, 21.7초, 다큐 톤 노년 남성). 노트북 `D:\롱폼\60대몸사용설명서\ep02_엉덩이\voice_samples\`, 커밋 a5351fb는 노트북에만 있음(푸시는 사장님 승인 대기: 노트북 채팅 '60대 몸 사용설명서 2편 목소리 샘플 3개'). 크레딧 216.
 - 채널아트 시안 v3: `channel_art/v3_1215/`
+- **12-15 해설 목소리 확정: 3번 Rei**(nw7o9nqXCkQKoAs59z99, ElevenLabs eleven_v4). 사장님 원문 "그래 Rei로 가자". 이 채널 고정 해설 목소리.
