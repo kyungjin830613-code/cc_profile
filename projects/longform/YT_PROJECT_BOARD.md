@@ -2,6 +2,8 @@
 
 사장님 원문(12-09): "그래. 그러면은 계속해서 유튜브 프로젝트의 핵심 주요 사항들을 너가 보고하고 매일 보고하고 새로 계획을 세우고 지금 우리가 계속 추진하는 신규 채널들 너가 아까 추천했던 신규 채널들의 프로젝트를 계속해서 진행하자."
 
+**총괄 운영 계획표(12-15~, 전 프로젝트·역할·매일/주간/2주 일정)**: https://claude.ai/artifact/J3ToXZgvBrrirsjMmgZQZ8
+
 방침 `MULTICHANNEL_POLICY.md` · 매일 점검 `YT_MONITOR.md` · 채널 기획 `CHANNELS_PLAN.md`
 
 ## 보고 주기
