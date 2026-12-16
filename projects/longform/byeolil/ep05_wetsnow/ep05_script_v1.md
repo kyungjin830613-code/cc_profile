@@ -72,7 +72,7 @@
 
 - **분량**: 장면 60개, 약 2,550음절. 초당 7.2음절이면 약 5분 55초이고, 장 사이 쉼을 더하면 약 6분 10초다.
   - 4편이 대본보다 짧게 나와서(3분 46초), 이번에는 음절 수를 먼저 세고 썼다.
-- **목소리**: s4 고정(별일있는지구 해설). 해설자 1명이다. 말 속도 7~7.5음절/초.
+- **목소리**: **일상비화 롱폼에 쓰는 사장님 목소리**(12-16 사장님 지시, s4는 4편까지). 첫 30초를 일상비화 설정 그대로 / 차분한 해설 설정 두 가지로 만들어 비교한 뒤 고정한다. 해설자 1명이다. 말 속도 7~7.5음절/초.
 - **화풍**: 1~4편과 같다. `isometric cutaway diorama on a floating ground block, clean semi-realistic 3D render, soft daylight, light gray background, miniature feel, high detail, no text, no letters, no numbers, no logos, no real people faces`
   - 눈 장면에는 `heavy wet snow, gentle snowfall`을 더한다.
   - 경주 장면(S41~S44)은 밤, 사람 없음, 간판 없음으로 차분하게 그린다.
