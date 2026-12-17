@@ -10,12 +10,12 @@ bg = Image.open(P1).convert('RGB')
 bg = ImageEnhance.Color(bg).enhance(1.1).resize((1280, 716), Image.LANCZOS)
 im = Image.new('RGB', (1280, 720), K); im.paste(bg, (0, 0))
 # 위 질문 줄 뒤 살짝 어둡게
-shade = Image.new('RGBA', (1280, 150), (0, 0, 0, 120)); im.paste(shade, (0, 0), shade)
+
 dong = Image.open(P2).convert('RGB')
 logo_src = Image.open(EP1).convert('RGB').crop((1113, 453, 1257, 597))
 
-top = fit('왜 한국 아저씨 패딩에 줄을 설까?', 118, Y, 12, 1250)
-im.paste(top, ((1280 - top.width) // 2, 8), top)
+top = squeeze('왜 한국 아저씨 패딩에 줄을 설까?', 108, Y, 12, 1250)
+shadow_paste(im, top, ((1280 - top.width) // 2, 4))
 flag(im, 28, 150, 140, 90, [(255, 255, 255), (0, 57, 166), (213, 43, 30)])
 card(im, dong, (0, 230, 1024, 1024), (30, 255), (380, 285), '동묘 3~4만 원')
 card(im, bg, (880, 150, 1280, 560), (860, 190), (390, 290), '러시아 20~30만 원', 38)

@@ -14,6 +14,20 @@ def text_img(t, size, col, st):
     ImageDraw.Draw(im).text((3 - b[0], 3 - b[1]), t, font=f, fill=col, stroke_width=st, stroke_fill=K)
     return im
 
+def squeeze(t, glyph_h, col, st, maxw, sx=0.84):
+    """1·2편처럼: 글자 높이(glyph_h px)를 먼저 맞추고, 가로로 좁혀(sx) 폭 maxw 안에 넣는다."""
+    size = int(glyph_h * 1.36)
+    ti = text_img(t, size, col, st)
+    w = int(ti.width * sx)
+    if w > maxw:
+        w = maxw
+    return ti.resize((w, ti.height), Image.LANCZOS)
+
+def shadow_paste(im, ti, xy, off=4):
+    a = ti.split()[3]
+    sh = Image.new('RGBA', ti.size, (0, 0, 0, 0)); sh.putalpha(a.point(lambda v: int(v * 0.6)))
+    im.paste((0, 0, 0), (xy[0] + off, xy[1] + off), sh.split()[3]); im.paste(ti, xy, ti)
+
 def fit(t, size, col, st, maxw):
     while True:
         ti = text_img(t, size, col, st)
@@ -39,12 +53,14 @@ def flag(im, x, y, w, h, stripes):
 def tag(im, t, x, y, size=34):
     ti = text_img(t, size, C, 5); im.paste(ti, (x, y), ti)
 
-def bottom_band(im, white, red, size=92):
-    d = ImageDraw.Draw(im); d.rectangle((0, 604, 1280, 720), fill=K)
+def bottom_band(im, white, red, glyph_h=92, sx=0.88):
+    d = ImageDraw.Draw(im); d.rectangle((0, 600, 1280, 720), fill=K)
+    size = int(glyph_h * 1.36)
     a = text_img(white, size, W, 0); b = text_img(red, size, R, 0)
-    while a.width + b.width > 1240:
-        size -= 2; a = text_img(white, size, W, 0); b = text_img(red, size, R, 0)
-    x = (1280 - a.width - b.width) // 2; cy = 662
+    total = a.width + b.width
+    k = min(sx, 1236 / total) if total * sx > 1236 else sx
+    a = a.resize((int(a.width * k), a.height), Image.LANCZOS); b = b.resize((int(b.width * k), b.height), Image.LANCZOS)
+    x = (1280 - a.width - b.width) // 2; cy = 656
     im.paste(a, (x, cy - a.height // 2), a); im.paste(b, (x + a.width, cy - b.height // 2), b)
 
 def logo(im, logo_img, cx=1185, cy=525, r=72):
