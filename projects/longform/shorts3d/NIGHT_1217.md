@@ -20,7 +20,7 @@
 | .claude | 1.8GB | |
 | AppData/Local/CapCut | 1.8GB | 캐시 |
 
-**가장 쉬운 확보: pip 캐시 6.5GB.** 사장님이 PC에서 `pip cache purge` 한 줄이면 C 여유가 약 9GB가 된다(삭제라서 리야는 실행하지 않음). CapCut 설정 → 캐시 지우기로 1~2GB 더.
+~~가장 쉬운 확보: pip 캐시 6.5GB~~ → **정정(23시대 재확인)**: `AppData/Local/pip`(6.5GB)와 `AppData/Local/CapCut/User Data`(1.8GB), `.rembg`(0.9GB)는 이미 11-25·12-09에 D로 옮기고 연결(junction)만 남긴 폴더였다. 위 크기 측정이 연결을 따라가 D 용량을 센 것. 그래서 옮겨도, `pip cache purge` 해도 C는 늘지 않는다. 앞 보고의 `pip cache purge` 권고는 취소.
 
 ## 한 것
 
@@ -64,3 +64,12 @@
 
 - PC에서 `pip cache purge` 실행(약 6.5GB 확보) → C 여유 5GB 이상이 되면 이 작업을 다시 돌리면 된다. 10GB 이상이면 가장 안전.
 - (낮) 다리 결빙·층간소음·변기 유튜브 중복 검색, 인스타 속사정3D 가입, 유튜브 새 채널 휴대폰 인증.
+
+## 추가 (리야 2차 지시, 23시대)
+
+- 지시: pip 캐시·CapCut 캐시를 D로 옮기고 10GB 이상이면 1~4번 진행.
+- 확인 결과: pip 캐시(`pip cache dir` = `d:\c이전\users\kyung\appdata\local\pip\cache`)와 CapCut `User Data`는 **이미 D에 있다**(C에는 연결만). 옮긴 것 0바이트. pip 설정 파일은 하나도 없음(`pip config list` 빈 결과) — 캐시가 이미 D라서 `pip config set`은 하지 않았다. CapCut 실행 중 아님. `CapCut/Apps`는 프로그램 본체라 옮기지 않음.
+- 반짝이 임시 렌더도 C에 없음(Temp 0.1MB, Downloads 쇼츠·롱폼 26MB).
+- C 여유: 전 2.4GB → 후 2.6GB(자연 변동). 5GB 미만이라 1~4번은 이번에도 하지 않음.
+- 진짜 C 차지 후보(연결 아닌 실폴더일 가능성, 낮에 확인 필요): AppData/Local/Google 8.5GB(크롬 캐시), Packages 4.7GB, Microsoft 4.5GB, .codex 5.9GB·Documents/Codex 3.4GB(지숙이, 손대지 않음).
+- 사장님/리야 결정 필요: 크롬 캐시 비우기(크롬 설정 → 인터넷 사용 기록 삭제 → 캐시만)는 다른 채팅이 크롬을 쓰는 중이라 리야가 하지 않음. 또는 Windows 설정 → 저장소 → 임시 파일 정리.
