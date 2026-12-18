@@ -48,3 +48,25 @@
 
 ## 여유 공간
 C 213GB, D 360GB (충분).
+
+## 적용 (12-18 16:2x, 사장님 원문 "그래 둘 다 진행해")
+| 항목 | 전 | 후 | 상태 |
+|---|---|---|---|
+| AC 화면 끄기 (VIDEOIDLE) | 0x3c = 60초 | 0x708 = 30분 | ✅ 적용·확인 |
+| NVIDIA 드라이버 | 610.91 | 621.47 Game Ready (2026-12-01, nvidia.com 공식, notebook DCH WHQL) | ⏳ 설치 시작, **UAC 창 대기 중** |
+
+- 드라이버: NVIDIA 공식 조회(psid 133 / pfid 1077, RTX 5070 Laptop)에서 노트북용 Studio 드라이버는 나오지 않아 Game Ready 최신 621.47 사용. 파일 `D:\riya\연결점검\nvidia\621.47-notebook-win10-win11-64bit-international-dch-whql.exe` (1.04GB, SHA256 8b85d8d1…8d7cd5). 실행 옵션 `-s -noreboot`(빠른 설치·기존 설정 유지, 클린 설치 아님, 자동 재부팅 안 함).
+- 설치 전 확인: GPU 사용 0%, 픽셀링·ffmpeg 렌더 프로세스 없음.
+- UAC(consent.exe) 창이 떠 있음 → 사장님 쪽에서 '예'를 눌러야 설치 진행. 설치 뒤 `nvidia-smi`로 버전 확인 필요.
+
+## 브리지 자동 실행·재발 방지 (사장님 원문 "다시는 안꺼지게 점검 복구 잘해줘")
+| 항목 | 전 | 후 | 상태 |
+|---|---|---|---|
+| 쇼핑쇼츠 브리지 (`D:\쇼핑쇼츠`) | 15:18 강제 종료 뒤 꺼짐 | 16:30 새 창(cmd, 제목 riya-shopping)으로 켜짐, bridge-pointer.json 16:30 갱신, 하위 세션 동작 확인 | ✅ |
+| 자동 재시작 배치 | 없음 | `D:\riya\연결점검\riya-bridge-aidrama.bat`, `riya-bridge-shopping.bat` (claude remote-control 종료 시 15초 뒤 다시 실행하는 반복) | ✅ |
+| 시작 프로그램 | `Claude 원격제어(ai-drama).lnk` 1개 (PowerShell → claude remote-control, ai-drama만) | `riya-bridge-aidrama.lnk`, `riya-bridge-shopping.lnk` 2개. 기존 lnk는 `D:\riya\연결점검\백업_시작프로그램\`으로 옮김(복사본 포함) | ✅ 다음 로그인부터 적용. 지금 ai-drama 브리지는 그대로 |
+| 작업 스케줄러 | claude 관련 항목 없음 | 변경 없음 | — |
+| 윈도우 업데이트 사용 시간 | 09:00~03:00 (18시간, HKLM ActiveHoursStart 9 / End 3) | 변경 안 함. 이미 최대 18시간이고 새벽 3시~9시만 재시작 가능. 08:00~02:00으로 옮기려면 설정 > Windows 업데이트 > 고급 옵션 > 사용 시간에서 직접(관리자 레지스트리라 건드리지 않음) | ➖ |
+| AC 덮개 닫기 (LIDACTION) | 1 = 절전 | 0 = 아무 것도 안 함 (DC는 1 그대로) | ✅ 적용·확인 |
+
+남은 일: ① UAC '예' 누르기 → 드라이버 설치 완료 확인 ② 다음 재부팅 때 브리지 2개가 각각 한 번씩만 뜨는지 확인.
