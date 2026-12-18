@@ -5,6 +5,6 @@
 - **썸네일 문구 30초 안 규칙**: '1,330리터'는 원본 Autowizja 3:17("이 동굴의 용량은 1,330리터예요. 네, 1,330리터요.")에 있다. 재편집 때 이 원음+트렁크 화면을 0:00 "엄청난 귀요미예요!" 바로 뒤(30초 안)에 넣고, 민욱 hook 내레이션에도 "이 작은 밴 트렁크가 1,330리터"를 넣어 달라고 요청한다.
 - 업로드 전에 고칠 것(12-18 노트북 확인)
   1. 0:00 원음은 폴란드 Autowizja 말인데 화면은 영국 CarsofGlasgow 빨간 PV5 → 첫 화면을 Autowizja 화면으로 교체 요청.
-  3. 위 '1,330리터' 원음·화면을 30초 안으로.
   2. 0:45~1:00 검정 정보 카드가 15초 넘게 멈춤 → 3초 안쪽으로 나누거나 차 화면 위에 얹도록 재편집 요청.
+  3. 위 '1,330리터' 원음·화면을 30초 안으로.
 - 출처(CC BY): Autowizja https://youtu.be/JtHdDxuzwnc · CarsofGlasgow https://youtu.be/a5Oax58aQf0 · https://youtu.be/CdDJj9NPxtM · 음악 Scott Buckley "A Kind Of Hope" CC BY 4.0
