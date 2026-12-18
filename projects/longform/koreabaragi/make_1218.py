@@ -1,0 +1,31 @@
+import sys; sys.path.insert(0,'ioniq6n')
+from tpl2 import *
+from PIL import ImageFilter
+exec(open('ioniq3/i3b_preset.py').read().split('def build2')[0].split('\n',2)[2])
+def build(src,top,l1,l2,out,deco,yoff=70):
+    s=Image.open(src).convert('RGB'); s=ImageEnhance.Color(s).enhance(1.2)
+    mid=s.resize((1280,int(1280*s.size[1]/s.size[0])))
+    im=Image.new('RGB',(1280,720),K)
+    im.paste(mid.crop((0,0,1280,90)).filter(ImageFilter.GaussianBlur(6)),(0,0))
+    im.paste(mid.crop((0,0,1280,720-yoff)),(0,yoff))
+    g=Image.new('L',(1280,720),0); gd=ImageDraw.Draw(g)
+    for y in range(470,720): gd.line((0,y,1280,y),fill=min(235,int(235*(y-470)/140)))
+    im.paste(Image.new('RGB',(1280,720),K),(0,0),g)
+    line(im,top,8,LIME,132,12)
+    deco(im,mid)
+    line(im,l1,520,W,86,8); line(im,l2,618,Y,86,8)
+    d=ImageDraw.Draw(im); f=ImageFont.truetype('/root/.fonts/Pretendard-Bold.otf',15)
+    d.text((1268,205),"AI 연출 이미지",font=f,fill=(235,235,235),anchor='rb',stroke_width=2,stroke_fill=K)
+    im.save(out,quality=93)
+def dh(im,mid):
+    oval(im,"이게 다\n실화라고?!",600,235,210,105,(470,330))
+    circle_inset(im,mid,(925,395,1140,570),(1150,345),95)
+    oval(im,"못 박힌\n상자라고?!",900,250,200,105,(1060,330))
+    qmark(im,760,190)
+def dw(im,mid):
+    oval(im,"한국 사람\n원래 이래?!",1120,225,220,105,(1000,300))
+    oval(im,"이걸\n그냥 준다고?!",660,225,230,105,(450,300))
+    circle_inset(im,mid,(430,395,560,500),(690,420),75)
+    qmark(im,860,190)
+build('history01/ai_base.png',"“눈물 날 뻔했어요”","영국 남자가 서대문형무소에 들어가 보더니","못 박힌 상자 앞에서 한참을 멈춘 이유","history01/thumb_H1.jpg",dh)
+build('winter01/ai_base.png',"“우는 거 아니에요”","모르는 한국인이 건넨 따뜻한 빵 하나에","길거리 음식만 먹던 외국인 마음이 녹은 순간","winter01/thumb_W1.jpg",dw)
