@@ -72,7 +72,7 @@
 ```
 
 - 상품: GACA 반려동물 털제거 스크래퍼 카펫 러그 청소 롱핸들형 40cm (12-19 17:05 쿠팡 15,800원·상품평 97개·'한 달간 100명 이상 구매')
-- 같은 영상: 인스타 (게시 후 추가) · 유튜브 (게시 후 추가)
+- 같은 영상: 인스타 https://www.instagram.com/reel/DhIK7dUI4jc/ · 유튜브 https://youtube.com/shorts/ZNs8M3AkKcI · 틱톡 https://www.tiktok.com/@salmanhane/video/7720971175689456917
 - ②는 쿠팡 상세 이미지 문구('테이프 없이, 씻어서 반복 사용') 기준. 리뷰 수가 적어(97개) 본문에 넣지 않음.
 
 ---
