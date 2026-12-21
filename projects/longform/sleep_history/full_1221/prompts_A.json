@@ -1,0 +1,1500 @@
+{
+ "requests": [
+  {
+   "index": 1,
+   "id": "P028",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Wide view of a snowy mountain path winding up behind a small village, a Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, tiny and seen from behind, climbing with a loaded A-frame jige at dusk. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 2,
+   "id": "P029",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of straw sandals pressing into packed snow on a single narrow trail of earlier footprints along a mountain path, edge of padded leggings, late afternoon light. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 3,
+   "id": "P030",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Snow-laden pine boughs over a mountain trail, a clump of snow dropping from one branch and scattering into fine powder in the air, silent winter forest, no people. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 4,
+   "id": "P031",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, seen from the side, leaning forward under a heavy jige on a steep snowy slope, pausing for one breath, small breath vapor, pines around. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 5,
+   "id": "P032",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a man's cupped hands scooping clear water from a small mountain spring beneath thin broken ice, the tip of a wooden walking staff resting on the ice, snowy stones. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 6,
+   "id": "P033",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, seen from behind with head slightly bowed, placing a small stone on top of a waist-high stone cairn at a snowy mountain pass, dusk. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 7,
+   "id": "P034",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: High view from a mountain pass down into a valley village of snow-covered thatched roofs with thin chimney smoke rising, a jige propped on its forked stick in the foreground, evening light. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 8,
+   "id": "P035",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Distant valley village at dusk seen from far above, many thin threads of chimney smoke rising straight from snowy thatched roofs, the houses too small to tell apart. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 9,
+   "id": "P036",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, a small figure from behind, descending the far side of a snowy pass as the sun sinks behind the ridge, long blue shadows. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 10,
+   "id": "P037",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up from the side of hands tying the chin cord of a wide bamboo straw hat with a small white cotton tuft, a cotton scarf pulled up at the neck, wind bending pine branches behind. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 11,
+   "id": "P038",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Small snowy village at the foot of a mountain in twilight, a Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, small, walking with his jige along a woven brushwood fence, a dog wagging its tail. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 12,
+   "id": "P039",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Doorway of a thatched farmhouse at dusk, an elderly farmer with a thin white beard in a padded grey cotton jacket waving in welcome while a traveler sets a loaded jige down in the snowy yard, faint lamplight from inside. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 13,
+   "id": "P040",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: An elderly woman with her hair in a low bun, in a padded cotton jacket and long skirt brushing snow off a traveler's shoulders at a farmhouse kitchen door, warm dim light from inside, snowy yard behind. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 14,
+   "id": "P041",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a pair of wet straw sandals standing beside a clay kitchen hearth to dry, an old woman's hand setting them down, faint glow from the stoke hole. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 15,
+   "id": "P042",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Farmhouse yard at dusk with a thick thatched roof, a tall stack of rice straw, and a yellow ox chewing fodder in an open wooden stable, snow on the ground. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 16,
+   "id": "P043",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Behind a farmhouse, large earthenware kimchi jars buried to their shoulders under a small straw-thatched shelter, round straw mats on the lids dusted with snow, an elderly farmer with a thin white beard in a padded grey cotton jacket standing beside them, moonlight. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 17,
+   "id": "P044",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of salted napa cabbages and radishes packed into a large earthenware jar beside a freshly dug hole in the ground, a shovel resting nearby, late autumn. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 18,
+   "id": "P045",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Sunny sheltered corner of a farmyard, a temporary straw hut over buried jars, jars wrapped in straw bundles, one lid covered with earth, early winter, no people. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 19,
+   "id": "P046",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of an old man's hands lifting a straw mat and lid from a buried jar, a whole head of kimchi held in long wooden tongs above a gourd bowl, cold vapor rising. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 20,
+   "id": "P047",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Low-angle wide view of a farmhouse backyard, the jar shelter sitting between sunlit ground and the long shadow of the house, an elderly farmer with a thin white beard in a padded grey cotton jacket, small, pointing at the spot. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 21,
+   "id": "P048",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a gourd bowl holding a whole head of kimchi, beside it a dish of cubed radish kimchi and small whole radishes floating in clear brine, frost on a jar rim. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 22,
+   "id": "P049",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Farmyard on kimchi-making day in late autumn, village women in head scarves sitting in a circle washing cabbages, slicing radishes and mixing seasoning in big wooden tubs, small figures. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 23,
+   "id": "P050",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Still life on a stone jar platform beside a farmhouse: tall soy sauce crocks and kimchi jars, a straw rope strung across them, soft winter light, no people. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 24,
+   "id": "P051",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of coarse sea salt pouring from a hemp sack into a large earthenware jar, a straw mat lid set aside, light catching the crystals. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 25,
+   "id": "P052",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Evening after kimchi-making, neighbors seated on a warm floor around low tables sharing rice and fresh kimchi, a woman handing a wrapped kimchi bundle to a departing neighbor at the door, small figures. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 26,
+   "id": "P053",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Farmhouse room at night, an elderly couple and a Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, seen from the side, seated at a small low table with barley rice, soup and kimchi, one oil lamp. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 27,
+   "id": "P054",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Bundles of dried radish greens tied on straw ropes hanging under thatched eaves, swaying slightly in a cold breeze, short icicles along the roof edge. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 28,
+   "id": "P055",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: An old host leaning forward to listen across a low table while a Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, seen from the side, talks quietly. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 29,
+   "id": "P056",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of an old woman's hand adding a spoonful of rice to a traveler's empty brass bowl on a low wooden table, lamp light, the rest dark. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 30,
+   "id": "P057",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Dim warm ondol room seen from the doorway, three seated figures quietly finishing a meal at a low table, faint warmth rising from the floor near the stove side, one lamp. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 31,
+   "id": "P058",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a man's palm leveling coarse salt across the top of a square wooden measure, an open salt sack beside it, grains glinting in oil lamp light. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 32,
+   "id": "P059",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of round brass coins with square holes in an old man's open palm, their markings worn and unreadable, a cord threaded through some of them, lamp light. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 33,
+   "id": "P060",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side adding a handful of salt to a wooden measure beside a small gift bowl of kimchi, lamp light. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 34,
+   "id": "P061",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Exterior of the farmhouse at night, fine quiet snow beginning to fall over the thatched roof and brushwood fence, one paper window faintly lit by a lamp inside. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 35,
+   "id": "P062",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a string of square-holed brass coins tied at the waist of a padded cotton jacket, swinging lightly as the man walks along a snowy path. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 36,
+   "id": "P063",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: An elderly woman with her hair in a low bun, in a padded cotton jacket and long skirt crouching before the low stoke hole of a clay kitchen stove, feeding dry pine branches into the fire, the glow lighting her hands from below, black surroundings. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 37,
+   "id": "P064",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Iron cauldron set into a clay kitchen stove with a wooden lid on top, firelight flickering from the stoke hole below, a gourd dipper hanging on the wall, deep shadows. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 38,
+   "id": "P065",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of red embers glowing in a stoke hole, an old woman's hand leaning a small wooden board against the opening to block the cold draft. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 39,
+   "id": "P066",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, seen from behind, standing in a kitchen doorway and watching the dim glow of the stove fire, a cold dark yard behind him. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 40,
+   "id": "P067",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Dark kitchen corner with pine branches and split firewood stacked neatly up to the eaves, an empty jige leaning against the stack, faint light from a doorway. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 41,
+   "id": "P068",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a man's hand laid flat on a yellow oiled-paper floor in a dim room, edge of a folded quilt, soft warm glow suggested on the floor. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 42,
+   "id": "P069",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Cross-section view of a traditional Korean ondol floor: a stoke hole on one side, flat stone slabs laid over long channels of stacked stones, clay and oiled paper on top, calm technical drawing. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 43,
+   "id": "P070",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Cross-section of an ondol floor sloping gently upward from the stoke hole to the far side, a deeper pit before the chimney where smoke swirls, smoke rising out of a chimney. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 44,
+   "id": "P071",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Snowy thatched farmhouse at night seen from a distance, smoke rising from a low chimney at the back corner, gentle falling snow, bare trees beside the house. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 45,
+   "id": "P072",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Wide view of a Joseon village in winter, a tiled-roof yangban house and thatched cottages side by side, smoke rising from every chimney, snowy hills behind. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 46,
+   "id": "P073",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Empty small ondol room seen from above at an angle, the floor near the stove side darker, the far side pale, a folded quilt at the warm end, soft light. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 47,
+   "id": "P074",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a darkened, slightly scorched patch of yellow oiled-paper floor, a lidded brass rice bowl half tucked under the edge of a cotton quilt. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 48,
+   "id": "P075",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: An old woman spreading a thick quilt on the warm floor while a Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, from the side, raises a hand to decline. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 49,
+   "id": "P076",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of bare feet resting flat on a warm yellow floor at the edge of a cotton quilt, damp foot wraps set aside, soft lamp light. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 50,
+   "id": "P077",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A mother in a padded jacket tucking a lidded brass rice bowl under a quilt on the warm floor at night, a lamp beside her, the door to the dark yard closed. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 51,
+   "id": "P078",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Old brass brazier full of glowing embers in the middle of a dark room, an elderly farmer with a thin white beard in a padded grey cotton jacket warming his hands over it, iron tongs on the rim, faint smoke. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 52,
+   "id": "P079",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a small earthenware pot of soybean-paste stew warming on a brass brazier, chestnuts half buried in the ash, small children's hands reaching toward the warmth. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 53,
+   "id": "P080",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of grey ash being gently spread over glowing coals in a brass brazier with a small iron spoon, a few red sparks still showing, deep darkness. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 54,
+   "id": "P081",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Iron fire tongs stirring ash in a brazier, a brief red glow revealed beneath the grey, a thin curl of smoke rising, dark empty background. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 55,
+   "id": "P082",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Old brass brazier seen close, its rim worn smooth and shining where hands touched it for years, soft lamp reflection on the metal, empty dark room around. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 56,
+   "id": "P083",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of an old woman's hands cutting a small slit in a chestnut with a little knife, dried chestnuts in a small basket, a brazier glowing beside. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 57,
+   "id": "P084",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of chestnuts roasting half buried in grey ash inside a brazier, a few cracked open showing pale insides, iron tongs lifting one out, gentle glow. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 58,
+   "id": "P085",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Three figures sitting quietly around a glowing brazier in a dark room peeling roasted chestnuts, small piles of shells on the rim, a paper door trembling slightly. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 59,
+   "id": "P086",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a man's hands wrapping a few roasted chestnuts in a small cloth pouch beside a cloth travel bundle on the warm floor, soft lamplight, darkness around. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 60,
+   "id": "P087",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: An elderly farmer with a thin white beard in a padded grey cotton jacket seated by the brazier speaking softly while peeling a chestnut, a Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side listening from the side. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 61,
+   "id": "P088",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Paper-covered lattice door at night, long paper strips along the frame edges trembling in the wind, faint moonlight falling through onto the dark floor, a quiet room. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 62,
+   "id": "P089",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Dark room after the lamp is out, paper windows glowing softly white from the snowlight outside, faint shapes of a folded quilt and a brazier. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 63,
+   "id": "P090",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Sleeping room seen low along the warm floor, quilts laid out with pillows toward the cooler side, cold air above suggested by pale hatching, soft warmth below. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 64,
+   "id": "P091",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, seen from behind, lying down under a thick cotton quilt on the warm floor of a dim room. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 65,
+   "id": "P092",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Outside a paper door at night, wind-driven snowflakes scattering against the latticed paper, a faint warm glow from inside, snow piling softly on the sill. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 66,
+   "id": "P093",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a brazier's last embers fading in the dark, the edge of a quilt and a sleeping outline beyond, everything dissolving into soft black. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 67,
+   "id": "P094",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Dreamlike drift of memories on empty paper: snowy pines, a stone cairn on a pass, distant chimney smoke over a valley village, softly fading into one another. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 68,
+   "id": "P095",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Wide night view of the farmhouse under steadily falling snow, thatched roof, straw-covered kimchi jars in the backyard and the mountain pass beyond all turning white. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 69,
+   "id": "P096",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close view of a Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side asleep under a thick cotton quilt, hat set by the pillow, face turned away in shadow, brazier embers faintly glowing nearby. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 70,
+   "id": "P097",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Owl perched on a bare branch above a sleeping snowy village at night, a thin moon behind light clouds, vast quiet dark sky over the hills. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 71,
+   "id": "P098",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Morning at a farmhouse gate, an old woman handing dry straw sandals to a Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, deep fresh snow. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 72,
+   "id": "P099",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Wide snowy fields after harvest, rice straw stacks scattered along paddy dikes, bare willow trees lining a frozen stream, distant low hills, morning light, no people. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 73,
+   "id": "P100",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, seen from the side, walking into a strong north wind across an open snowy field, cotton scarf pulled over his nose. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 74,
+   "id": "P101",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Wide snowy road where small travelers pass one another: a woodcutter with a load of firewood, a farmer leading an ox, a woman followed by a young servant boy. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 75,
+   "id": "P102",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a man's hands holding pieces of bean-powdered rice cake and a small bowl of kimchi, seated on a roadside rock, snowy field beyond. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 76,
+   "id": "P103",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Lone persimmon tree in a white field, a few frozen persimmons left at the very top, two magpies pecking at them, empty pale sky above. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 77,
+   "id": "P104",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Roadside inn at dusk where a road forks, a low thatched building with a long earthen porch, a cloth banner on a pole without lettering, steam from the kitchen door. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 78,
+   "id": "P105",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Several loaded A-frame jige leaning against the clay wall of an inn, one with bundles of dried seaweed, another with stacked brass bowls, snow at their feet. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 79,
+   "id": "P106",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Steam pouring from an inn kitchen door, a big iron cauldron simmering inside, strings of dried radish greens and red peppers hanging under the eaves, firewood stacked high. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 80,
+   "id": "P107",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, seen from behind, stepping up onto the earthen porch of an inn, his jige standing beside the others. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 81,
+   "id": "P108",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Horse tied in an inn courtyard at dusk breathing white clouds of vapor, a servant boy bringing a gourd dipper of fodder, trampled snowy ground, low sun. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 82,
+   "id": "P109",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Inside a roadside inn room, five travelling peddlers sitting cross-legged in a circle on a warm floor, straw hats with white cotton tufts set beside their knees, one oil lamp, dark corners. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 83,
+   "id": "P110",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: An elderly peddler with a long white beard in a tufted straw hat untying a cloth bundle to show needles, thread, fine combs and a small powder case, lamp light, others in shadow. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 84,
+   "id": "P111",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a man's hands wrapped around a bubbling earthenware bowl of rice soup topped with chopped scallions, small dishes of kimchi and cubed radish beside it, steam. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 85,
+   "id": "P112",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Inn room seen from the doorway, peddlers bent quietly over steaming bowls with spoons, straw sandals lined up by the door, one small oil lamp. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 86,
+   "id": "P113",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: The innkeeper woman in a white head scarf ladling soup into bowls from a big cauldron in the inn kitchen, steam and firelight, a row of bowls waiting. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 87,
+   "id": "P114",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Peddlers sitting back after the meal holding long thin tobacco pipes, curls of smoke rising into the lamplight, empty bowls set aside, relaxed postures on the warm floor. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 88,
+   "id": "P115",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Gathering of Joseon peddlers in tufted straw hats seated in orderly rows in a large tiled-roof hall, a leader seated at the front, small figures. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 89,
+   "id": "P116",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of an old weathered hand unfolding a soft, worn folded paper certificate with its blank side up, warm lamplight, a cloth bundle nearby on the floor. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 90,
+   "id": "P117",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: An elderly peddler with a long white beard in a tufted straw hat setting down his long pipe and raising one finger as he explains, a young peddler leaning forward to listen, dark background. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 91,
+   "id": "P118",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a man's hand slipping a small packet wrapped in oiled paper and cloth deep inside the breast of a padded cotton jacket, lamplight. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 92,
+   "id": "P119",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Old weathered hand resting on a folded blank paper on a wooden floor, a long thin tobacco pipe beside it, a faint curl of smoke, lamplight from above. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 93,
+   "id": "P120",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Small group of peddlers walking slowly on a snowy road carrying a simple wooden bier draped in white cloth, heads bowed, distant hills, grey sky. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 94,
+   "id": "P121",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: An elderly peddler with a long white beard in a tufted straw hat with hands folded in his lap speaking quietly, younger peddlers around him listening, lamp glow, deep black. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 95,
+   "id": "P122",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, seen from the side, seated in the circle and nodding as a young peddler beside him listens, lamplight. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 96,
+   "id": "P123",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Peddlers moving a thin-faced young peddler with a fever toward the warm side of the floor, one laying his own padded coat over the quilt, a bowl of ginger tea steaming. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 97,
+   "id": "P124",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: An elderly peddler with a long white beard in a tufted straw hat sitting beside a thin-faced young peddler lying sick, wiping his forehead with a damp cloth, a small lamp flame flickering, others asleep in darkness. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 98,
+   "id": "P125",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A jige loaded with bundles of dried seaweed standing against an inn wall in dim lamplight, a quiet shadowed room, sleeping figures beyond, all very still. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 99,
+   "id": "P126",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Near dawn, an elderly peddler with a long white beard in a tufted straw hat leaning back against the wall with eyes closed, a thin-faced young peddler sleeping peacefully under quilts, pale blue light at the paper door. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 100,
+   "id": "P127",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a hand pouring a thin stream of oil from a small jar into a nearly empty oil lamp dish, sleeping figures blurred behind. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 101,
+   "id": "P128",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Dawn in an inn courtyard, the innkeeper woman in a white head scarf lighting the cauldron fire, peddlers drinking bowls of steaming scorched-rice water on the porch, breath vapor in cold blue light. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 102,
+   "id": "P129",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Three peddlers dividing bundles of dried seaweed among their loads in the snowy yard, a thin-faced young peddler watching apologetically, cold blue dawn light over the snow. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 103,
+   "id": "P130",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Road forking in front of the inn at dawn, footprints in the snow leading two ways, one small peddler with brass bowls heading east, others heading north. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 104,
+   "id": "P131",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side and two fellow peddlers, old and young, walking away side by side along a snowy road at dawn, small from behind. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 105,
+   "id": "P132",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Bustling rural winter market seen from a low hill, rows of straw mats on trampled snow, small figures arriving with rice sacks, chicken baskets and oxen loaded with firewood. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 106,
+   "id": "P133",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Bird's-eye panorama of a winter valley with several distant villages, each with a small market gathering, roads linking them across snowy fields, distant mountains fading softly. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 107,
+   "id": "P134",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Long snowy road linking two distant market towns across low hills, a few tiny peddlers with jige walking between them, wide empty winter sky, late morning. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 108,
+   "id": "P135",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, seen from behind, pausing at the entrance of a busy market, steam rising from soup cauldrons, crowds and oxen ahead. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 109,
+   "id": "P136",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Huge old tree at a market entrance, its trunk worn smooth where jige have leaned for years, two jige resting against it, people passing small. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 110,
+   "id": "P137",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side spreading a straw mat on the snow at a market corner, salt sacks, dried fish and seaweed laid out neatly, morning light. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 111,
+   "id": "P138",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of an open cloth bundle with needle cases, skeins of thread, fine-toothed combs, wooden combs and a small mirror, women's hands reaching in, morning light. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 112,
+   "id": "P139",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A thin-faced young peddler resting propped against a wall in a modest room, a quilt over his legs, pale winter light through a small paper window. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 113,
+   "id": "P140",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Elderly woman with a small basket approaching a salt seller's straw mat across the snowy market, early morning light, crowd small in the soft background. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 114,
+   "id": "P141",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Two senior peddlers in tufted straw hats walking slowly through the market, watching the stalls with calm authority, busy crowd around them, morning light and mats. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 115,
+   "id": "P142",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of two pairs of hands over a sack of coarse salt, one leveling a heaped wooden measure with a flat palm, the other holding a small basket. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 116,
+   "id": "P143",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side, seen from the side, adding an extra handful of salt into an elderly woman's basket after friendly haggling, faces in shadow. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 117,
+   "id": "P144",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of fingers threading square-holed brass coins one by one onto a cord, a few cold coins resting in an open palm, breath vapor in the cold air. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 118,
+   "id": "P145",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Steady line of customers at a salt seller's mat in the winter market, one carrying dried pollack, small figures, salt sacks in the near foreground. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 119,
+   "id": "P146",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Row of market stalls: stacks of brass basins and bowls glinting faintly, carved wooden bowls and gourd dippers, bolts of white cotton cloth, shoppers touching the cloth. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 120,
+   "id": "P147",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Market stall with baskets of rice, beans and red beans, strings of white-dusted dried persimmons, jujubes and chestnuts, straw sandals hanging in rows on a pole. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 121,
+   "id": "P148",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Children gathered around a taffy seller with large iron scissors in the middle of the market, steam from soup and rice-cake stalls rising behind, small figures. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 122,
+   "id": "P149",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a single stick of taffy and a folded length of white cotton cloth on a stall, a man's hand hovering over them, undecided. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 123,
+   "id": "P150",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Cattle market corner, farmers inspecting an ox's teeth and stroking its legs, several oxen tied to posts, breath vapor, trampled snowy ground, low sun through the haze. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 124,
+   "id": "P151",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Midday at the market, an elderly peddler with a long white beard in a tufted straw hat and a Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side sitting side by side on straw mats eating from small bowls. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 125,
+   "id": "P152",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of an old man's hands slowly rubbing his knee, a bowl set down beside him on a straw mat, thin winter sun, crowd blurred. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 126,
+   "id": "P153",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Yellow dog curled asleep in a patch of winter sunlight on the snow at the edge of the market, passing feet blurred around it, quiet stillness. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 127,
+   "id": "P154",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Market in the afternoon, thinning crowds, distant villagers leaving with bundles on their backs toward snowy hills, long shadows across the trampled square, calm and slow. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 128,
+   "id": "P155",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: An elderly peddler with a long white beard in a tufted straw hat rubbing his palms together and looking up at a calm sky, an empty soup bowl beside him, gentle low sun. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 129,
+   "id": "P156",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Close-up of a half-empty salt sack and a few bundles of dried fish on a straw mat, a separate string of coins tied with a different cord set aside. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 130,
+   "id": "P157",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side weighing a long string of brass coins in his palm beside nearly empty sacks, long shadows of stalls on the snow. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 131,
+   "id": "P158",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Salt merchant's storehouse at the market's edge with stacked straw sacks, a Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side lifting new sacks onto his jige. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 132,
+   "id": "P159",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Sky fading from red to ash grey over the market, stall awnings being taken down, small figures packing up in an emptying snowy square, dusk. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 133,
+   "id": "P160",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Evening, a Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side handing a small tied bundle of coins to a thin-faced young peddler propped against a wall, the young man's head bowed, lamp glow. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 134,
+   "id": "P161",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Wide winter landscape at evening, a road leading north over hills toward a distant broad frozen river, another road curving away south, no people, quiet dusk. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 135,
+   "id": "P162",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: Modest house doorway seen from a snowy lane at night, a Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side and a thin-faced young peddler saying farewell, small figures in the lamp glow. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  },
+  {
+   "index": 136,
+   "id": "P163",
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Graphite pencil sketch on warm off-white paper, Joseon-era Korea in winter: A Joseon peddler man in his forties with a short beard, padded off-white cotton jacket and leggings, a wide bamboo straw hat with a small white cotton tuft on its side and an elderly peddler with a long white beard in a tufted straw hat asleep side by side under quilts in a small inn room, near darkness. Loose expressive pencil lines, soft graphite shading, quiet calm bedtime mood, monochrome, generous empty paper space, no text, no letters, faces small or in shadow, 16:9",
+    "aspect_ratio": "16:9",
+    "use_case": "illustration",
+    "use_unlim": false
+   }
+  }
+ ]
+}
