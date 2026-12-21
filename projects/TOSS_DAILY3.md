@@ -24,6 +24,7 @@
 | 12-15 | 연습 메트로놈 | `metronome`(yeonseup-metronome) | 악기 연습(박자·빠르기 올리기·연습 시간) | ✅ 완성(테스트 40, QA 24흐름×5설정 문제 0, .ait). 정책 위험 **낮음**: 소리 내는 박자 도구는 처음, 권한 없음(Web Audio) |
 | 12-15 | 손 전광판 | `led-board`(son-jeonkwangpan) | 현장 소통·응원(공항 마중·공연) | ✅ 완성(테스트 24, QA 20흐름×5설정 문제 0, .ait). 정책 위험 **낮음**: 문구는 기기 화면에만(공유·서버 없음), 미리 넣은 문구에 상표·인물 없음 |
 | 12-15 | 생활체육 점수판 | `scoreboard`(saenghwal-jeomsupan) | 생활체육 경기 운영(배드민턴·탁구·배구) | ✅ 완성(테스트 34, QA 24흐름×5설정 문제 0, .ait). 정책 위험 **낮음~보통**: 구조는 처음이지만 '점수'라는 말로 게임으로 오해받을 수 있음 → 사전 검사 설명에 '게임 아님, 점수·순위·보상 없음' 명시 |
+| 12-21 | 화면 자 | `screen-ruler`(hwamyeon-ja) | 물건 길이 재기(줄자 없을 때) | ✅ 완성(테스트 23, QA 17흐름×5설정 문제 0, .ait). 정책 위험 **낮음**: 화면 실측 도구는 처음, 권한 없음(카메라·센서 안 씀), '참고용·0.5mm 오차' 안내 |
 
 ## 12-15 아이디어 고르기: 기존 앱 구조 유형표
 
@@ -42,6 +43,10 @@
 | 오늘의 카드(매일 바뀌는 글) | daily-idiom, daily-words, daily-fortune, daily-tarot, what-to-wear |
 | 쉼·감성 화면 | fire-rest, snowball-card, wish-lantern |
 | 순번 나누기 | chore-rotation |
+| 실시간 박자 소리 생성기 (12-15) | metronome |
+| 전체 화면 글자 표시기 (12-15) | led-board |
+| 규칙 엔진 점수판 (12-15) | scoreboard |
+| 화면 실측 도구(보정+눈금+끌기) (12-21) | screen-ruler |
 | 게임(등급분류 전, 만들지 않음) | jogakbo-puzzle, byeolbit-expedition, chaltteok-ricecake, jangdok-dokkaebi |
 
 **비어 있는 구조**: 소리를 박자에 맞춰 내는 도구, 화면 전체를 글자판으로 쓰는 도구, 규칙대로 점수·세트를 따지는 점수판. 셋 다 목적 칸(음악 연습 / 현장 소통·응원 / 생활체육 경기 운영)도 기존 앱에 없다.
