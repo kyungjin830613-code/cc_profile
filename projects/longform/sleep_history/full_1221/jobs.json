@@ -45,9 +45,12 @@
   "status": "done"
  },
  "P037": {
-  "history": [],
-  "job_id": "85d60d29-5eb9-46cf-a8c6-3aebbce5d3df",
-  "status": "done"
+  "history": [
+   "85d60d29-5eb9-46cf-a8c6-3aebbce5d3df"
+  ],
+  "job_id": "ea7b0815-55e2-4560-b484-006bc86b0233",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
  },
  "P038": {
   "history": [],
@@ -420,9 +423,12 @@
   "status": "done"
  },
  "P112": {
-  "history": [],
-  "job_id": "811a4532-443a-49ec-b6b7-7ff2a969ea7a",
-  "status": "FAILED:generic"
+  "history": [
+   "811a4532-443a-49ec-b6b7-7ff2a969ea7a"
+  ],
+  "job_id": "a9acd248-db28-4053-bdb1-a7d588a85a19",
+  "status": "done",
+  "note": "first job failed (generic error); retry with same prompt succeeded"
  },
  "P113": {
   "history": [],
@@ -735,9 +741,12 @@
   "status": "done"
  },
  "P175": {
-  "history": [],
-  "job_id": "0341ef70-cab8-4d28-9ca2-5728b12b666d",
-  "status": "done"
+  "history": [
+   "0341ef70-cab8-4d28-9ca2-5728b12b666d"
+  ],
+  "job_id": "dfa4f869-f44d-4b47-8be6-167a2975ab6f",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
  },
  "P176": {
   "history": [],
@@ -952,131 +961,559 @@
  "P218": {
   "history": [],
   "job_id": "56a8a824-4acb-4bdd-81d2-bc826f10ef30",
-  "status": "pending"
+  "status": "done"
  },
  "P219": {
   "history": [],
   "job_id": "6b38fa81-a196-4cf4-b4f7-d47371389912",
-  "status": "pending"
+  "status": "done"
  },
  "P220": {
   "history": [],
   "job_id": "ec53fd0b-2c24-496d-b3e6-a5688e2e045e",
-  "status": "pending"
+  "status": "done"
  },
  "P221": {
   "history": [],
   "job_id": "2eae38ae-a06c-47b8-bffc-2e53886c79bb",
-  "status": "pending"
+  "status": "done"
  },
  "P222": {
   "history": [],
   "job_id": "55235f95-d6b5-489f-8fde-0f8f7a527306",
-  "status": "pending"
+  "status": "done"
  },
  "P223": {
   "history": [],
   "job_id": "8870d730-4904-4567-8d45-162cde2edc74",
-  "status": "pending"
+  "status": "done"
  },
  "P224": {
   "history": [],
   "job_id": "3d9d262a-6406-4eb1-b182-d5e633667c4c",
-  "status": "pending"
+  "status": "done"
  },
  "P225": {
   "history": [],
   "job_id": "03ac6462-a038-4b8a-849f-0cecf2feab16",
-  "status": "pending"
+  "status": "done"
  },
  "P226": {
   "history": [],
   "job_id": "152f7942-5d17-4e42-bbdd-2b2b2a7b9f94",
-  "status": "pending"
+  "status": "done"
  },
  "P227": {
-  "history": [],
-  "job_id": "558a2a31-f29f-4ccf-98d1-dc8507cc4d5f",
-  "status": "pending"
+  "history": [
+   "558a2a31-f29f-4ccf-98d1-dc8507cc4d5f"
+  ],
+  "job_id": "e24c8303-fb74-4412-a8df-5294c2ef9e6a",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
  },
  "P228": {
   "history": [],
   "job_id": "1ef5cfc3-5a38-42ba-8d6b-7da1cec9f6e3",
-  "status": "pending"
+  "status": "done"
  },
  "P229": {
   "history": [],
   "job_id": "ced5ecfd-de6f-401f-b78c-5dbad9fda9bb",
-  "status": "pending"
+  "status": "done"
  },
  "P230": {
   "history": [],
   "job_id": "f0fae504-8aa6-4545-8d6c-cca4ec34895f",
-  "status": "pending"
+  "status": "done"
  },
  "P231": {
   "history": [],
   "job_id": "0d80d388-dd15-4829-978c-b4072acba1f7",
-  "status": "pending"
+  "status": "done"
  },
  "P232": {
   "history": [],
   "job_id": "c74d4692-06f9-4a7b-922c-c35891401afa",
-  "status": "pending"
+  "status": "done"
  },
  "P233": {
   "history": [],
   "job_id": "0c6ad31d-8872-465f-a6a2-d5eebbe0f2d2",
-  "status": "pending"
+  "status": "done"
  },
  "P234": {
   "history": [],
   "job_id": "3c01f21f-17b8-4cd4-8732-83a1acf2c4b4",
-  "status": "pending"
+  "status": "done"
  },
  "P235": {
   "history": [],
   "job_id": "332e7237-7f95-4005-b13b-77ae5cabea70",
-  "status": "pending"
+  "status": "done"
  },
  "P236": {
   "history": [],
   "job_id": "b79505be-d456-4372-9081-2d7dfff6156e",
-  "status": "pending"
+  "status": "done"
  },
  "P237": {
   "history": [],
   "job_id": "425cc890-624e-4f8a-8ba9-d55ea53979a8",
-  "status": "pending"
+  "status": "done"
  },
  "P238": {
   "history": [],
   "job_id": "59b158c9-c8a5-4a88-a643-c1f46844e6a6",
-  "status": "pending"
+  "status": "done"
  },
  "P239": {
   "history": [],
   "job_id": "11ce292d-110e-4e1a-ab82-a909c753c2af",
-  "status": "pending"
+  "status": "done"
  },
  "P240": {
   "history": [],
   "job_id": "d9957cf8-41c3-4a95-8f0a-930ecffa2cfa",
-  "status": "pending"
+  "status": "done"
  },
  "P241": {
   "history": [],
   "job_id": "d546ae95-964e-4002-819f-e07511066062",
-  "status": "pending"
+  "status": "done"
  },
  "P242": {
   "history": [],
   "job_id": "8d7850b3-fc38-43e7-8fd0-bb3452a13572",
-  "status": "pending"
+  "status": "done"
  },
  "P243": {
   "history": [],
   "job_id": "c238cbfb-bdf4-4ca8-b215-0c1b93f00606",
-  "status": "pending"
+  "status": "done"
+ },
+ "P244": {
+  "history": [],
+  "job_id": "41f6477a-4f1f-4f9c-b4fc-bbf19a0658b3",
+  "status": "done"
+ },
+ "P245": {
+  "history": [],
+  "job_id": "dd9ec379-ba3a-4f9b-9321-7fdf3a6a7a8b",
+  "status": "done"
+ },
+ "P246": {
+  "history": [],
+  "job_id": "4bffd2dd-02cc-4e93-a6b9-37739fa3c824",
+  "status": "done"
+ },
+ "P247": {
+  "history": [],
+  "job_id": "4634349d-752c-4724-b834-1965f0f4002c",
+  "status": "done"
+ },
+ "P248": {
+  "history": [],
+  "job_id": "c397ae06-9a07-45a7-88b7-cd4592fb1e7d",
+  "status": "done"
+ },
+ "P249": {
+  "history": [
+   "fc6dab52-e4fa-4182-b3f1-2d4e68693296"
+  ],
+  "job_id": "de9f2883-c1fa-45c8-ae09-4b8c9b0f15e4",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P250": {
+  "history": [],
+  "job_id": "aee54ad4-ceff-428a-a623-46a7c6a9d50d",
+  "status": "done"
+ },
+ "P251": {
+  "history": [],
+  "job_id": "b3829dc5-4d5e-4ba7-9914-a5b130cd8b3f",
+  "status": "done"
+ },
+ "P252": {
+  "history": [],
+  "job_id": "50bdb69a-491a-4485-9f64-67fe161850de",
+  "status": "done"
+ },
+ "P253": {
+  "history": [],
+  "job_id": "39697113-7a79-406e-8e0a-8ce5838440c9",
+  "status": "done"
+ },
+ "P254": {
+  "history": [],
+  "job_id": "a269af86-b712-44ca-945c-d40a1ac336cb",
+  "status": "done"
+ },
+ "P255": {
+  "history": [],
+  "job_id": "8815d79d-3b2d-4683-9538-3e8132b1f2a9",
+  "status": "done"
+ },
+ "P256": {
+  "history": [],
+  "job_id": "fe912e23-4640-4f39-8a6f-8fc29df4e045",
+  "status": "done"
+ },
+ "P257": {
+  "history": [],
+  "job_id": "6d6c7cda-b95c-4e7b-9aa1-2031ad0f0920",
+  "status": "done"
+ },
+ "P258": {
+  "history": [
+   "1c29e17f-aaad-490f-acf0-be099b9a53fa"
+  ],
+  "job_id": "c8106741-7949-4f46-a059-d8e699a49819",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P259": {
+  "history": [],
+  "job_id": "b8a81d51-2ad3-48e4-ae87-097e6043866c",
+  "status": "done"
+ },
+ "P260": {
+  "history": [],
+  "job_id": "84b74a61-d7be-4845-9ec9-6e33ce99cc32",
+  "status": "done"
+ },
+ "P261": {
+  "history": [],
+  "job_id": "37c0dd02-ed7f-41ea-b4dc-3c710080f1bd",
+  "status": "done"
+ },
+ "P262": {
+  "history": [],
+  "job_id": "207fe954-3f0c-4de8-942c-635fb7b331bc",
+  "status": "done"
+ },
+ "P263": {
+  "history": [],
+  "job_id": "5a07f747-65c9-46c8-abf6-5a83ff363e40",
+  "status": "done"
+ },
+ "P264": {
+  "history": [],
+  "job_id": "066ab7da-d99f-4809-9239-f92433f1964c",
+  "status": "done"
+ },
+ "P265": {
+  "history": [],
+  "job_id": "dd12cb00-936e-46a7-83b4-be0129a1dfb8",
+  "status": "done"
+ },
+ "P266": {
+  "history": [],
+  "job_id": "eb3002ca-8946-434f-9c84-bca7a398868d",
+  "status": "done"
+ },
+ "P267": {
+  "history": [],
+  "job_id": "df2bed92-d423-4b39-abef-d3ac9b91e0a8",
+  "status": "done"
+ },
+ "P268": {
+  "history": [],
+  "job_id": "bc4d28d4-e45c-4741-b0bd-ed40fba947cd",
+  "status": "done"
+ },
+ "P269": {
+  "history": [],
+  "job_id": "4561847b-d239-4595-86b6-8c4af78840af",
+  "status": "done"
+ },
+ "P270": {
+  "history": [],
+  "job_id": "871dc27a-7614-478d-9000-f519be800891",
+  "status": "done"
+ },
+ "P271": {
+  "history": [],
+  "job_id": "4f3582c8-35c8-4bae-8f8c-bc7c7fb271eb",
+  "status": "done"
+ },
+ "P272": {
+  "history": [
+   "40ace78c-697a-4d81-9fe3-af867965d0e8"
+  ],
+  "job_id": "bfe35094-6606-4280-9d72-cb745c435dd5",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P273": {
+  "history": [],
+  "job_id": "d0e42209-c125-4c57-91be-34e68c93a84e",
+  "status": "done"
+ },
+ "P274": {
+  "history": [],
+  "job_id": "796314b4-0e7e-49c8-b93c-23d0389ce369",
+  "status": "done"
+ },
+ "P275": {
+  "history": [],
+  "job_id": "f13fb076-ea45-4ed2-ad19-0658539d32b6",
+  "status": "done"
+ },
+ "P276": {
+  "history": [],
+  "job_id": "8569a86d-ed2f-4b53-b53f-8e85d6487d3f",
+  "status": "done"
+ },
+ "P277": {
+  "history": [],
+  "job_id": "2ca4ed67-7d74-4f63-94be-abb7f326a259",
+  "status": "done"
+ },
+ "P278": {
+  "history": [],
+  "job_id": "2d144d9e-5d45-46b2-9161-c27b69a770ad",
+  "status": "done"
+ },
+ "P279": {
+  "history": [],
+  "job_id": "d91192ca-9f50-4e94-938f-553ef35cb2ab",
+  "status": "done"
+ },
+ "P280": {
+  "history": [],
+  "job_id": "15333555-aeec-4090-8ce3-b0bba9b03c1a",
+  "status": "done"
+ },
+ "P281": {
+  "history": [],
+  "job_id": "42da6e25-b53e-45b2-b33e-d95f1eb55eac",
+  "status": "done"
+ },
+ "P282": {
+  "history": [],
+  "job_id": "036e8b9b-f2ee-422b-a9aa-d63c31769149",
+  "status": "done"
+ },
+ "P283": {
+  "history": [],
+  "job_id": "03ca73b9-68bf-492c-a374-f8a0312beb63",
+  "status": "done"
+ },
+ "P284": {
+  "history": [],
+  "job_id": "f6459bd2-a920-4eb7-995c-08a07d98b7b1",
+  "status": "done"
+ },
+ "P285": {
+  "history": [],
+  "job_id": "f67b8c4b-d0a7-4d63-b42f-6cffbce1c6c6",
+  "status": "done"
+ },
+ "P286": {
+  "history": [],
+  "job_id": "05b57d79-3acd-4ff8-90a9-2ffe0633d39f",
+  "status": "done"
+ },
+ "P287": {
+  "history": [],
+  "job_id": "58ee3de2-c2f5-4dcc-a5fc-07fb4b1e5bba",
+  "status": "done"
+ },
+ "P288": {
+  "history": [],
+  "job_id": "40351f5d-c785-4221-a3fa-8d923e2a88eb",
+  "status": "done"
+ },
+ "P289": {
+  "history": [],
+  "job_id": "4830ee26-c336-466b-9707-abc3586a98cb",
+  "status": "done"
+ },
+ "P290": {
+  "history": [],
+  "job_id": "64706936-26c5-45c6-896a-11def7313059",
+  "status": "done"
+ },
+ "P291": {
+  "history": [],
+  "job_id": "a846c195-06ad-4001-9d1e-1f21b1dfe5d3",
+  "status": "done"
+ },
+ "P292": {
+  "history": [],
+  "job_id": "6303028c-bc7b-4e65-ac20-c6386dbfbc68",
+  "status": "done"
+ },
+ "P293": {
+  "history": [],
+  "job_id": "abeffa07-3eea-4e21-a6dd-27c2301a0250",
+  "status": "done"
+ },
+ "P294": {
+  "history": [
+   "15f589d8-83b4-4c6c-a053-b2fe6ed7cd3d"
+  ],
+  "job_id": "06755376-50bb-4b13-9ea2-8fafd581450d",
+  "status": "done",
+  "note": "QC regen 15f589d8-83b4-4c6c-a053-b2fe6ed7cd3d rejected; first image kept"
+ },
+ "P295": {
+  "history": [],
+  "job_id": "32ab0063-2ae8-4e88-83e2-8acb719e90bb",
+  "status": "done"
+ },
+ "P296": {
+  "history": [],
+  "job_id": "db3bb237-9a49-4b4a-9bbb-2c8c6b9ff85a",
+  "status": "done"
+ },
+ "P297": {
+  "history": [],
+  "job_id": "ce691196-9246-4b72-9ca8-2c8dfeb92f8c",
+  "status": "done"
+ },
+ "P298": {
+  "history": [
+   "ab6317ba-cf4b-4915-80cd-fbe9b9fde7b5"
+  ],
+  "job_id": "214695f6-91a2-4f76-ae92-3713647591ac",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P299": {
+  "history": [
+   "7c2b104b-e950-4d07-901f-05a3f9740e6b"
+  ],
+  "job_id": "dc291ec1-7f14-4bf8-a0fb-b2d98d537e84",
+  "status": "done",
+  "note": "QC regen 7c2b104b-e950-4d07-901f-05a3f9740e6b rejected; first image kept"
+ },
+ "P300": {
+  "history": [],
+  "job_id": "eed7c03f-fe58-4820-9097-12edd3d6baf1",
+  "status": "done"
+ },
+ "P301": {
+  "history": [],
+  "job_id": "c4636e21-28f4-4a6a-b263-9f7bec230778",
+  "status": "done"
+ },
+ "P302": {
+  "history": [],
+  "job_id": "4c78a08a-21a4-49e1-af1c-e62c74dad3f9",
+  "status": "done"
+ },
+ "P303": {
+  "history": [
+   "b733c68a-f034-446b-a8ff-d1b6b4294f95"
+  ],
+  "job_id": "6115953d-dcd2-4c69-bcb4-e6218d80294e",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P304": {
+  "history": [],
+  "job_id": "305f74ce-4996-43e7-855e-7c1503c0125b",
+  "status": "done"
+ },
+ "P305": {
+  "history": [],
+  "job_id": "06f01c73-63d1-4245-94a5-ce4488ea8c05",
+  "status": "done"
+ },
+ "P306": {
+  "history": [
+   "e609dcbc-50a8-43b8-8766-3854eb729b43"
+  ],
+  "job_id": "4089a170-86f3-46d2-885d-d6f5a741e3a3",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P307": {
+  "history": [],
+  "job_id": "72c72f6e-c340-4048-a687-3bdcf5aabe95",
+  "status": "done"
+ },
+ "P308": {
+  "history": [
+   "fe28d4e7-1a5b-4b33-8b16-91ec6e45a441"
+  ],
+  "job_id": "c83e8d70-dca5-43b1-9226-8471f1d885ef",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P309": {
+  "history": [],
+  "job_id": "5443f52a-95e8-4af1-bd58-a7f2001c9101",
+  "status": "done"
+ },
+ "P310": {
+  "history": [],
+  "job_id": "72d92677-0e57-4473-bfaa-66fd9796de42",
+  "status": "done"
+ },
+ "P311": {
+  "history": [
+   "7d9f3962-04a6-4722-878e-cc35e3523ab5"
+  ],
+  "job_id": "bc52a91b-0573-4252-915a-b2b65d9d98b3",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P312": {
+  "history": [],
+  "job_id": "151c5b8e-1ef5-4fb3-bc32-0d6805ad3fb8",
+  "status": "done"
+ },
+ "P313": {
+  "history": [],
+  "job_id": "2a464593-0e9d-48d4-856e-706c926e3f5b",
+  "status": "done"
+ },
+ "P314": {
+  "history": [],
+  "job_id": "335a67d0-25a5-4022-a56d-15c478aaac74",
+  "status": "done"
+ },
+ "P315": {
+  "history": [],
+  "job_id": "6b78077c-006f-4884-b311-b8a5c0da9c23",
+  "status": "done"
+ },
+ "P316": {
+  "history": [],
+  "job_id": "264ec0e8-b759-4aae-8520-b3f8f6438bae",
+  "status": "done"
+ },
+ "P317": {
+  "history": [],
+  "job_id": "c6b41307-8e04-4c23-97df-8abfebe5988a",
+  "status": "done"
+ },
+ "P318": {
+  "history": [],
+  "job_id": "8dd2a8a7-f9e2-4d65-b350-d3ee47b9c596",
+  "status": "done"
+ },
+ "P319": {
+  "history": [],
+  "job_id": "ef708e58-7100-4d64-a89b-37102cedd2b1",
+  "status": "done"
+ },
+ "P320": {
+  "history": [],
+  "job_id": "440c654f-a09d-420c-aed9-9b03b87e8dfb",
+  "status": "done"
+ },
+ "P321": {
+  "history": [],
+  "job_id": "c55cd30d-d67e-4aad-93d6-61a10c8fb16e",
+  "status": "done"
+ },
+ "P322": {
+  "history": [],
+  "job_id": "a6f2750f-72d3-4b9b-a2cd-cbb008918303",
+  "status": "done"
  }
 }
