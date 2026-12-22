@@ -1,0 +1,15 @@
+const p = state.page; const a = state.cur; const base = 'D:/riya/cc_profile/projects/' + a.folder;
+await p.locator('input[type=file][accept=".ait"]').setInputFiles(base + '/release/' + a.ait[a.ait.length - 1]);
+await p.waitForTimeout(3000);
+const put = async (name, v) => { const t = p.getByRole('textbox', { name }); await t.click(); await t.fill(v); };
+await put(/^출시 노트/, '첫 버전 출시');
+await put(/^한국어 앱 이름/, a.name);
+await put(/^영어 앱 이름/, state.en);
+await put(/^부제/, a.sub);
+await put(/^상세 설명/, a.store);
+await put(/^이메일 주소/, state.cs);
+await p.keyboard.press('Tab');
+await p.waitForTimeout(8000);
+const txt = await p.locator('form').first().innerText();
+console.log(txt.slice(0, 2500));
+console.log(await p.evaluate(() => [...document.querySelectorAll('form input, form textarea')].map(e => (e.name || e.id) + '=' + (e.value || '').slice(0, 25))));

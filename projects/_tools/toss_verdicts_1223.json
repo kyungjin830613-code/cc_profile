@@ -1,0 +1,194 @@
+{
+ "salary-net": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "사용자가 입력한 급여·가족 조건을 바탕으로 실수령액을 참고용으로 계산하는 일반 계산기 서비스로, 제한 서비스·카니발·추가 확인 필요 서비스에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "recycle-helper": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "분리수거 배출 요일·시간 안내와 물품별 배출 방법 조회를 제공하는 생활 편의 정보 서비스로, 제한 서비스·카니발·추가 확인 필요 기준에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "sunrise-alarm": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "일출·일몰 시각과 낮 길이 등 생활·천문 정보를 조회·계산해 보여주는 서비스로, 제한되는 서비스·카니발·추가 확인 필요 서비스에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "reading-log": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "독서 목표 설정과 읽은 책 기록, 통계·메모·공유 카드 저장 기능으로 제한 서비스, 카니발, 추가 확인 필요 서비스에 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "char-counter": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "자기소개서 글자 수·바이트·줄·문단 수를 계산하고 로컬 저장·복사를 제공하는 단순 작성 보조 도구로, 제한 서비스·카니발·추가 확인 필요 기준에 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "cook-measure": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "레시피 재료 단위 변환과 인분 계산을 제공하는 생활 편의 계산 서비스로, 제한 서비스·카니발·추가 확인 필요 서비스에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "plant-water": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "반려식물 물주기 기록과 알림만 제공하며 제한 서비스, 카니발, 추가 확인 필요 서비스에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "metronome": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "메트로놈 기능을 제공하는 단순 연습 도구로, 제한되는 서비스·카니발·추가 확인 필요 서비스 기준에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "scoreboard": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "생활체육 경기 점수판 도구로, 제한 서비스·카니발·추가 확인 필요 서비스 기준에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "screen-ruler": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "휴대폰 화면을 활용한 길이 측정 도구로, 제한 서비스·카니발·추가 확인 필요 서비스 기준에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "hangul-trace": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "한글 쓰기 연습을 위한 교육용 도구로, 제한 서비스·카니발·추가 확인 필요 서비스에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "seat-chart": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "자리표를 직접 배치하고 기기에만 저장하는 단순 도구로, 제한 서비스·카니발·추가 확인 필요 서비스에 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "led-board": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "휴대폰 화면에 사용자가 입력한 문구를 표시하는 단순 전광판 도구로, 제한 서비스·카니발·추가 확인 필요 서비스에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "unit-price": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "가격과 수량을 사용자가 직접 입력해 단위당 가격을 계산·비교하는 유틸리티로, 제한 서비스·카니발·추가 확인 필요 서비스에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "fuel-log": {
+  "enabled": true,
+  "decision": "CARNIVAL",
+  "finalMessage": "차량 유지비·차계부 관련 서비스는 오픈 준비중이에요. 앱정보 검토에서 반려될 가능성이 높아요.",
+  "finalReason": "주유 기록 기반 연비·주유비 계산과 소모품 교체 주기 관리 등 차량 유지비·정비 이력 관리 서비스로 카니발 차량·모빌리티 서비스군에 해당합니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "parking-memo": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "주차 위치를 사용자가 직접 기록하고 예상 주차요금을 계산하는 개인 유틸리티로, 예약·결제·중개·차량 거래나 금융상품 연결 구조가 드러나지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "moving-checklist": {
+  "enabled": true,
+  "decision": "CARNIVAL",
+  "finalMessage": "이사 견적 비교 관련 서비스는 오픈 준비중이에요. 앱정보 검토에서 반려될 가능성이 높아요.",
+  "finalReason": "이사업체 견적 비교 기능이 포함되어 카니발의 생활서비스 중개 서비스군과 직접 유사합니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "chore-rotation": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "집안일 당번표를 생성·관리하고 공유하는 생활 편의 도구로, 제한 서비스·카니발·추가 확인 필요 서비스에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "home-replace": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "생활 소모품 교체 주기와 기록을 관리하는 알림형 유틸리티로, 제한되는 서비스·카니발·추가 확인 필요 기준에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "baby-log": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "아기 수유·기저귀·수면 등을 기기 내에 기록하는 도구로, 제한 서비스·카니발·추가 확인 필요 서비스 기준에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "ladder-team": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "사다리, 팀 나누기, 순서 정하기 등 기존 지인·모임 내 무작위 배정 유틸리티로, 제한 서비스·카니발·추가 확인 필요 서비스에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "snowball-card": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "스노우볼 테마의 메시지 작성·전달 및 답장 기능으로, 제한 서비스·카니발·추가 확인 필요 서비스 기준에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "newyear-bingo-2027": {
+  "enabled": true,
+  "decision": "APPROVED",
+  "finalMessage": "출시 가능한 서비스에요.",
+  "finalReason": "목표를 작성하고 달성 여부를 기록·공유하는 개인 계획표 서비스로, 제한 서비스·카니발·추가 확인 필요 기준에 명확히 해당하지 않습니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ },
+ "yearend-check": {
+  "enabled": true,
+  "decision": "CARNIVAL",
+  "finalMessage": "연말정산·세무 계산 관련 서비스는 오픈 준비중이에요. 앱정보 검토에서 반려될 가능성이 높아요.",
+  "finalReason": "연말정산 준비와 세금 관련 입력값 기반 계산·판단 보조 기능이 카니발의 세무·금융 계산 서비스군과 명확히 유사합니다.",
+  "requiredActions": [],
+  "missingInformation": []
+ }
+}

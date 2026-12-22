@@ -1,0 +1,192 @@
+{
+ "oneul-hanjul": {
+  "status": "PREPARE",
+  "miniAppStatus": "PREPARE",
+  "isBeforeFirstReview": false,
+  "hasInReview": false,
+  "hasDraft": false,
+  "hasApproved": true,
+  "bundles": [
+   {
+    "v": "20261201-1",
+    "review": "APPROVED",
+    "reason": null,
+    "fail": null,
+    "tested": true,
+    "rej": []
+   }
+  ],
+  "rs": "PREPARE"
+ },
+ "nalssi-otcharim": {
+  "status": "PREPARE",
+  "miniAppStatus": "PREPARE",
+  "isBeforeFirstReview": false,
+  "hasInReview": false,
+  "hasDraft": false,
+  "hasApproved": true,
+  "bundles": [
+   {
+    "v": "20261201-1",
+    "review": "APPROVED",
+    "reason": null,
+    "fail": null,
+    "tested": true,
+    "rej": []
+   }
+  ],
+  "rs": "PREPARE"
+ },
+ "my-keyword-2026": {
+  "status": "PREPARE",
+  "miniAppStatus": "PREPARE",
+  "isBeforeFirstReview": false,
+  "hasInReview": false,
+  "hasDraft": false,
+  "hasApproved": true,
+  "bundles": [
+   {
+    "v": "20261202-1",
+    "review": "APPROVED",
+    "reason": null,
+    "fail": null,
+    "tested": true,
+    "rej": []
+   }
+  ],
+  "rs": "PREPARE"
+ },
+ "gomin-tarot-one": {
+  "status": "PREPARE",
+  "miniAppStatus": "PREPARE",
+  "isBeforeFirstReview": true,
+  "hasInReview": false,
+  "hasDraft": true,
+  "hasApproved": false,
+  "bundles": [
+   {
+    "v": "20261202-1",
+    "review": "CREATED",
+    "reason": null,
+    "fail": null,
+    "tested": true,
+    "rej": []
+   }
+  ],
+  "rs": "PREPARE"
+ },
+ "haemaji-alimi": {
+  "status": "PREPARE",
+  "miniAppStatus": "PREPARE",
+  "isBeforeFirstReview": true,
+  "hasInReview": false,
+  "hasDraft": true,
+  "hasApproved": false,
+  "bundles": [
+   {
+    "v": "20261223-1",
+    "review": "CREATED",
+    "reason": null,
+    "fail": null,
+    "tested": false,
+    "rej": []
+   }
+  ],
+  "rs": "PREPARE"
+ },
+ "saehae-bingo-2027": {
+  "status": "PREPARE",
+  "miniAppStatus": "PREPARE",
+  "isBeforeFirstReview": true,
+  "hasInReview": false,
+  "hasDraft": true,
+  "hasApproved": false,
+  "bundles": [
+   {
+    "v": "20261223-1",
+    "review": "CREATED",
+    "reason": null,
+    "fail": null,
+    "tested": false,
+    "rej": []
+   }
+  ],
+  "rs": "PREPARE"
+ },
+ "bunri-alimi": {
+  "status": "PREPARE",
+  "miniAppStatus": "PREPARE",
+  "isBeforeFirstReview": true,
+  "hasInReview": false,
+  "hasDraft": true,
+  "hasApproved": false,
+  "bundles": [
+   {
+    "v": "20261223-1",
+    "review": "CREATED",
+    "reason": null,
+    "fail": null,
+    "tested": false,
+    "rej": []
+   }
+  ],
+  "rs": "PREPARE"
+ },
+ "dokseo-girokjang": {
+  "status": "PREPARE",
+  "miniAppStatus": "PREPARE",
+  "isBeforeFirstReview": true,
+  "hasInReview": false,
+  "hasDraft": true,
+  "hasApproved": false,
+  "bundles": [
+   {
+    "v": "20261223-1",
+    "review": "CREATED",
+    "reason": null,
+    "fail": null,
+    "tested": false,
+    "rej": []
+   }
+  ],
+  "rs": "PREPARE"
+ },
+ "cook-measure": {
+  "status": "PREPARE",
+  "miniAppStatus": "PREPARE",
+  "isBeforeFirstReview": true,
+  "hasInReview": false,
+  "hasDraft": true,
+  "hasApproved": false,
+  "bundles": [
+   {
+    "v": "20261223-1",
+    "review": "CREATED",
+    "reason": null,
+    "fail": null,
+    "tested": false,
+    "rej": []
+   }
+  ],
+  "rs": "PREPARE"
+ },
+ "yeonseup-metronome": {
+  "status": "PREPARE",
+  "miniAppStatus": "PREPARE",
+  "isBeforeFirstReview": true,
+  "hasInReview": false,
+  "hasDraft": true,
+  "hasApproved": false,
+  "bundles": [
+   {
+    "v": "20261223-1",
+    "review": "CREATED",
+    "reason": null,
+    "fail": null,
+    "tested": false,
+    "rej": []
+   }
+  ],
+  "rs": "PREPARE"
+ }
+}
