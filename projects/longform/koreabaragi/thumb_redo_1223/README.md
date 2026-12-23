@@ -27,3 +27,6 @@
 
 백업(노트북): D:/riya/한국바라기업로드/썸네일교체_1223/backup/
 도구: kb_thumb.py + *.json (python -I kb_thumb.py cfg.json out.jpg)
+
+## NEW(한국찐반응 장면형) 최종 적용 (2026-12-23 23:4x)
+사장님 "이걸로 바꿔" → NEW_EV5.jpg(X5LTFYuKnHI)·NEW_I6.jpg(0dj4zfzz4Vg)와 새 제목으로 Studio 교체·저장, 공개 페이지(hqdefault)에서 새 썸네일 확인. A안 썸네일·제목은 노트북 backup/에 보관.
