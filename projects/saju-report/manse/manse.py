@@ -130,7 +130,7 @@ def jie_times(year: int) -> list[tuple[str, dt.datetime]]:
 
 def jie_kst(year: int):
     """확인용: 12절 시각을 한국 시각(KST, UTC+9 고정)으로."""
-    return [(n, t + dt.timedelta(hours=9)) for n, t in jie_times(year)]
+    return [(n, (t + dt.timedelta(hours=9, seconds=30)).replace(second=0)) for n, t in jie_times(year)]
 
 
 # ---------------- 일주 ----------------
