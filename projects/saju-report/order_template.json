@@ -1,0 +1,10 @@
+{
+  "_설명": "가상 인물 예시. 실제 주문서는 orders/ 폴더에만 저장(커밋 금지).",
+  "name": "어머님",
+  "birth": "1961-09-10",
+  "lunar": true,
+  "leap": false,
+  "time": "06:20",
+  "gender": "여",
+  "edition": "full"
+}

@@ -652,7 +652,8 @@ def main():
     if o.order:
         d = json.load(open(o.order, encoding="utf-8"))
         for k, v in d.items():
-            setattr(o, k.replace("-", "_"), v)
+            if not k.startswith("_"):
+                setattr(o, k.replace("-", "_"), v)
     a = analyze(o.name, o.birth, o.time, o.lunar, o.leap, o.gender, o.zi23)
     b = None
     if o.partner_birth:
