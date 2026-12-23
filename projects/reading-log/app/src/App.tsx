@@ -621,9 +621,6 @@ function Main({ dark }: { dark: boolean }) {
       body = (
         <>
           <header className="bar">
-            <button className="icon-btn" onClick={() => setIntro(0)} aria-label="뒤로">
-              <span aria-hidden="true" className="chev-l" />
-            </button>
             <p className="step" aria-label="2단계 중 1단계">
               1 / 2
             </p>
@@ -657,9 +654,6 @@ function Main({ dark }: { dark: boolean }) {
       body = (
         <>
           <header className="bar">
-            <button className="icon-btn" onClick={() => setIntro(1)} aria-label="뒤로">
-              <span aria-hidden="true" className="chev-l" />
-            </button>
             <p className="step" aria-label="2단계 중 2단계">
               2 / 2
             </p>
@@ -691,9 +685,6 @@ function Main({ dark }: { dark: boolean }) {
   // ── 화면들 ──
   const bar = (title: string, right?: ReactNode) => (
     <header className="bar">
-      <button className="icon-btn" onClick={back} aria-label="뒤로">
-        <span aria-hidden="true" className="chev-l" />
-      </button>
       <h1>{title}</h1>
       {right}
     </header>

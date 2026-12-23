@@ -15,7 +15,7 @@
 | 앱 유형 | **일반 앱(비게임)** (한 번 고르면 못 바꿈) |
 | appName | `yeonseup-metronome` (`app/apps-in-toss.config.ts` = `package.json` name = `src/lib/toss.ts` APP_NAME = 번들 `bundle.json`) |
 | 앱 이름(표시 이름) | 연습 메트로놈 (띄어쓰기 포함 7자) |
-| 한 줄 소개(부제) | 악기 연습 박자를 딸깍딸깍 맞춰 드려요 |
+| 한 줄 소개(부제) | 악기 연습 박자를 딸깍딸깍 맞춰요 (12-23 콘솔 20자 제한으로 줄임) |
 | 카테고리 | 생활 (목록에 '음악'·'취미'가 있으면 그쪽) |
 | 검색 키워드 | 메트로놈, 박자, BPM, 템포, 피아노 연습, 기타 연습, 드럼 연습, 박자기 |
 | 앱 아이콘 | `assets/logo-600.png` (600×600, 글자 없음, 자홍 바탕 흰 메트로놈. 원본 `assets/logo-1024.png`, 다시 그리기 `node tools/render-logo.mjs`) |
