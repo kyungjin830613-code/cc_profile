@@ -87,6 +87,7 @@ const sites = [
   { id: 'interior', name: '결 인테리어', biz: '아파트 인테리어', concept: '여백 넉넉한 단정한 디자인, 상담~입주 5단계' },
   { id: 'pilates', name: '숨 필라테스', biz: '필라테스 스튜디오', concept: '큰 제목·꽉 찬 사진, 시간표에서 바로 체험 예약' },
   { id: 'bakery', name: '오븐앤그레인', biz: '동네 베이커리', concept: "잡지 같은 분위기, '오늘 빵 나오는 시간표'" },
+  { id: 'majeong', name: '마정곳간', biz: '전통 가게 · 방앗간', concept: '한지 결 디자인, 세로 제목, 단체·답례떡 문의 버튼', label: '시안 · 오픈 준비 중인 가게' },
 ];
 
 const D = {
@@ -136,7 +137,7 @@ ${[[34, 60], [42, 86], [76, 100], [130, 84], [170, 104]].map(([w, h]) => `<div s
 '04_portfolio': `<div class="s soft">
 <p class="eyebrow">포트폴리오</p>
 <h2>업종이 달라도,<br>모바일까지 이렇게</h2>
-<p class="lead">세 업종 모두 PC와 휴대폰 화면을 함께 확인하며 만들었습니다.</p>
+<p class="lead">네 업종 모두 PC와 휴대폰 화면을 함께 확인하며 만들었습니다.</p>
 ${sites.map((s, i) => `
 <div style="margin-top:${i ? 70 : 54}px">
   <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap">
@@ -149,9 +150,9 @@ ${sites.map((s, i) => `
     <div class="laptop" style="position:absolute;left:44px;top:44px;width:510px"><div class="scr"><img src="${shot(s.id, '1280x800')}"></div><div class="base"></div></div>
     <div class="phone" style="position:absolute;right:36px;top:76px;width:150px"><img src="${shot(s.id, '390x844')}"></div>
   </div>
-  <p style="display:inline-block;margin-top:14px;font-size:22px;font-weight:600;color:${C.wood}">샘플 사이트 · 실제 업체 아님</p>
+  <p style="display:inline-block;margin-top:14px;font-size:22px;font-weight:600;color:${C.wood}">${s.label || '샘플 사이트 · 실제 업체 아님'}</p>
 </div>`).join('')}
-<p class="note" style="margin-top:40px">* 세 사이트 모두 포트폴리오용 샘플입니다. 이름·주소·전화·가격은 예시이고, 사진은 예시 이미지입니다.</p>
+<p class="note" style="margin-top:40px">* 01~03은 포트폴리오용 샘플(실제 업체 아님), 04는 오픈 준비 중인 가게의 시안입니다. 이름·주소·전화·가격은 예시이고, 사진은 예시 이미지입니다.</p>
 </div>`,
 
 '05_process': `<div class="s">

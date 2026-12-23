@@ -1,7 +1,7 @@
 # 크몽 '소상공인 홈페이지 제작' 대표·상세 이미지 (2026-12-03, 리야)
 
 > 사용자 원문: "크몽 대표 이미지랑 상세 이미지도 만들어줘"
-> 문구 출처: `../KMONG_HOMEPAGE_LISTING.md`(제목·패키지·상세 설명·FAQ). 화면: `../../homepage-portfolio/{interior,pilates,bakery}/screens/`, 사진: `../../homepage-portfolio/_photos/`, 글꼴: 포트폴리오 폴더 안 Pretendard 서브셋(SIL OFL 1.1).
+> 문구 출처: `../KMONG_HOMEPAGE_LISTING.md`(제목·패키지·상세 설명·FAQ). 화면: `../../homepage-portfolio/{interior,pilates,bakery,majeong}/screens/`, 사진: `../../homepage-portfolio/_photos/`, 글꼴: 포트폴리오 폴더 안 Pretendard 서브셋(SIL OFL 1.1).
 > 다시 만들기: `NODE_PATH=<playwright 있는 node_modules> node build.cjs` (`CHECK=1`이면 글꼴에 없는 글자 확인용 `_glyphs.txt` 생성 → 확인 후 지우기).
 
 ## 파일
@@ -14,7 +14,7 @@
 | `detail_01_hook.png` | 860x1346 | 333KB | "홈페이지 주소 있으세요?" 공감 → 해결 한 줄 |
 | `detail_02_for.png` | 860x1523 | 404KB | 이런 사장님께(3가지) |
 | `detail_03_diff.png` | 860x1591 | 132KB | 무엇이 다른가요(4가지) |
-| `detail_04_portfolio.png` | 860x2500 | 840KB | 포트폴리오 3종(PC+모바일), "샘플 사이트 · 실제 업체 아님" |
+| `detail_04_portfolio.png` | 860x3158 | 1.03MB | 포트폴리오 4종(PC+모바일): 01~03 "샘플 사이트 · 실제 업체 아님", 04 마정곳간 "시안 · 오픈 준비 중인 가게"(12-23 추가) |
 | `detail_05_process.png` | 860x1758 | 139KB | 진행 과정 6단계 + 준비물 |
 | `detail_06_price.png` | 860x1914 | 137KB | 패키지 비교표(19만/39만/79만) + 추가 옵션 |
 | `detail_07_faq.png` | 860x1811 | 176KB | 자주 묻는 질문 6개 + 안 받는 업종 |
