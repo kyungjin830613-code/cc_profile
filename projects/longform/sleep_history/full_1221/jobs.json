@@ -1,0 +1,1519 @@
+{
+ "P028": {
+  "history": [],
+  "job_id": "7229dfd9-8c0b-499b-afab-97be7fb9bde0",
+  "status": "done"
+ },
+ "P029": {
+  "history": [],
+  "job_id": "ed56dd9a-753a-4bdd-89df-497b1ceaa557",
+  "status": "done"
+ },
+ "P030": {
+  "history": [],
+  "job_id": "2c916b3a-afe3-4530-ad58-a6790688b12c",
+  "status": "done"
+ },
+ "P031": {
+  "history": [],
+  "job_id": "971d1a54-e737-41e4-9f4a-1c6bcb7ee836",
+  "status": "done"
+ },
+ "P032": {
+  "history": [],
+  "job_id": "cc54892e-e92f-4d2d-9802-1a5144813cc6",
+  "status": "done"
+ },
+ "P033": {
+  "history": [],
+  "job_id": "2e2ef141-ad32-45f2-b408-a15b2eaa201e",
+  "status": "done"
+ },
+ "P034": {
+  "history": [],
+  "job_id": "de8cdef9-5a5b-48b0-b73c-dfa9aa159198",
+  "status": "done"
+ },
+ "P035": {
+  "history": [],
+  "job_id": "2509a531-729c-44b3-84b3-08df68912f97",
+  "status": "done"
+ },
+ "P036": {
+  "history": [],
+  "job_id": "dfb11bdd-db22-4baf-94bc-b7a34ec67280",
+  "status": "done"
+ },
+ "P037": {
+  "history": [
+   "85d60d29-5eb9-46cf-a8c6-3aebbce5d3df"
+  ],
+  "job_id": "ea7b0815-55e2-4560-b484-006bc86b0233",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P038": {
+  "history": [],
+  "job_id": "994f63e6-76c9-4925-aa42-b26ce4fcc85f",
+  "status": "done"
+ },
+ "P039": {
+  "history": [],
+  "job_id": "145215a2-e955-425c-8856-2e84b8af76ed",
+  "status": "done"
+ },
+ "P040": {
+  "history": [],
+  "job_id": "fece0037-4a1a-41b0-b254-951200cc27eb",
+  "status": "done"
+ },
+ "P041": {
+  "history": [],
+  "job_id": "1a00f4fe-d861-4259-b968-17119123dfbb",
+  "status": "done"
+ },
+ "P042": {
+  "history": [],
+  "job_id": "de403602-84d5-4379-b9d7-3f30dee31045",
+  "status": "done"
+ },
+ "P043": {
+  "history": [],
+  "job_id": "0c63825a-3088-45cc-be67-0c7e9f79ff12",
+  "status": "done"
+ },
+ "P044": {
+  "history": [],
+  "job_id": "4b489be0-6077-4d62-be2b-90b8cb0e6fb1",
+  "status": "done"
+ },
+ "P045": {
+  "history": [],
+  "job_id": "c744025b-8d41-45ac-9a82-039443f183dc",
+  "status": "done"
+ },
+ "P046": {
+  "history": [],
+  "job_id": "db583974-5a53-4ea2-9744-7c41553a41be",
+  "status": "done"
+ },
+ "P047": {
+  "history": [],
+  "job_id": "d33b25c2-3be2-4cc3-8041-4190bf4623e6",
+  "status": "done"
+ },
+ "P048": {
+  "history": [],
+  "job_id": "1a1bb6aa-4dc9-4cb5-9b44-b4234a886b22",
+  "status": "done"
+ },
+ "P049": {
+  "history": [],
+  "job_id": "6af2ae01-5018-4a6f-b1bb-e4f86d1f0846",
+  "status": "done"
+ },
+ "P050": {
+  "history": [],
+  "job_id": "5fac49a9-d656-455f-8f3d-4a4ca26f4399",
+  "status": "done"
+ },
+ "P051": {
+  "history": [],
+  "job_id": "23c932e5-5287-4a5c-a7c2-7e3e835b7df3",
+  "status": "done"
+ },
+ "P052": {
+  "history": [],
+  "job_id": "c4df56f0-9da2-45fb-b00e-ca46efddd12d",
+  "status": "done"
+ },
+ "P053": {
+  "history": [],
+  "job_id": "3ed7d4ba-cda5-4534-ba4d-866eef518481",
+  "status": "done"
+ },
+ "P054": {
+  "history": [],
+  "job_id": "055896ac-d47b-4c84-9449-3f932f5f8878",
+  "status": "done"
+ },
+ "P055": {
+  "history": [],
+  "job_id": "53d32369-0494-4fa4-bcce-ea94da1a940b",
+  "status": "done"
+ },
+ "P056": {
+  "history": [],
+  "job_id": "9db2e254-04b3-46c7-a4f8-611f9d61337c",
+  "status": "done"
+ },
+ "P057": {
+  "history": [],
+  "job_id": "73357642-e2f4-49ab-8b1b-8ae997eb228e",
+  "status": "done"
+ },
+ "P058": {
+  "history": [],
+  "job_id": "645d90d9-fc46-4b9f-a063-707f76466c00",
+  "status": "done"
+ },
+ "P059": {
+  "history": [],
+  "job_id": "4cfc7d58-e559-414b-a233-a9f2f25254cd",
+  "status": "done"
+ },
+ "P060": {
+  "history": [],
+  "job_id": "41df1f00-6ff5-4840-8bed-f1969add1088",
+  "status": "done"
+ },
+ "P061": {
+  "history": [],
+  "job_id": "eced8398-0bfb-4475-b35a-eb45b2367488",
+  "status": "done"
+ },
+ "P062": {
+  "history": [],
+  "job_id": "ce8ffe2d-2d46-457e-8c7f-6bf9c0af9973",
+  "status": "done"
+ },
+ "P063": {
+  "history": [],
+  "job_id": "0737a001-d76e-44ad-9eea-163458724f1c",
+  "status": "done"
+ },
+ "P064": {
+  "history": [],
+  "job_id": "bac5db84-c903-4adb-a37c-83bb0473c43c",
+  "status": "done"
+ },
+ "P065": {
+  "history": [],
+  "job_id": "689b022d-71b3-48d9-8e75-4697e964d6fa",
+  "status": "done"
+ },
+ "P066": {
+  "history": [],
+  "job_id": "2cfc102f-ab38-4073-8baf-c3be741589bc",
+  "status": "done"
+ },
+ "P067": {
+  "history": [],
+  "job_id": "b52d2738-3f18-4012-a453-152b0688462c",
+  "status": "done"
+ },
+ "P068": {
+  "history": [],
+  "job_id": "7bcec7fa-dffd-46ef-8667-80ab546f205e",
+  "status": "done"
+ },
+ "P069": {
+  "history": [],
+  "job_id": "c28e4065-eca2-4615-aab4-b795d3ca12af",
+  "status": "done"
+ },
+ "P070": {
+  "history": [],
+  "job_id": "f88e2bc5-8481-4c99-89f0-f38dd1af1666",
+  "status": "done"
+ },
+ "P071": {
+  "history": [],
+  "job_id": "7686bfa8-d35f-4610-82bb-128f37ae4689",
+  "status": "done"
+ },
+ "P072": {
+  "history": [],
+  "job_id": "4fe8834a-4691-4c43-abdf-2eeef105d32e",
+  "status": "done"
+ },
+ "P073": {
+  "history": [],
+  "job_id": "f58ab7f9-374f-4551-8f81-47967d229776",
+  "status": "done"
+ },
+ "P074": {
+  "history": [],
+  "job_id": "5594d060-4d4e-4e20-bae9-d764274b9386",
+  "status": "done"
+ },
+ "P075": {
+  "history": [],
+  "job_id": "65b8af8c-0c68-4ebc-8900-0d1b48c5f5ff",
+  "status": "done"
+ },
+ "P076": {
+  "history": [],
+  "job_id": "f79f8f15-1fba-4826-9db5-dd757c91ec4b",
+  "status": "done"
+ },
+ "P077": {
+  "history": [],
+  "job_id": "0df9638f-b1f9-4c01-85b2-ddd335d1544d",
+  "status": "done"
+ },
+ "P078": {
+  "history": [],
+  "job_id": "4cd05584-0264-453c-b6b6-4138c1497641",
+  "status": "done"
+ },
+ "P079": {
+  "history": [],
+  "job_id": "eeda6fa4-2156-4e4a-9774-2cd43850ab95",
+  "status": "done"
+ },
+ "P080": {
+  "history": [],
+  "job_id": "f21fd379-f5c2-46d9-9a5e-8d34ad92c286",
+  "status": "done"
+ },
+ "P081": {
+  "history": [],
+  "job_id": "c1c6a15e-c859-4c80-822b-2607f510ddf9",
+  "status": "done"
+ },
+ "P082": {
+  "history": [],
+  "job_id": "afdab12d-649c-498e-8e1f-c94ba8a975b1",
+  "status": "done"
+ },
+ "P083": {
+  "history": [],
+  "job_id": "856ff2ff-e7ff-434a-be87-a8c7a1f791ca",
+  "status": "done"
+ },
+ "P084": {
+  "history": [],
+  "job_id": "5d894548-e115-4cb6-82fd-a7ff1b7bcfc0",
+  "status": "done"
+ },
+ "P085": {
+  "history": [],
+  "job_id": "cb76beac-3c32-4e77-8327-78d77acf92fe",
+  "status": "done"
+ },
+ "P086": {
+  "history": [],
+  "job_id": "30ec32a8-6b5b-41e2-ac20-e2a034502d26",
+  "status": "done"
+ },
+ "P087": {
+  "history": [],
+  "job_id": "b374c1aa-37d0-498c-bf84-487f2c739f89",
+  "status": "done"
+ },
+ "P088": {
+  "history": [],
+  "job_id": "9d282ca5-1172-4e80-8f8c-16f8a90fb454",
+  "status": "done"
+ },
+ "P089": {
+  "history": [],
+  "job_id": "5d269378-ad14-4f0a-ae36-93c4bd3b14ff",
+  "status": "done"
+ },
+ "P090": {
+  "history": [],
+  "job_id": "89f74df4-b839-4237-b3d6-e2769ea162ff",
+  "status": "done"
+ },
+ "P091": {
+  "history": [],
+  "job_id": "9f1e2359-da3b-42b1-bb82-758a7c38acc5",
+  "status": "done"
+ },
+ "P092": {
+  "history": [],
+  "job_id": "95555ffc-1d46-4b64-be8e-324c51a07fa1",
+  "status": "done"
+ },
+ "P093": {
+  "history": [],
+  "job_id": "70c5e9d7-2a9d-4c6a-98d7-fba13fd80c88",
+  "status": "done"
+ },
+ "P094": {
+  "history": [],
+  "job_id": "55f92f35-f626-46af-a2f6-05ed20bcd30c",
+  "status": "done"
+ },
+ "P095": {
+  "history": [],
+  "job_id": "3bd08f87-ec6f-4357-854a-2a1dee1e3bcc",
+  "status": "done"
+ },
+ "P096": {
+  "history": [],
+  "job_id": "613b6b1c-bf15-4956-9729-d2b14cff4de7",
+  "status": "done"
+ },
+ "P097": {
+  "history": [],
+  "job_id": "a1d89637-84b0-49f9-a8ca-cf1aae9ada15",
+  "status": "done"
+ },
+ "P098": {
+  "history": [],
+  "job_id": "25b8ad59-8edd-419b-b54a-038dd6341fea",
+  "status": "done"
+ },
+ "P099": {
+  "history": [],
+  "job_id": "7e20a4d8-ce29-4e13-be61-107649b46c27",
+  "status": "done"
+ },
+ "P100": {
+  "history": [],
+  "job_id": "b571667f-584b-44c9-ae2c-2720ffe29f9d",
+  "status": "done"
+ },
+ "P101": {
+  "history": [],
+  "job_id": "7d9d82f5-ad68-4085-a117-7355275130df",
+  "status": "done"
+ },
+ "P102": {
+  "history": [],
+  "job_id": "3467184b-66b1-4fb7-b44c-bba749788105",
+  "status": "done"
+ },
+ "P103": {
+  "history": [],
+  "job_id": "2d8d9a30-97dc-4d78-9780-316f6be00978",
+  "status": "done"
+ },
+ "P104": {
+  "history": [],
+  "job_id": "ac83921e-b1b0-4a8b-a438-487379adf3c5",
+  "status": "done"
+ },
+ "P105": {
+  "history": [],
+  "job_id": "97f42b55-1dfc-4501-8da0-77402c75a855",
+  "status": "done"
+ },
+ "P106": {
+  "history": [],
+  "job_id": "b01f3967-18b1-430b-8a76-ba7cd26022f0",
+  "status": "done"
+ },
+ "P107": {
+  "history": [],
+  "job_id": "16f52cae-3176-4483-9178-75928a175315",
+  "status": "done"
+ },
+ "P108": {
+  "history": [],
+  "job_id": "a87897cc-0f7f-477c-b9fb-d2e72680f193",
+  "status": "done"
+ },
+ "P109": {
+  "history": [],
+  "job_id": "5e1e5cfc-9134-4bd2-8dac-fb7fac5f7c8c",
+  "status": "done"
+ },
+ "P110": {
+  "history": [],
+  "job_id": "38a08352-e340-498d-85dd-3969fbcdfb41",
+  "status": "done"
+ },
+ "P111": {
+  "history": [],
+  "job_id": "d2faf63d-b3fd-4c0a-ba38-eff08f326787",
+  "status": "done"
+ },
+ "P112": {
+  "history": [
+   "811a4532-443a-49ec-b6b7-7ff2a969ea7a"
+  ],
+  "job_id": "a9acd248-db28-4053-bdb1-a7d588a85a19",
+  "status": "done",
+  "note": "first job failed (generic error); retry with same prompt succeeded"
+ },
+ "P113": {
+  "history": [],
+  "job_id": "b5714a54-907d-4a9c-8934-68ed65df0c33",
+  "status": "done"
+ },
+ "P114": {
+  "history": [],
+  "job_id": "d20d0dee-4cb4-4fab-ab00-19a4a7de4db5",
+  "status": "done"
+ },
+ "P115": {
+  "history": [],
+  "job_id": "52a9e8e7-768c-4b59-a75b-b70b33d4bab8",
+  "status": "done"
+ },
+ "P116": {
+  "history": [],
+  "job_id": "64c72277-01e5-4880-b934-09c74aebd416",
+  "status": "done"
+ },
+ "P117": {
+  "history": [],
+  "job_id": "d3568c8c-d50b-4aa4-b4c1-a3d743ed669a",
+  "status": "done"
+ },
+ "P118": {
+  "history": [],
+  "job_id": "d161428a-2fd6-4444-953b-0eb7c77727d5",
+  "status": "done"
+ },
+ "P119": {
+  "history": [],
+  "job_id": "29b1d600-8140-4ddf-99a5-f5329ff7fa33",
+  "status": "done"
+ },
+ "P120": {
+  "history": [],
+  "job_id": "bf399876-cf48-4e61-8f46-be847d58f96a",
+  "status": "done"
+ },
+ "P121": {
+  "history": [],
+  "job_id": "c1d3426c-190f-4871-a551-30bee62cf348",
+  "status": "done"
+ },
+ "P122": {
+  "history": [],
+  "job_id": "1f12ed02-e843-456b-86de-48b2ec647cae",
+  "status": "done"
+ },
+ "P123": {
+  "history": [],
+  "job_id": "ccc8aee5-20a4-41ba-b932-6b8ffffe94e3",
+  "status": "done"
+ },
+ "P124": {
+  "history": [],
+  "job_id": "9fc32f97-cbb9-453a-9099-615624072004",
+  "status": "done"
+ },
+ "P125": {
+  "history": [],
+  "job_id": "7e149d27-30e7-4046-b79d-23d9ea20f99d",
+  "status": "done"
+ },
+ "P126": {
+  "history": [],
+  "job_id": "53196cd4-5569-431d-8422-018f705a35ff",
+  "status": "done"
+ },
+ "P127": {
+  "history": [],
+  "job_id": "b3a20204-7587-4389-9766-516b7fc66db9",
+  "status": "done"
+ },
+ "P128": {
+  "history": [],
+  "job_id": "693cf059-84b6-4628-a44a-d2de780c1c88",
+  "status": "done"
+ },
+ "P129": {
+  "history": [],
+  "job_id": "76080d8c-8e8f-4f20-9fb1-b57e3f3e658e",
+  "status": "done"
+ },
+ "P130": {
+  "history": [],
+  "job_id": "d5447ee6-d89d-46df-bb5f-1718607ab109",
+  "status": "done"
+ },
+ "P131": {
+  "history": [],
+  "job_id": "f9099898-51a7-4cc5-96fe-568de903fcd4",
+  "status": "done"
+ },
+ "P132": {
+  "history": [],
+  "job_id": "2848ff3c-23ae-4e56-a694-c727b1bc83d8",
+  "status": "done"
+ },
+ "P133": {
+  "history": [],
+  "job_id": "f012d523-f6b7-4126-ad5c-6f2bdf571473",
+  "status": "done"
+ },
+ "P134": {
+  "history": [],
+  "job_id": "80102596-6ddf-4d84-9f59-5602f0cbec40",
+  "status": "done"
+ },
+ "P135": {
+  "history": [],
+  "job_id": "e58ce998-d7e3-49e8-85cc-cbb76cd4580c",
+  "status": "done"
+ },
+ "P136": {
+  "history": [],
+  "job_id": "3080a0ed-06ba-4e44-b690-6b65e6686516",
+  "status": "done"
+ },
+ "P137": {
+  "history": [],
+  "job_id": "e1bd2c42-ce06-4fe4-870d-da43cac8ceec",
+  "status": "done"
+ },
+ "P138": {
+  "history": [],
+  "job_id": "0601b36d-2c57-4edc-845f-ca6f99e7c622",
+  "status": "done"
+ },
+ "P139": {
+  "history": [],
+  "job_id": "1335af6d-43e6-4520-914c-6124bda0b8ba",
+  "status": "done"
+ },
+ "P140": {
+  "history": [],
+  "job_id": "2d6441f9-9d66-4249-bb31-f083e6a8e4c7",
+  "status": "done"
+ },
+ "P141": {
+  "history": [],
+  "job_id": "3450ce26-0b65-4260-89c8-8c89e4105de2",
+  "status": "done"
+ },
+ "P142": {
+  "history": [],
+  "job_id": "129132f9-f340-465b-88ec-4cce3a6ac799",
+  "status": "done"
+ },
+ "P143": {
+  "history": [],
+  "job_id": "81812a68-f411-453c-a661-3ec268502414",
+  "status": "done"
+ },
+ "P144": {
+  "history": [],
+  "job_id": "3652a250-6244-449a-8f89-96111609eb02",
+  "status": "done"
+ },
+ "P145": {
+  "history": [],
+  "job_id": "4392c85f-ffaa-4c1b-8bf0-b319d47f5388",
+  "status": "done"
+ },
+ "P146": {
+  "history": [],
+  "job_id": "9e37eb6f-2120-4e31-9d62-4bfc9776ce09",
+  "status": "done"
+ },
+ "P147": {
+  "history": [],
+  "job_id": "077ea856-dbe0-4327-b6bd-43bef014b119",
+  "status": "done"
+ },
+ "P148": {
+  "history": [],
+  "job_id": "926ac08a-1209-49a8-86e3-c8179b3cc738",
+  "status": "done"
+ },
+ "P149": {
+  "history": [],
+  "job_id": "c86cae20-d797-499d-adfd-73898f9728fc",
+  "status": "done"
+ },
+ "P150": {
+  "history": [],
+  "job_id": "03408e63-70ac-4d37-8658-c7edafc29bea",
+  "status": "done"
+ },
+ "P151": {
+  "history": [],
+  "job_id": "abc47c7a-6ffb-49cf-a49b-cc9162e2638f",
+  "status": "done"
+ },
+ "P152": {
+  "history": [],
+  "job_id": "01627aa2-b889-4c8b-9b14-e8ab02c3b613",
+  "status": "done"
+ },
+ "P153": {
+  "history": [],
+  "job_id": "24609bd4-ef58-4701-a49f-b3337950afed",
+  "status": "done"
+ },
+ "P154": {
+  "history": [],
+  "job_id": "d5440c91-8f6c-49f2-824e-deb9cb914637",
+  "status": "done"
+ },
+ "P155": {
+  "history": [],
+  "job_id": "df531db0-d632-4ff2-993c-6ab326f5e218",
+  "status": "done"
+ },
+ "P156": {
+  "history": [],
+  "job_id": "7e9dbe19-0c3f-4615-a452-b8b38c8df1ab",
+  "status": "done"
+ },
+ "P157": {
+  "history": [],
+  "job_id": "7f2cd44c-fe3c-47f1-9e68-6cf257fafe46",
+  "status": "done"
+ },
+ "P158": {
+  "history": [],
+  "job_id": "5997fdbd-b612-4e18-9f3a-f0050a6ed814",
+  "status": "done"
+ },
+ "P159": {
+  "history": [],
+  "job_id": "2b03cb32-f55e-4f30-8f83-efff96023fe2",
+  "status": "done"
+ },
+ "P160": {
+  "history": [],
+  "job_id": "adc0c4f8-b17d-4775-b562-d7bf3772708b",
+  "status": "done"
+ },
+ "P161": {
+  "history": [],
+  "job_id": "087aabf9-f8e0-476a-861f-c6f7f1cc8cb0",
+  "status": "done"
+ },
+ "P162": {
+  "history": [],
+  "job_id": "ece91ed0-6a29-44fd-ae6b-ccc2710a50fe",
+  "status": "done"
+ },
+ "P163": {
+  "history": [],
+  "job_id": "12d1a285-6ebf-47b4-9ae3-085963c05515",
+  "status": "done"
+ },
+ "P164": {
+  "history": [],
+  "job_id": "18ae2f6f-afd2-4ece-8c1a-819b834cd0bd",
+  "status": "done"
+ },
+ "P165": {
+  "history": [],
+  "job_id": "b934e1fb-ef56-467c-9859-987df91af62e",
+  "status": "done"
+ },
+ "P166": {
+  "history": [],
+  "job_id": "ce065476-83c5-44b5-92bc-1dc827d13aa5",
+  "status": "done"
+ },
+ "P167": {
+  "history": [],
+  "job_id": "a5a89ccc-49a1-46cf-aa61-fd79746ab012",
+  "status": "done"
+ },
+ "P168": {
+  "history": [],
+  "job_id": "c4bef4ab-9cc2-40b2-ab8b-92cc6ce766ae",
+  "status": "done"
+ },
+ "P169": {
+  "history": [],
+  "job_id": "a1411bac-3893-43d5-8625-bc16af80c58a",
+  "status": "done"
+ },
+ "P170": {
+  "history": [],
+  "job_id": "d92d7372-ef90-45f2-a6c8-1894dabac53d",
+  "status": "done"
+ },
+ "P171": {
+  "history": [],
+  "job_id": "344317c1-6ab9-4194-be4a-81bd61b9c57d",
+  "status": "done"
+ },
+ "P172": {
+  "history": [],
+  "job_id": "5e21238f-442d-4a4b-bfa5-37cd90d78bbd",
+  "status": "done"
+ },
+ "P173": {
+  "history": [],
+  "job_id": "76890b28-5df6-455f-9c27-d76cf0dceb68",
+  "status": "done"
+ },
+ "P174": {
+  "history": [],
+  "job_id": "ba5620ef-f28d-4ed4-960f-b1f555153b91",
+  "status": "done"
+ },
+ "P175": {
+  "history": [
+   "0341ef70-cab8-4d28-9ca2-5728b12b666d"
+  ],
+  "job_id": "dfa4f869-f44d-4b47-8be6-167a2975ab6f",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P176": {
+  "history": [],
+  "job_id": "7d85cb88-4ac6-4dc5-b92d-e7ef59fe9617",
+  "status": "done"
+ },
+ "P177": {
+  "history": [],
+  "job_id": "558547d6-25d7-4a67-8635-9b90cd906385",
+  "status": "done"
+ },
+ "P178": {
+  "history": [],
+  "job_id": "66b48cb1-5405-4d76-bb83-2d0a6cf0af22",
+  "status": "done"
+ },
+ "P179": {
+  "history": [],
+  "job_id": "38fb8558-4011-43fd-8286-00a88716793c",
+  "status": "done"
+ },
+ "P180": {
+  "history": [],
+  "job_id": "bbba63d8-4b90-47da-b4e9-9e3a30d7189c",
+  "status": "done"
+ },
+ "P181": {
+  "history": [],
+  "job_id": "bc6ff7b2-f001-4192-b579-afeb7499e115",
+  "status": "done"
+ },
+ "P182": {
+  "history": [],
+  "job_id": "0906f7ac-b636-45ef-9850-8aefd4f15bc7",
+  "status": "done"
+ },
+ "P183": {
+  "history": [],
+  "job_id": "0fc81ffd-2dc7-412b-b1c3-d12feb8352dd",
+  "status": "done"
+ },
+ "P184": {
+  "history": [],
+  "job_id": "ea472542-784a-45b7-9647-7fc1a5197a34",
+  "status": "done"
+ },
+ "P185": {
+  "history": [],
+  "job_id": "079815fe-0e6b-4e88-b997-9650bc45bc6d",
+  "status": "done"
+ },
+ "P186": {
+  "history": [],
+  "job_id": "3df999e1-b8cc-41e0-96d1-43c5536fdf6a",
+  "status": "done"
+ },
+ "P187": {
+  "history": [],
+  "job_id": "6e3d7fa2-914f-4910-a68c-0cdd209f3588",
+  "status": "done"
+ },
+ "P188": {
+  "history": [],
+  "job_id": "4c7e32ba-29c2-4902-aecf-bb0e958be43e",
+  "status": "done"
+ },
+ "P189": {
+  "history": [],
+  "job_id": "791afd7f-12a3-413a-a655-2e98c25995ab",
+  "status": "done"
+ },
+ "P190": {
+  "history": [],
+  "job_id": "722f6a86-9cce-47c1-a434-10e7c91a0fb3",
+  "status": "done"
+ },
+ "P191": {
+  "history": [],
+  "job_id": "38d64f1f-e325-44d6-ac86-b3018423bd05",
+  "status": "done"
+ },
+ "P192": {
+  "history": [],
+  "job_id": "563749d7-a252-4ccb-8c55-821cc9e8d520",
+  "status": "done"
+ },
+ "P193": {
+  "history": [],
+  "job_id": "883e1604-f197-402f-8899-c9487bd89849",
+  "status": "done"
+ },
+ "P194": {
+  "history": [],
+  "job_id": "f12c1548-d576-439b-904b-b840b2fc2686",
+  "status": "done"
+ },
+ "P195": {
+  "history": [],
+  "job_id": "7be304dc-5528-466a-86e0-23794d2a71c9",
+  "status": "done"
+ },
+ "P196": {
+  "history": [],
+  "job_id": "fa5ab87a-ed95-4c90-bdeb-fd2a7e06839b",
+  "status": "done"
+ },
+ "P197": {
+  "history": [],
+  "job_id": "7c26f33e-973d-422a-a371-3223d953c39b",
+  "status": "done"
+ },
+ "P198": {
+  "history": [],
+  "job_id": "667bef44-e0d5-47f1-ae42-9c377a4a1b39",
+  "status": "done"
+ },
+ "P199": {
+  "history": [],
+  "job_id": "fddc8af2-f71b-4473-b72e-113d907b192e",
+  "status": "done"
+ },
+ "P200": {
+  "history": [],
+  "job_id": "ef6ceafc-e899-4b24-ac7d-d8878a2f8219",
+  "status": "done"
+ },
+ "P201": {
+  "history": [],
+  "job_id": "96f86e12-4a62-4a8f-b6b7-f687505c0e31",
+  "status": "done"
+ },
+ "P202": {
+  "history": [],
+  "job_id": "12b018f1-9caf-4ac7-b3ac-8247a19f7185",
+  "status": "done"
+ },
+ "P203": {
+  "history": [],
+  "job_id": "4aca7b2f-8793-4ccb-8909-4e6bfa16cb87",
+  "status": "done"
+ },
+ "P204": {
+  "history": [],
+  "job_id": "3f3d15da-5101-42dc-ba5e-e969ac140ab9",
+  "status": "done"
+ },
+ "P205": {
+  "history": [],
+  "job_id": "bb2872dc-3b38-4878-ba4d-acb8befb677f",
+  "status": "done"
+ },
+ "P206": {
+  "history": [],
+  "job_id": "25f8ec29-aff0-4d0a-bfca-1e2f699bc137",
+  "status": "done"
+ },
+ "P207": {
+  "history": [],
+  "job_id": "2bd279bb-574a-47f4-b8cc-599edaf071c1",
+  "status": "done"
+ },
+ "P208": {
+  "history": [],
+  "job_id": "a66ce9aa-6925-4ce3-9ad5-99d38a97a723",
+  "status": "done"
+ },
+ "P209": {
+  "history": [],
+  "job_id": "75ecaddc-ba21-41a9-b16e-21785cea91c6",
+  "status": "done"
+ },
+ "P210": {
+  "history": [],
+  "job_id": "83709bc9-1daa-4a16-8a80-0e63a50eabd0",
+  "status": "done"
+ },
+ "P211": {
+  "history": [],
+  "job_id": "be1a24a7-f08e-4854-9f1a-0558186e3ddc",
+  "status": "done"
+ },
+ "P212": {
+  "history": [],
+  "job_id": "83da6b74-7216-4e8c-94c3-22e1298a37cf",
+  "status": "done"
+ },
+ "P213": {
+  "history": [],
+  "job_id": "9fa26869-ee3b-4649-afef-194ae0ef6ef5",
+  "status": "done"
+ },
+ "P214": {
+  "history": [],
+  "job_id": "97644448-d225-43f0-9bba-6ebe8a138ecd",
+  "status": "done"
+ },
+ "P215": {
+  "history": [],
+  "job_id": "ce66148f-d472-43f6-bf0c-7185db836684",
+  "status": "done"
+ },
+ "P216": {
+  "history": [],
+  "job_id": "be8cca74-db7f-40c9-bab0-6040dfbaab68",
+  "status": "done"
+ },
+ "P217": {
+  "history": [],
+  "job_id": "5a0d3525-29d2-4ca5-b125-70d0bc0d7efe",
+  "status": "done"
+ },
+ "P218": {
+  "history": [],
+  "job_id": "56a8a824-4acb-4bdd-81d2-bc826f10ef30",
+  "status": "done"
+ },
+ "P219": {
+  "history": [],
+  "job_id": "6b38fa81-a196-4cf4-b4f7-d47371389912",
+  "status": "done"
+ },
+ "P220": {
+  "history": [],
+  "job_id": "ec53fd0b-2c24-496d-b3e6-a5688e2e045e",
+  "status": "done"
+ },
+ "P221": {
+  "history": [],
+  "job_id": "2eae38ae-a06c-47b8-bffc-2e53886c79bb",
+  "status": "done"
+ },
+ "P222": {
+  "history": [],
+  "job_id": "55235f95-d6b5-489f-8fde-0f8f7a527306",
+  "status": "done"
+ },
+ "P223": {
+  "history": [],
+  "job_id": "8870d730-4904-4567-8d45-162cde2edc74",
+  "status": "done"
+ },
+ "P224": {
+  "history": [],
+  "job_id": "3d9d262a-6406-4eb1-b182-d5e633667c4c",
+  "status": "done"
+ },
+ "P225": {
+  "history": [],
+  "job_id": "03ac6462-a038-4b8a-849f-0cecf2feab16",
+  "status": "done"
+ },
+ "P226": {
+  "history": [],
+  "job_id": "152f7942-5d17-4e42-bbdd-2b2b2a7b9f94",
+  "status": "done"
+ },
+ "P227": {
+  "history": [
+   "558a2a31-f29f-4ccf-98d1-dc8507cc4d5f"
+  ],
+  "job_id": "e24c8303-fb74-4412-a8df-5294c2ef9e6a",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P228": {
+  "history": [],
+  "job_id": "1ef5cfc3-5a38-42ba-8d6b-7da1cec9f6e3",
+  "status": "done"
+ },
+ "P229": {
+  "history": [],
+  "job_id": "ced5ecfd-de6f-401f-b78c-5dbad9fda9bb",
+  "status": "done"
+ },
+ "P230": {
+  "history": [],
+  "job_id": "f0fae504-8aa6-4545-8d6c-cca4ec34895f",
+  "status": "done"
+ },
+ "P231": {
+  "history": [],
+  "job_id": "0d80d388-dd15-4829-978c-b4072acba1f7",
+  "status": "done"
+ },
+ "P232": {
+  "history": [],
+  "job_id": "c74d4692-06f9-4a7b-922c-c35891401afa",
+  "status": "done"
+ },
+ "P233": {
+  "history": [],
+  "job_id": "0c6ad31d-8872-465f-a6a2-d5eebbe0f2d2",
+  "status": "done"
+ },
+ "P234": {
+  "history": [],
+  "job_id": "3c01f21f-17b8-4cd4-8732-83a1acf2c4b4",
+  "status": "done"
+ },
+ "P235": {
+  "history": [],
+  "job_id": "332e7237-7f95-4005-b13b-77ae5cabea70",
+  "status": "done"
+ },
+ "P236": {
+  "history": [],
+  "job_id": "b79505be-d456-4372-9081-2d7dfff6156e",
+  "status": "done"
+ },
+ "P237": {
+  "history": [],
+  "job_id": "425cc890-624e-4f8a-8ba9-d55ea53979a8",
+  "status": "done"
+ },
+ "P238": {
+  "history": [],
+  "job_id": "59b158c9-c8a5-4a88-a643-c1f46844e6a6",
+  "status": "done"
+ },
+ "P239": {
+  "history": [],
+  "job_id": "11ce292d-110e-4e1a-ab82-a909c753c2af",
+  "status": "done"
+ },
+ "P240": {
+  "history": [],
+  "job_id": "d9957cf8-41c3-4a95-8f0a-930ecffa2cfa",
+  "status": "done"
+ },
+ "P241": {
+  "history": [],
+  "job_id": "d546ae95-964e-4002-819f-e07511066062",
+  "status": "done"
+ },
+ "P242": {
+  "history": [],
+  "job_id": "8d7850b3-fc38-43e7-8fd0-bb3452a13572",
+  "status": "done"
+ },
+ "P243": {
+  "history": [],
+  "job_id": "c238cbfb-bdf4-4ca8-b215-0c1b93f00606",
+  "status": "done"
+ },
+ "P244": {
+  "history": [],
+  "job_id": "41f6477a-4f1f-4f9c-b4fc-bbf19a0658b3",
+  "status": "done"
+ },
+ "P245": {
+  "history": [],
+  "job_id": "dd9ec379-ba3a-4f9b-9321-7fdf3a6a7a8b",
+  "status": "done"
+ },
+ "P246": {
+  "history": [],
+  "job_id": "4bffd2dd-02cc-4e93-a6b9-37739fa3c824",
+  "status": "done"
+ },
+ "P247": {
+  "history": [],
+  "job_id": "4634349d-752c-4724-b834-1965f0f4002c",
+  "status": "done"
+ },
+ "P248": {
+  "history": [],
+  "job_id": "c397ae06-9a07-45a7-88b7-cd4592fb1e7d",
+  "status": "done"
+ },
+ "P249": {
+  "history": [
+   "fc6dab52-e4fa-4182-b3f1-2d4e68693296"
+  ],
+  "job_id": "de9f2883-c1fa-45c8-ae09-4b8c9b0f15e4",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P250": {
+  "history": [],
+  "job_id": "aee54ad4-ceff-428a-a623-46a7c6a9d50d",
+  "status": "done"
+ },
+ "P251": {
+  "history": [],
+  "job_id": "b3829dc5-4d5e-4ba7-9914-a5b130cd8b3f",
+  "status": "done"
+ },
+ "P252": {
+  "history": [],
+  "job_id": "50bdb69a-491a-4485-9f64-67fe161850de",
+  "status": "done"
+ },
+ "P253": {
+  "history": [],
+  "job_id": "39697113-7a79-406e-8e0a-8ce5838440c9",
+  "status": "done"
+ },
+ "P254": {
+  "history": [],
+  "job_id": "a269af86-b712-44ca-945c-d40a1ac336cb",
+  "status": "done"
+ },
+ "P255": {
+  "history": [],
+  "job_id": "8815d79d-3b2d-4683-9538-3e8132b1f2a9",
+  "status": "done"
+ },
+ "P256": {
+  "history": [],
+  "job_id": "fe912e23-4640-4f39-8a6f-8fc29df4e045",
+  "status": "done"
+ },
+ "P257": {
+  "history": [],
+  "job_id": "6d6c7cda-b95c-4e7b-9aa1-2031ad0f0920",
+  "status": "done"
+ },
+ "P258": {
+  "history": [
+   "1c29e17f-aaad-490f-acf0-be099b9a53fa"
+  ],
+  "job_id": "c8106741-7949-4f46-a059-d8e699a49819",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P259": {
+  "history": [],
+  "job_id": "b8a81d51-2ad3-48e4-ae87-097e6043866c",
+  "status": "done"
+ },
+ "P260": {
+  "history": [],
+  "job_id": "84b74a61-d7be-4845-9ec9-6e33ce99cc32",
+  "status": "done"
+ },
+ "P261": {
+  "history": [],
+  "job_id": "37c0dd02-ed7f-41ea-b4dc-3c710080f1bd",
+  "status": "done"
+ },
+ "P262": {
+  "history": [],
+  "job_id": "207fe954-3f0c-4de8-942c-635fb7b331bc",
+  "status": "done"
+ },
+ "P263": {
+  "history": [],
+  "job_id": "5a07f747-65c9-46c8-abf6-5a83ff363e40",
+  "status": "done"
+ },
+ "P264": {
+  "history": [],
+  "job_id": "066ab7da-d99f-4809-9239-f92433f1964c",
+  "status": "done"
+ },
+ "P265": {
+  "history": [],
+  "job_id": "dd12cb00-936e-46a7-83b4-be0129a1dfb8",
+  "status": "done"
+ },
+ "P266": {
+  "history": [],
+  "job_id": "eb3002ca-8946-434f-9c84-bca7a398868d",
+  "status": "done"
+ },
+ "P267": {
+  "history": [],
+  "job_id": "df2bed92-d423-4b39-abef-d3ac9b91e0a8",
+  "status": "done"
+ },
+ "P268": {
+  "history": [],
+  "job_id": "bc4d28d4-e45c-4741-b0bd-ed40fba947cd",
+  "status": "done"
+ },
+ "P269": {
+  "history": [],
+  "job_id": "4561847b-d239-4595-86b6-8c4af78840af",
+  "status": "done"
+ },
+ "P270": {
+  "history": [],
+  "job_id": "871dc27a-7614-478d-9000-f519be800891",
+  "status": "done"
+ },
+ "P271": {
+  "history": [],
+  "job_id": "4f3582c8-35c8-4bae-8f8c-bc7c7fb271eb",
+  "status": "done"
+ },
+ "P272": {
+  "history": [
+   "40ace78c-697a-4d81-9fe3-af867965d0e8"
+  ],
+  "job_id": "bfe35094-6606-4280-9d72-cb745c435dd5",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P273": {
+  "history": [],
+  "job_id": "d0e42209-c125-4c57-91be-34e68c93a84e",
+  "status": "done"
+ },
+ "P274": {
+  "history": [],
+  "job_id": "796314b4-0e7e-49c8-b93c-23d0389ce369",
+  "status": "done"
+ },
+ "P275": {
+  "history": [],
+  "job_id": "f13fb076-ea45-4ed2-ad19-0658539d32b6",
+  "status": "done"
+ },
+ "P276": {
+  "history": [],
+  "job_id": "8569a86d-ed2f-4b53-b53f-8e85d6487d3f",
+  "status": "done"
+ },
+ "P277": {
+  "history": [],
+  "job_id": "2ca4ed67-7d74-4f63-94be-abb7f326a259",
+  "status": "done"
+ },
+ "P278": {
+  "history": [],
+  "job_id": "2d144d9e-5d45-46b2-9161-c27b69a770ad",
+  "status": "done"
+ },
+ "P279": {
+  "history": [],
+  "job_id": "d91192ca-9f50-4e94-938f-553ef35cb2ab",
+  "status": "done"
+ },
+ "P280": {
+  "history": [],
+  "job_id": "15333555-aeec-4090-8ce3-b0bba9b03c1a",
+  "status": "done"
+ },
+ "P281": {
+  "history": [],
+  "job_id": "42da6e25-b53e-45b2-b33e-d95f1eb55eac",
+  "status": "done"
+ },
+ "P282": {
+  "history": [],
+  "job_id": "036e8b9b-f2ee-422b-a9aa-d63c31769149",
+  "status": "done"
+ },
+ "P283": {
+  "history": [],
+  "job_id": "03ca73b9-68bf-492c-a374-f8a0312beb63",
+  "status": "done"
+ },
+ "P284": {
+  "history": [],
+  "job_id": "f6459bd2-a920-4eb7-995c-08a07d98b7b1",
+  "status": "done"
+ },
+ "P285": {
+  "history": [],
+  "job_id": "f67b8c4b-d0a7-4d63-b42f-6cffbce1c6c6",
+  "status": "done"
+ },
+ "P286": {
+  "history": [],
+  "job_id": "05b57d79-3acd-4ff8-90a9-2ffe0633d39f",
+  "status": "done"
+ },
+ "P287": {
+  "history": [],
+  "job_id": "58ee3de2-c2f5-4dcc-a5fc-07fb4b1e5bba",
+  "status": "done"
+ },
+ "P288": {
+  "history": [],
+  "job_id": "40351f5d-c785-4221-a3fa-8d923e2a88eb",
+  "status": "done"
+ },
+ "P289": {
+  "history": [],
+  "job_id": "4830ee26-c336-466b-9707-abc3586a98cb",
+  "status": "done"
+ },
+ "P290": {
+  "history": [],
+  "job_id": "64706936-26c5-45c6-896a-11def7313059",
+  "status": "done"
+ },
+ "P291": {
+  "history": [],
+  "job_id": "a846c195-06ad-4001-9d1e-1f21b1dfe5d3",
+  "status": "done"
+ },
+ "P292": {
+  "history": [],
+  "job_id": "6303028c-bc7b-4e65-ac20-c6386dbfbc68",
+  "status": "done"
+ },
+ "P293": {
+  "history": [],
+  "job_id": "abeffa07-3eea-4e21-a6dd-27c2301a0250",
+  "status": "done"
+ },
+ "P294": {
+  "history": [
+   "15f589d8-83b4-4c6c-a053-b2fe6ed7cd3d"
+  ],
+  "job_id": "06755376-50bb-4b13-9ea2-8fafd581450d",
+  "status": "done",
+  "note": "QC regen 15f589d8-83b4-4c6c-a053-b2fe6ed7cd3d rejected; first image kept"
+ },
+ "P295": {
+  "history": [],
+  "job_id": "32ab0063-2ae8-4e88-83e2-8acb719e90bb",
+  "status": "done"
+ },
+ "P296": {
+  "history": [],
+  "job_id": "db3bb237-9a49-4b4a-9bbb-2c8c6b9ff85a",
+  "status": "done"
+ },
+ "P297": {
+  "history": [],
+  "job_id": "ce691196-9246-4b72-9ca8-2c8dfeb92f8c",
+  "status": "done"
+ },
+ "P298": {
+  "history": [
+   "ab6317ba-cf4b-4915-80cd-fbe9b9fde7b5"
+  ],
+  "job_id": "214695f6-91a2-4f76-ae92-3713647591ac",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P299": {
+  "history": [
+   "7c2b104b-e950-4d07-901f-05a3f9740e6b"
+  ],
+  "job_id": "dc291ec1-7f14-4bf8-a0fb-b2d98d537e84",
+  "status": "done",
+  "note": "QC regen 7c2b104b-e950-4d07-901f-05a3f9740e6b rejected; first image kept"
+ },
+ "P300": {
+  "history": [],
+  "job_id": "eed7c03f-fe58-4820-9097-12edd3d6baf1",
+  "status": "done"
+ },
+ "P301": {
+  "history": [],
+  "job_id": "c4636e21-28f4-4a6a-b263-9f7bec230778",
+  "status": "done"
+ },
+ "P302": {
+  "history": [],
+  "job_id": "4c78a08a-21a4-49e1-af1c-e62c74dad3f9",
+  "status": "done"
+ },
+ "P303": {
+  "history": [
+   "b733c68a-f034-446b-a8ff-d1b6b4294f95"
+  ],
+  "job_id": "6115953d-dcd2-4c69-bcb4-e6218d80294e",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P304": {
+  "history": [],
+  "job_id": "305f74ce-4996-43e7-855e-7c1503c0125b",
+  "status": "done"
+ },
+ "P305": {
+  "history": [],
+  "job_id": "06f01c73-63d1-4245-94a5-ce4488ea8c05",
+  "status": "done"
+ },
+ "P306": {
+  "history": [
+   "e609dcbc-50a8-43b8-8766-3854eb729b43"
+  ],
+  "job_id": "4089a170-86f3-46d2-885d-d6f5a741e3a3",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P307": {
+  "history": [],
+  "job_id": "72c72f6e-c340-4048-a687-3bdcf5aabe95",
+  "status": "done"
+ },
+ "P308": {
+  "history": [
+   "fe28d4e7-1a5b-4b33-8b16-91ec6e45a441"
+  ],
+  "job_id": "c83e8d70-dca5-43b1-9226-8471f1d885ef",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P309": {
+  "history": [],
+  "job_id": "5443f52a-95e8-4af1-bd58-a7f2001c9101",
+  "status": "done"
+ },
+ "P310": {
+  "history": [],
+  "job_id": "72d92677-0e57-4473-bfaa-66fd9796de42",
+  "status": "done"
+ },
+ "P311": {
+  "history": [
+   "7d9f3962-04a6-4722-878e-cc35e3523ab5"
+  ],
+  "job_id": "bc52a91b-0573-4252-915a-b2b65d9d98b3",
+  "status": "done",
+  "note": "QC regen (prompt + \", strictly pencil sketch, no writing anywhere\") kept"
+ },
+ "P312": {
+  "history": [],
+  "job_id": "151c5b8e-1ef5-4fb3-bc32-0d6805ad3fb8",
+  "status": "done"
+ },
+ "P313": {
+  "history": [],
+  "job_id": "2a464593-0e9d-48d4-856e-706c926e3f5b",
+  "status": "done"
+ },
+ "P314": {
+  "history": [],
+  "job_id": "335a67d0-25a5-4022-a56d-15c478aaac74",
+  "status": "done"
+ },
+ "P315": {
+  "history": [],
+  "job_id": "6b78077c-006f-4884-b311-b8a5c0da9c23",
+  "status": "done"
+ },
+ "P316": {
+  "history": [],
+  "job_id": "264ec0e8-b759-4aae-8520-b3f8f6438bae",
+  "status": "done"
+ },
+ "P317": {
+  "history": [],
+  "job_id": "c6b41307-8e04-4c23-97df-8abfebe5988a",
+  "status": "done"
+ },
+ "P318": {
+  "history": [],
+  "job_id": "8dd2a8a7-f9e2-4d65-b350-d3ee47b9c596",
+  "status": "done"
+ },
+ "P319": {
+  "history": [],
+  "job_id": "ef708e58-7100-4d64-a89b-37102cedd2b1",
+  "status": "done"
+ },
+ "P320": {
+  "history": [],
+  "job_id": "440c654f-a09d-420c-aed9-9b03b87e8dfb",
+  "status": "done"
+ },
+ "P321": {
+  "history": [],
+  "job_id": "c55cd30d-d67e-4aad-93d6-61a10c8fb16e",
+  "status": "done"
+ },
+ "P322": {
+  "history": [],
+  "job_id": "a6f2750f-72d3-4b9b-a2cd-cbb008918303",
+  "status": "done"
+ }
+}
