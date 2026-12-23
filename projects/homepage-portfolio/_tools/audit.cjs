@@ -1,7 +1,7 @@
-// 포트폴리오 샘플 3종 자동 점검 + 스크린샷
+// 포트폴리오 샘플 4종 자동 점검 + 스크린샷
 // 사용: projects/homepage-portfolio 에서
 //   python3 -m http.server 8765 &   (정적 서버)
-//   node _tools/audit.cjs [interior|pilates|bakery ...] [--shots]
+//   node _tools/audit.cjs [interior|pilates|bakery|majeong ...] [--shots]
 // 결과: 콘솔에 사이트·크기별 표, --shots 이면 <site>/screens/ 에 JPG 저장
 const { chromium } = require('playwright');
 const path = require('path');
@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, '..');
 const args = process.argv.slice(2);
 const SHOTS = args.includes('--shots');
 const SITES = args.filter(a => !a.startsWith('--'));
-const sites = SITES.length ? SITES : ['interior', 'pilates', 'bakery'];
+const sites = SITES.length ? SITES : ['interior', 'pilates', 'bakery', 'majeong'];
 const VIEWPORTS = [[360, 640], [390, 844], [768, 1024], [1280, 800], [1920, 1080]];
 const FULL = new Set(['390x844', '1280x800']);
 

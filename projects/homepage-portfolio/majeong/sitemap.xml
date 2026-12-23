@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 공개 때 example.com을 실제 도메인으로 교체 -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/majeong/</loc></url>
+  <url><loc>https://example.com/majeong/privacy.html</loc></url>
+</urlset>

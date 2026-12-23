@@ -7,6 +7,7 @@ const FORMS = {
   interior: { form: '#quote-form', name: '#f-name', tel: '#f-tel', extra: [], agree: '#f-agree', done: '#form-done', err: '#form-error' },
   pilates: { form: '#booking-form', name: '#f-name', tel: '#f-phone', extra: [['select', '#f-time', '평일 저녁 7시']], agree: '#f-agree', done: '#form-result', err: '#e-agree' },
   bakery: { form: '#order-form', name: '#f-name', tel: '#f-phone', extra: [], agree: '#f-agree', done: '#form-done', err: '#form-error' },
+  majeong: { form: '#order-form', name: '#f-name', tel: '#f-phone', extra: [], agree: '#f-agree', done: '#form-done', err: '#form-error' },
 };
 
 (async () => {
@@ -36,7 +37,7 @@ const FORMS = {
     await p.check(f.agree);
     await p.locator(`${f.form} [type=submit]`).click();
     const doneText2 = (await p.locator(f.done).textContent()) || '';
-    ok(doneText2.includes('샘플') && await p.locator(f.done).isVisible(), `${site}: 동의 후 데모 완료 문구 "${doneText2.trim().slice(0, 28)}…"`);
+    ok(/샘플|시안/.test(doneText2) && await p.locator(f.done).isVisible(), `${site}: 동의 후 데모 완료 문구 "${doneText2.trim().slice(0, 28)}…"`);
 
     // 3) 모바일 메뉴 (있는 사이트만)
     const btn = p.locator('.menu-btn');
