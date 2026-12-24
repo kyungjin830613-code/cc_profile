@@ -17,6 +17,8 @@
 사용
   python kjb_fixed.py 배경.png 결과.jpg --top '"이제 이거 없인 못 타요!"' --l1 '테슬라 몰던 독일 유튜버' --l2 '기아차 타보더니 태세전환' \
       [--first30 첫30초_자막.txt] [--bubble '?!' 60 230] [--bubble '이게 한국차라고?!' 860 180] [--font 글꼴.ttf]
+  한국찐반응 틀(12-24 밤): --ref (아래 두 줄 각 22자까지 가로 꽉 차게, 흰 60~74px·노랑 64~80px, 띠 대신 그늘)
+      [--circle X Y 반지름] [--mark '?!!' X Y] [--shift 60]
 """
 import argparse, difflib, os, re, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -45,6 +47,11 @@ def main():
     ap.add_argument("--top", required=True); ap.add_argument("--l1", required=True); ap.add_argument("--l2", required=True)
     ap.add_argument("--first30"); ap.add_argument("--font")
     ap.add_argument("--bubble", nargs=3, action="append", default=[])
+    # (12-24 밤) 한국찐반응 틀: 아래 두 줄을 가로 꽉 차게(띠 대신 아래 그늘), 빨간 동그라미, '?!' 표시
+    ap.add_argument("--ref", action="store_true")
+    ap.add_argument("--circle", nargs=3, type=int, action="append", default=[])  # x y 반지름
+    ap.add_argument("--mark", nargs=3, action="append", default=[])  # 글자 x y (노랑 외곽선 글자)
+    ap.add_argument("--shift", type=int, default=0)  # 그림을 아래로 내림(얼굴이 윗줄에 덜 가리게)
     a = ap.parse_args()
     # 검은고딕에 없는 글자(가운뎃점 등)는 바꿔 넣는다(빈칸으로 찍히는 문제)
     for k in ("top", "l1", "l2"):
@@ -57,10 +64,11 @@ def main():
     n_top, n1, n2 = len(core(a.top)), len(core(a.l1)), len(core(a.l2))
     if not 4 <= n_top <= 11:
         die(f"윗줄 글자 {n_top}자 (4~11자만). 더 짧고 센 말로 바꾸세요")
-    if n1 > 16:
-        die(f"흰 줄 {n1}자 (16자 이하)")
-    if n2 > 14:
-        die(f"노랑 줄 {n2}자 (14자 이하)")
+    lim1, lim2 = (22, 22) if a.ref else (16, 14)
+    if n1 > lim1:
+        die(f"흰 줄 {n1}자 ({lim1}자 이하)")
+    if n2 > lim2:
+        die(f"노랑 줄 {n2}자 ({lim2}자 이하)")
     if a.first30:
         said = core(open(a.first30, encoding="utf-8-sig").read())
         t = core(a.top)
@@ -74,11 +82,26 @@ def main():
     im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1))
     x, y = (im.width - W) // 2, (im.height - H) // 2
     im = im.crop((x, y, x + W, y + H))
+    if a.shift:
+        from PIL import ImageFilter
+        top = im.crop((0, 0, W, a.shift)).resize((W, a.shift)).filter(ImageFilter.GaussianBlur(12))
+        im2 = Image.new("RGB", (W, H)); im2.paste(im, (0, a.shift)); im2.paste(top, (0, 0)); im = im2
 
     band_h = 170
-    band = Image.new("RGBA", (W, band_h), (0, 0, 0, 217))
-    im.paste(band, (0, H - band_h), band)
+    if a.ref:
+        # 위·아래 그늘(글자 읽힘), 띠는 쓰지 않음
+        g = Image.new("L", (1, H))
+        for yy in range(H):
+            t = max(0.0, (yy - (H - 230)) / 230) if yy > H - 230 else 0.0
+            u_ = max(0.0, (180 - yy) / 180) if yy < 180 else 0.0
+            g.putpixel((0, yy), int(255 * min(1.0, max(t * 1.15, u_ * 0.75))))
+        im.paste(Image.new("RGB", (W, H), K), (0, 0), g.resize((W, H)))
+    else:
+        band = Image.new("RGBA", (W, band_h), (0, 0, 0, 217))
+        im.paste(band, (0, H - band_h), band)
     d = ImageDraw.Draw(im)
+    for cx_, cy_, rr in a.circle[:1]:
+        d.ellipse((cx_ - rr, cy_ - rr, cx_ + rr, cy_ + rr), outline=(235, 20, 20), width=9)
 
     def draw(t, cx, cy, f, col, st):
         b = d.textbbox((0, 0), t, font=f, stroke_width=st)
@@ -100,10 +123,27 @@ def main():
     if th < 110:
         die(f"윗줄 글씨 높이가 {th}px로 작습니다(110px 이상). 문구를 줄이세요")
 
-    draw(a.l1, W // 2, H - band_h + 48, ImageFont.truetype(font, 60), WHITE, 5)
-    w2, _ = draw(a.l2, W // 2, H - 50, ImageFont.truetype(font, 72), YELLOW, 5)
-    if w2 > 1240:
-        die("노랑 줄이 화면 폭을 넘습니다. 글자를 줄이세요")
+    if a.ref:
+        def fit(t, mx, mn):
+            sz = mx
+            while sz > mn:
+                ff = ImageFont.truetype(font, sz)
+                b = d.textbbox((0, 0), t, font=ff, stroke_width=7)
+                if b[2] - b[0] <= 1240:
+                    return ff, sz
+                sz -= 1
+            die(f"'{t}' 글씨가 {mn}px 아래로 작아집니다. 글자를 줄이세요")
+        f1, s1 = fit(a.l1, 74, 60); f2, s2 = fit(a.l2, 80, 64)
+        draw(a.l1, W // 2, H - 128, f1, WHITE, 7)
+        draw(a.l2, W // 2, H - 48, f2, YELLOW, 7)
+        print(f"아래 줄 글씨 크기: 흰 {s1}px / 노랑 {s2}px")
+    else:
+        draw(a.l1, W // 2, H - band_h + 48, ImageFont.truetype(font, 60), WHITE, 5)
+        w2, _ = draw(a.l2, W // 2, H - 50, ImageFont.truetype(font, 72), YELLOW, 5)
+        if w2 > 1240:
+            die("노랑 줄이 화면 폭을 넘습니다. 글자를 줄이세요")
+    for t, mx_, my_ in a.mark[:3]:
+        d.text((int(mx_), int(my_)), t, font=ImageFont.truetype(font, 46), fill=YELLOW, stroke_width=5, stroke_fill=K)
 
     for t, bx, by in a.bubble[:2]:
         bx, by = int(bx), int(by)
