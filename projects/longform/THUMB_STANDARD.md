@@ -18,7 +18,8 @@
 | 금지 | 오른쪽 아래 재생시간 자리에 글자, 글꼴 섞기, 윗줄을 검정 띠에 작게 넣기 |
 
 **흐트러진 점(12-17 이후)**: 윗줄을 검정 띠 안에 작게 넣는 모양으로 바뀜(12-17 1,237·12-19 449·12-20 80). 조회 상위 4개는 모두 '사진 위 큰 연두 줄'. → **상위 4개 모양으로 되돌린다.** 리야 판정: 추천.
-도구: `thumb_audit/redo_1221/tpl_koreabaragi.py cfg.json out.jpg` (cfg: bg, top, line1, line2, circle, arrow, bubbles, tag). 시험본 `thumb_standard/한국바라기_틀도구_시험.jpg`.
+**(12-24) 도구 교체**: 이제 `koreabaragi/kjb_fixed.py`만 쓴다(글씨 안 줄임, 윗줄 높이 110px 이상, 첫 30초 문구 검사). 아래 옛 도구는 쓰지 않는다. 상세 `segyekorea/VOICE_THUMB_FIX_1224.md`.
+옛 도구: `thumb_audit/redo_1221/tpl_koreabaragi.py cfg.json out.jpg` (cfg: bg, top, line1, line2, circle, arrow, bubbles, tag). 시험본 `thumb_standard/한국바라기_틀도구_시험.jpg`.
 ※ 노트북 원본 썸네일 파일의 글꼴 이름을 한 번 확인한다(픽셀링 프리셋). 검은고딕이 아니면 그 글꼴 파일로 FONT 한 줄만 바꾼다.
 ※ WHY_HIT 6-1장의 '노랑 테두리·노랑 따옴표 인용' 제안은 상위 4개 틀과 다르므로 **넣지 않는다**(결 유지가 우선). 대신 문구 공식(미국·돈·가족 키워드, 외국인 실제 한마디)만 가져온다.
 
