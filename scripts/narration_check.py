@@ -64,7 +64,14 @@ def main():
     ap.add_argument("--srt")
     ap.add_argument("--model", default="small")
     ap.add_argument("--out")
+    ap.add_argument("--alias", help="같은 소리 목록 파일: 줄마다 '받아쓰기=대본' (예: 고란이=고라니). 받아 적은 글을 비교 전에 바꾼다")
     a = ap.parse_args()
+    aliases = []
+    if a.alias:
+        for l in open(a.alias, encoding="utf-8-sig"):
+            if "=" in l and not l.lstrip().startswith("#"):
+                x, y = l.strip().split("=", 1)
+                aliases.append((x.strip(), y.strip()))
 
     from faster_whisper import WhisperModel
     wav = os.path.join(tempfile.mkdtemp(), "a.wav")
@@ -75,6 +82,10 @@ def main():
     model = WhisperModel(a.model, device="cpu", compute_type="int8")
     segs, _ = model.transcribe(audio, language="ko", word_timestamps=True, vad_filter=False, beam_size=5)
     words = [w for s in segs for w in (s.words or [])]
+    for w in words:
+        for x, y in aliases:
+            if x in w.word:
+                w.word = w.word.replace(x, y)
     if not words:
         sys.exit("받아 적은 말이 없습니다")
     total_dur = words[-1].end - words[0].start
@@ -166,7 +177,7 @@ def main():
     text = "\n".join(md)
     if a.out:
         open(a.out, "w", encoding="utf-8").write(text)
-    print(text)
+    sys.stdout.buffer.write((text + "\n").encode("utf-8", "replace"))  # Windows cp949 콘솔에서 ❌ 때문에 죽지 않게
 
 
 if __name__ == "__main__":
