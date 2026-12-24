@@ -1,0 +1,14 @@
+# nUsARokpoU4 첫 30초 받아쓰기 (faster-whisper small, 파일 pv5_01/한국바라기_PV5_민욱_롱폼_v2.mp4)
+[000.0-001.5] 뭐, страшny słodziak
+[001.5-004.3] 지금 유럽이 이 한국 팬 때문에 날립니다
+[004.3-011.0] 2026세계 올해의 팬, 덴마크 전기 팬 시장 63%, 영국 54%
+[011.0-017.7] 처음엔 장난감 같다며 웃던 유럽 리뷰어들이 직접 타보고 어떻게 바뀌었는지 보겠습니다
+[017.7-021.9] poważnie, za każdym razm jak podchodziłem do pv5 garażu to się uśmiehałem
+[021.9-025.5] i nie wiem czy to zradości czy zzażanowania ale lubiłem to uczucie
+[025.5-029.8] i ten samochut nie przypomina nic innego na ręku i to jest jego wielka zaleta
+
+# 같은 30초 화면 자막(영상 프레임 0~8초에서 직접 읽음, 원음은 폴란드어)
+[000.0] "엄청난 귀요미예요!" / 정말 엄청난 귀요미예요!
+[002.0] 유럽이 난리 난 한국 밴?!
+[002.0] 지금 유럽이 이 한국 밴 때문에 난리입니다.
+[004.0] 2026 세계 올해의 밴 / 덴마크 63%

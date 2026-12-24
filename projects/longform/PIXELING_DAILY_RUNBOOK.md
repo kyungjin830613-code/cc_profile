@@ -93,6 +93,7 @@
 > - 오른쪽 아래: 채널 원형 로고
 > - 아래: 검정 띠에 흰 글자 + 빨강 강조어 + "!"
 > 도구 `projects/longform/segyekorea/tpl_s12.py`, 적용 예 `segyekorea/ep03_thumb/make_s12.py`·`thumb_S12.jpg`. 픽셀링에 요청할 때도 "1·2편 썸네일과 같은 틀(위 노랑 질문, 국기, 좌우 사진 카드, 아래 검정 띠 흰+빨강 글자, 원형 로고)"로 적는다.
+> (12-24) 목소리: ElevenLabs 'Jisoo - Inviting, Clear and Measured'(voice_id iWLjl1zCuqXRkW6494ve), eleven_multilingual_v2, 안정도 0.5·유사도 0.75·스타일 0·speaker boost 켬·속도 1.0, 한 영상 한 목소리, TTS용 글 숫자·영어 한글 풀기, 귀 검사 통과 후 예약. (근거·샘플 `segyekorea/voice_samples_1224/README.md`, 사장님이 바꾸라 하시면 바로 바꾼다)
 
 > **한국바라기 고정 틀(12-18 사장님 지시)**: "우리가 지금 폴란드 자동차 영상 이거 예약된 거 봤는데 썸네일 너 왜 내 말을 안 들리냐? 내 프리셋 내 템플릿 적용해서 썸네일 만들려고 했잖아. 이렇게 만들면은 클릭 안 한다니까."
 > 기준은 사장님 템플릿으로 만든 「포르쉐를 반값에 판다고?!」(아이오닉 6N)와 「느린 차인데 왜 다들 이 차만 타려고 해?」(셀토스)다. 다음은 모두 지킨다.
