@@ -29,6 +29,7 @@ GREEN, WHITE, YELLOW = (100, 245, 85), (255, 255, 255), (255, 255, 30)
 DEFAULT_FONTS = [
     os.path.expanduser("~/.fonts/BlackHanSans-Regular.ttf"),
     "C:/Windows/Fonts/BlackHanSans-Regular.ttf",
+    "D:/롱폼생성기/fonts/BlackHanSans-Regular.ttf",
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "BlackHanSans-Regular.ttf"),
 ]
 
@@ -149,10 +150,16 @@ def main():
         bx, by = int(bx), int(by)
         f = ImageFont.truetype(font, 34)
         b = d.textbbox((0, 0), t, font=f)
-        w, h = b[2] - b[0] + 36, b[3] - b[1] + 26
+        tw_, th_ = b[2] - b[0], b[3] - b[1]
+        # (12-25) 예전엔 타원 폭=글자 폭+36이라 첫 글자·느낌표가 타원 테두리에 닿아 '동'이 '롱'처럼 보였다.
+        # 글자 상자가 타원 안에 완전히 들어가도록 (0.5/1.22)^2+(0.5/1.85)^2 < 1 비율로 키운다.
+        w, h = int(tw_ * 1.22) + 40, int(th_ * 1.85) + 28
         d.ellipse((bx, by, bx + w, by + h), fill="white", outline="black", width=3)
         d.polygon([(bx + w * .35, by + h - 3), (bx + w * .25, by + h + 18), (bx + w * .5, by + h - 5)], fill="white")
-        d.text((bx + 18 - b[0], by + 13 - b[1]), t, font=f, fill="black")
+        d.line([(bx + w * .35, by + h - 2), (bx + w * .25, by + h + 18), (bx + w * .5, by + h - 4)], fill="black", width=3)
+        d.text((bx + (w - tw_) // 2 - b[0], by + (h - th_) // 2 - b[1]), t, font=f, fill="black")
+        if bx < 0 or by < 0 or bx + w > W or by + h + 18 > H:
+            die(f"말풍선 '{t}'이 화면 밖으로 나갑니다(x {bx}~{bx + w}, y {by}~{by + h})")
 
     im.save(a.out, quality=92)
     print(f"완료: {a.out} (윗줄 {n_top}자·글씨 높이 {th}px·폭 {tw}px / 흰 줄 {n1}자 / 노랑 줄 {n2}자)")
