@@ -175,3 +175,30 @@ Thank you for today. Rest well with Soft Night Sounds.
 - Higgsfield `nano_banana_3` 3장(로고·배너·썸네일 바탕), 1장 0.5 → **합계 1.5 크레딧**.
 - 파일: `clone_1222/logo.jpg`, `banner.jpg`, `banner_text.jpg`, `banner_safe_check.jpg`, `thumb_ep01.jpg`, `compare.jpg`, `make_clone.py`, `base_*.png`.
 - 지숙이 2편부터 지시서: `projects/jisuk/SLEEP_PLAYLIST_JISUK_HANDOFF.md`(12-22 개정).
+
+## 11. 12-25 노트북 결과
+
+## 채널
+- 이름: 포근한 밤소리 - Soft Night Sounds
+- 핸들: @softnight.sounds (1순위 @포근한밤소리, 2순위 @softnightsounds는 이미 다른 사람이 써서 3순위로 함)
+- 주소: https://www.youtube.com/@softnight.sounds / https://www.youtube.com/channel/UCIW8kb6eUgohZHQFnq3E-sw
+- 계정: 계정2 anvid8894 (새김밤·일상비화와 같은 A구역 계정)의 브랜드 채널
+
+## 간판 ✅
+- 로고 logo.jpg ✅, 배너 banner.jpg(글자 없음) ✅, 설명란(한5·영5·일5줄) ✅ → '게시' 저장 확인
+- 키워드 31개 ✅, 거주 국가 대한민국 ✅, 채널 시청자층 '아동용 아님' ✅ → '설정 저장됨' 확인
+- 링크·이메일 칸은 비워 둠
+
+## EP01 ❌ (업로드 전 멈춤, 전화 인증 필요)
+- 1시간판 완성: `D:\riya\수면소리\EP01\EP01_장작타는소리_1시간.mp4` (3600.08초, 282MB, 끝 12초 페이드아웃, 영상은 원본 복사)
+- 썸네일 실제 화면판: `D:\riya\수면소리\채널간판\thumb_ep01_real.jpg` (영상 1:00 화목난로 장면, "듣자마자 노곤노곤 / 장작불 소리 / 5분 뒤 화면 꺼짐")
+- 업로드 창에 넣자 '15분을 초과하는 동영상을 업로드하려면 우선 전화번호를 인증하세요' 화면이 나옴 → 거기서 멈춤(Edge 탭에 열어 둠)
+- 리야 정정(사장님 12-25 원문 "수면 음악 채널은 이것도 기획을 좀 잘해야 될 것 같아. … 조금 더 조사해서 제대로 만들어 보자.")에 따라 인증 뒤에도 **비공개 저장까지만**, 공개·예약 안 함
+
+## 사장님이 할 일
+- 휴대폰 YouTube Studio → 채널을 '포근한 밤소리'로 바꾸고 → 설정 → 채널 → 기능 사용 자격 요건 → 전화번호 인증. 끝나면 반짝이가 EP01을 비공개로 올리고 썸네일을 넣습니다.
+
+## 같은 작업 중 처리 (리야 추가 지시)
+- 새김밤 1편 https://youtu.be/9BPC9tjducw 썸네일을 `projects/longform/sleep_history/thumb_1225/thumb_A_1280x720.jpg`로 교체 ✅ ('변경사항이 저장됨' 확인). 제목·설명은 그대로.
+- Studio 미리보기 캡처: `D:\riya\새김밤\EP01_스케치\studio_thumb_A_1225.jpg`. 기존 썸네일은 `upload\thumbnail_1280x720.jpg` 그대로 둠.
+- 활성 채널은 왜이러쥬로 되돌림(확인함).
