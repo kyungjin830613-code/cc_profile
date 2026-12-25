@@ -166,3 +166,13 @@
 | **Nihon Folio** (니혼 폴리오) | 유튜브 채널 검색 결과 0, 아이디 nihonfolio 비어 있음, 웹 검색 같은 이름 없음 | 추천 1. 폴리오 = 고급 화보집·포트폴리오. 숙소·쇼핑·코스를 '골라 담은 일본 화보집'으로 |
 | **Nihon Suite** (니혼 스위트) | 같은 이름 없음, 아이디 비어 있음. 다만 비슷한 'Japan Suite Spot'·'SakuraSuiteJapan' 있음 | 조건부(비슷한 이름이 있어 사장님 기준엔 아쉬움) |
 | 탈락 | Japan Shiori(Shiori Japan 있음), Yado Note(YADO 호텔 브랜드), Nihon/Japan Atelier(비슷한 채널), Japan Folio·Nihon Edit·Yado Edit·Ryokan Edit(아이디 사용 중) | — |
+
+
+### 확정 (12-25): 재팬폴리오
+
+사장님 원문: "재팬폴리오로가자" (유튜브에 영문 'JAPANFOLIO' 채널이 있다는 보고를 들으신 뒤 결정)
+
+- 표시 이름: 한글 **재팬폴리오** (모든 플랫폼 같게, 영문 JAPANFOLIO는 쓰지 않음)
+- 영문 아이디: **japan.folio** (유튜브 비어 있음) → 안 되면 japanfolio.kr → japan_folio
+- 말투: 골라 주는 에디터 톤, JY 1.2배
+- 다음: 벤치마킹 1곳 확정 → 인스타·유튜브 계정 만들기(전화 인증 사장님) → 첫 영상 시험본 먼저 보여 드림
