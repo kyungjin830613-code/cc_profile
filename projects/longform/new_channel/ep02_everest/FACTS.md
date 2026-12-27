@@ -87,6 +87,15 @@
 | I1 | 쿰부 아이스폴: 베이스캠프 바로 위, 계속 움직이며 갈라지는 빙폭 구간 | Wikipedia Khumbu Icefall https://en.wikipedia.org/wiki/Khumbu_Icefall | Britannica Khumbu Glacier https://www.britannica.com/place/Khumbu-Glacier | "쉴 새 없이 갈라지고 무너지는 얼음 미로" (숫자 안 씀) |
 | G1 | 높은 곳에서 닫은 빈 병이 낮은 곳에서 찌그러짐 = 기압 차 | 일반 물리(보일 법칙) | F3 기압 1/3 | 생활 비교로만 |
 
+## 7-2. 2차본(12-27 리야 #6 "대본·품질 신경") 때 추가한 사실
+
+| # | 사실 | 출처 1 | 출처 2 | 쓸 표현 |
+|---|---|---|---|---|
+| H9 | 2026년 11월 3일 에베레스트 지역 페리체 헬기장에 착륙하던 헬기 두 대(에어 다이너스티 화물기, 피시테일 에어 베이스캠프 귀환기)가 공중에서 부딪혀 1명 숨짐(인도 국적), 조종사 등 다침. 네팔 첫 헬기 공중 충돌로 보도, 루클라 관제 범위 밖 | Kathmandu Post https://kathmandupost.com/national/2026/11/03/mid-air-collision-in-everest-region-raises-fresh-questions-over-helicopter-safety | AP(CP24 게재) https://www.cp24.com/news/world/2026/11/03/helicopters-collide-below-mount-everest-base-camp-killing-1-person-and-injuring-2/ · ABC7 https://abc7news.com/20011445/ | "지난 11월에는 베이스캠프 아래 헬기장에서 착륙하던 헬기 두 대가 부딪혀, 한 명이 숨지는 사고도" (국적·회사·조종사 이름 말하지 않음). 국내 뉴스(연합뉴스·KBS 등)가 이미 다룬 사건이라 '헬기가 흔한 산'을 보여 주는 한 줄로만 씀 |
+| H10 | 헬기 성능을 좌우하는 큰 요소는 밀도 고도(공기 밀도)·무게·바람. 높을수록, 더울수록 공기가 옅어져 날개의 양력과 엔진 출력이 함께 준다. 반대로 차가운 공기는 더 빽빽해 성능에 유리 | FAA Helicopter Flying Handbook 7장 https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/hfh_ch07.pdf | SKYbrary Density Altitude https://skybrary.aero/articles/density-altitude | "헬기 엔진도 공기를 빨아들여 연료를 태웁니다. 공기가 옅으면 엔진이 내는 힘도 같이 떨어지죠" / "헬기에게 추위는 오히려 조금 도움이 됩니다. 차가운 공기는 더 빽빽하거든요. 그래서 조종사들은 높고 더운 날을 가장 꺼립니다" / "공기가 3분의 1인 높이에서는 그 작은 도움으로는 턱없이 모자랍니다"(H1과 같이) |
+| O1 | 정상 등정 날 산소는 사우스콜→정상→복귀 12~18시간에 맞춰 몇 통만 가져감. 한 통은 분당 2~3리터로 약 6시간 | Alan Arnette "Oxygen on Everest" https://www.alanarnette.com/blog/?p=16718 | 미국산악회 AAJ "A Review of Oxygen Systems" https://publications.americanalpineclub.org/articles/12197712400/A-Review-of-Oxygen-Systems · Wikipedia Bottled oxygen | "등반가 한 사람이 메고 가는 산소통은 몇 개뿐입니다. 올라가고 내려오는 시간에 딱 맞춰 계산해 온 양" / "구조대 역시 자기 산소통이 버티는 시간만큼만" (통 수·시간 숫자는 업체마다 달라 말하지 않음) |
+| O2 | 부축·끌어 내리기는 혼자 걷기보다 훨씬 느림 | R2 (600m 6시간) | R2 출처 2 | "부축해서 걷는 속도는, 혼자 걷는 속도의 몇 분의 일" (R2 숫자로 뒷받침, 배수 숫자는 말하지 않음) |
+
 ## 8. 빼거나 바꾼 것 (기획 대비)
 
 | 기획에 있던 것 | 처리 | 이유 |
@@ -98,3 +107,5 @@
 | 체감 "-60℃ 아래" | "영하 50도 아래, 한겨울엔 60도 안팎" | 연구 2곳 범위(C4) |
 | 얼어붙은 몸 150kg | 뺌 | 1차 출처 없음(R3) |
 | 시신 수습 "셰르파 6~10명" | "여러 명" | 숫자 출처 1곳뿐 |
+| (2차본) 2019년 줄·청소 작전·그린 부츠 설명 | 한두 문장으로 줄임 | 국내 최근 영상이 이미 다룬 내용(HIT_SCRIPT_ANALYSIS 7장) |
+| (2차본) 산소통 한 통 6시간·통 수 | 숫자 안 씀 | 업체·유량마다 달라짐(O1) |
