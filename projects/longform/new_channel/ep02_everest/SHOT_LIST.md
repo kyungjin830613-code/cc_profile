@@ -112,7 +112,11 @@
 
 ## 3. Google Flow 프롬프트 (영어, 실사풍 시네마틱, 8초 이하)
 
-공통 꼬리말(모든 프롬프트 끝에 붙임): `Photorealistic cinematic documentary style, natural film grain, 16:9, 24fps. No on-screen text, no letters, no logos, no watermarks, no recognizable real people, no dead bodies, no blood.`
+**12-27 STYLE_GAP 반영 — 만드는 법 변경**: Flow는 글로만 만들지 말고 **픽셀링이 만든 같은 장면 그림을 첫 프레임으로 넣는 그림→영상(Frames to Video)**으로 만든다. 그래야 웹툰·그래픽노블 본편 그림과 화풍이 섞이지 않는다(`../STYLE_GAP_1227.md` 도구 판정). 아래 프롬프트는 '움직임·카메라' 설명으로 쓰고, 본문의 'photorealistic' 낱말은 빼고 공통 꼬리말을 붙인다.
+
+공통 꼬리말: `Keep the exact art style of the first frame: semi-realistic Korean webtoon / graphic novel illustration, clean black ink outlines, cel shading, detailed gear textures. Gentle natural motion only, 16:9, 24fps. No on-screen text, no letters, no logos, no watermarks, no recognizable real faces, no dead bodies, no blood.`
+
+- 첫 프레임 그림이 아직 없으면(픽셀링 전) 글로만 만들되 위 화풍 문구를 앞에 넣는다. 실사풍 클립은 실제 사진 카드 옆에 붙이지 않는다.
 
 | 클립 | 장면 | 길이 | 프롬프트 |
 |---|---|---|---|
