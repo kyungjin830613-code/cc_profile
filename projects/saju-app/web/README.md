@@ -16,3 +16,4 @@
 4. v0.2: '우리 엄마아빠 궁합' 초대, PDF에 '주의할 달' 달력(심층 분석 반영)
 
 다시 만들기: `python3 build_data.py` (25초)
+- **실제 주소(12-28)**: https://keunsaju-2027.netlify.app (Netlify 무료, 계정은 사장님 구글 간편가입)
