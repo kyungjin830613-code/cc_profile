@@ -11,3 +11,4 @@
 - [x] 5. 완료 https://youtu.be/KNCshPo-xsg · 업로드·예약 12-30 19:00 KST (제목·설명은 THUMB_TITLE ★)
 - [x] 7. 기록·푸시
 - [ ] 8. 공개(12-30 19:00) 뒤 고정 댓글 달기
+- [x] 9. (12-29) 사장님 목소리(ElevenLabs 클론, eleven_v4)로 재제작 → 새 판 https://youtu.be/7oNVRzr5q0I 12-30 19:00 예약, 옛 판 KNCshPo-xsg 비공개 (UPLOAD_1229.md)
