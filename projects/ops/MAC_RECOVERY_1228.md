@@ -21,3 +21,9 @@
 ## 그 뒤 리야가 할 것
 - 맥 launchd 'riya-bridge'(KeepAlive): remote-control이 죽으면 15초 뒤 자동 재실행 (노트북과 같은 방식)
 - 노트북 예약(매시간): 맥 ping + ssh로 remote-control 확인 → 죽었으면 ssh로 재시작 → 안 되면 사장님 휴대폰 알림
+
+## 복구 확인 (18:38)
+- 원인 확정: 12-24 22:44에 켜진 remote-control(2.1.353)이 약 3.5일 뒤 '살아 있지만 작업 못 받는' 멈춤. 18:37 지숙이가 강제 재시작(새 번호 99874).
+- 18:38 시험 작업을 맥이 실제로 받아 실행함(date·hostname 응답) → 복구 확인. 환경 ID 그대로 env_01FEEANyqyp5EzVfDPVGGudi.
+- 멈춘 동안 대기하던 작업은 새 연결이 받지 않아 보관하고 다시 보냄.
+- 재발 방지: 맥 LaunchAgent com.riya.bridge-restart(매일 05:45 강제 재시작) 설치 작업 보냄. 맥 작업이 1시간 넘게 PENDING이면 지숙이에게 강제 재시작 문구를 보낸다(사장님 경유).
