@@ -15,7 +15,7 @@
 | 6 | Freepik 판매자 | ⏸ Freepik→Magnific로 이름 바뀜. 구글 가입 완료, 기고자 신청서에 이름 BanjjakStudio·소개 입력 | Magnific 탭: 포트폴리오 URL 넣고 기고자 약관 동의 → [Send application] (심사) |
 | 7 | Spring | ❌ 서비스 종료(spri.ng → Amaze Commerce 이전 안내) | 없음 |
 | 8 | Zazzle | ✅ 12-28 구글 가입 + 샵 BanjjakStudio 생성 | 판매 수익 받을 때 정산 정보·세금 양식 |
-| 9 | Noun Project | ⏸ 이 이메일로 이미 계정이 있는 듯(로그인 화면으로 넘어감). 구글 버튼은 자동 클릭 안 됨 | Noun Project 탭: [Google 계정으로 로그인] 직접 누르거나 비밀번호 로그인, 이후 아이콘 업로드(크리에이터) 신청 |
+| 9 | Noun Project | ✅ 12-28 구글 로그인 완료 | 크리에이터(아이콘 판매) 신청은 01-05 아이콘 업로드 때, PayPal |
 | 10 | Stipop | ⏸ 구글 가입 완료(Artist), 작가명 BanjjakStudio 입력 | Stipop 탭: 여권 영문 이름 → [다음] → 영문 주소 |
 | 11 | Travelpayouts | ⏸ 구글 가입 완료, 첫 질문 답함 | Travelpayouts 탭: 수익화할 채널 링크(블로그·유튜브) 넣기 |
 | 12 | Klook 제휴 | ⏸ 구글 가입 완료, 'Affiliate' 선택. 신청서 화면 | Klook 탭 신청서: 정산 통화, 실명(영문), 웹사이트 종류·이름·URL, 국가 → 제휴 계약 동의 → [Submit] |
