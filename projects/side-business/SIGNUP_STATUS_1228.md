@@ -19,4 +19,4 @@
 | 10 | Stipop | ⏸ 구글 가입 완료(Artist), 작가명 BanjjakStudio 입력 | Stipop 탭: 여권 영문 이름 → [다음] → 영문 주소 |
 | 11 | Travelpayouts | ⏸ 구글 가입 완료, 첫 질문 답함 | Travelpayouts 탭: 수익화할 채널 링크(블로그·유튜브) 넣기 |
 | 12 | Klook 제휴 | ⏸ 구글 가입 완료, 'Affiliate' 선택. 신청서 화면 | Klook 탭 신청서: 정산 통화, 실명(영문), 웹사이트 종류·이름·URL, 국가 → 제휴 계약 동의 → [Submit] |
-| 13 | Fiverr | ⏸ 구글 선택까지 했으나 봇 확인 캡차(PerimeterX) 뜸 | Fiverr 탭에서 캡차(길게 누르기) 풀기 → 판매자 프로필 만들기 |
+| 13 | Fiverr | ✅ 12-28 가입 완료 | 01-09 판매자 프로필·첫 서비스(gig) 등록 때 본인 인증 |
