@@ -18,5 +18,5 @@
 | 9 | Noun Project | ✅ 12-28 구글 로그인 완료 | 크리에이터(아이콘 판매) 신청은 01-05 아이콘 업로드 때, PayPal |
 | 10 | Stipop | ⏸ 구글 가입 완료(Artist), 작가명 BanjjakStudio 입력 | Stipop 탭: 여권 영문 이름 → [다음] → 영문 주소 |
 | 11 | Travelpayouts | ✅ 12-28 가입 완료(YouTube 프로젝트 등록) | 지급 방식(PayPal 등)은 첫 수익 생기면. 01-08 Klook·숙소 제휴 링크 만들기 |
-| 12 | Klook 제휴 | ⏸ 구글 가입 완료, 'Affiliate' 선택. 신청서 화면 | Klook 탭 신청서: 정산 통화, 실명(영문), 웹사이트 종류·이름·URL, 국가 → 제휴 계약 동의 → [Submit] |
+| 12 | Klook 제휴 | ✅ 12-28 제휴(Affiliate) 신청 제출, 웹사이트 Japanfolio(유튜브) | 지메일 활성화 링크 누르기 → 심사 결과 대기 |
 | 13 | Fiverr | ✅ 12-28 가입 완료 | 01-09 판매자 프로필·첫 서비스(gig) 등록 때 본인 인증 |
