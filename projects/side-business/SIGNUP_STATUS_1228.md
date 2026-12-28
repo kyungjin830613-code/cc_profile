@@ -16,7 +16,7 @@
 | 7 | Spring | ❌ 서비스 종료(spri.ng → Amaze Commerce 이전 안내) | 없음 |
 | 8 | Zazzle | ✅ 12-28 구글 가입 + 샵 BanjjakStudio 생성 | 판매 수익 받을 때 정산 정보·세금 양식 |
 | 9 | Noun Project | ✅ 12-28 구글 로그인 완료 | 크리에이터(아이콘 판매) 신청은 01-05 아이콘 업로드 때, PayPal |
-| 10 | Stipop | ⏸ 구글 가입 완료(Artist), 작가명 BanjjakStudio 입력 | Stipop 탭: 여권 영문 이름 → [다음] → 영문 주소 |
+| 10 | Stipop | ⏸ 12-28 Stipop 구글 로그인 고장(400 origin_mismatch). 01-06 차례에 리야가 다시 열어 봄, 안 되면 이메일 가입 | 이메일 가입 시 비밀번호·영문 이름·주소·W-8BEN |
 | 11 | Travelpayouts | ✅ 12-28 가입 완료(YouTube 프로젝트 등록) | 지급 방식(PayPal 등)은 첫 수익 생기면. 01-08 Klook·숙소 제휴 링크 만들기 |
 | 12 | Klook 제휴 | ✅ 12-28 제휴(Affiliate) 신청 제출, 웹사이트 Japanfolio(유튜브) | 지메일 활성화 링크 누르기 → 심사 결과 대기 |
 | 13 | Fiverr | ✅ 12-28 가입 완료 | 01-09 판매자 프로필·첫 서비스(gig) 등록 때 본인 인증 |
