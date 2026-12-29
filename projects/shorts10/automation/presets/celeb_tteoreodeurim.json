@@ -1,0 +1,136 @@
+{
+ "channel": "celeb_tteoreodeurim",
+ "label": "연예 · 털어드림 틀 (097 이슈 꽉찬형 + 12-29 복제값)",
+ "aliases": [
+  "연예",
+  "celeb",
+  "털어드림",
+  "오늘의연예"
+ ],
+ "brand": "오늘의연예",
+ "_from": "D:/riya/쇼츠3채널/시험_1229/clone_cel/plan.json (12-29 복제 시험, 사장님 원문 '최대한 템플릿, 프리셋 다 똑같이 동일 적용')",
+ "base_plan": {
+  "preset": "097",
+  "template": "fullscreen",
+  "voice": {
+   "engine": "edge",
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "+40%",
+   "gap": 0.05,
+   "tail": 0.4
+  },
+  "bgm": {
+   "mood": "funny",
+   "volume": 0.09
+  },
+  "sfx": "issue",
+  "caption_chunk": 12,
+  "watermark": {
+   "text": "오늘의연예",
+   "pos": "bottom_right",
+   "alpha": 0.95,
+   "size": 62
+  },
+  "style": {
+   "decor": [
+    {
+     "type": "gradient_top",
+     "h": 720,
+     "alpha": 255
+    }
+   ],
+   "title": {
+    "y": 295,
+    "gap": 10,
+    "shadow": false,
+    "lines": [
+     {
+      "font": "black",
+      "size": 84,
+      "color": "#FFFFFF",
+      "stroke": 0,
+      "track": -0.04,
+      "italic": 0.12
+     },
+     {
+      "font": "black",
+      "size": 96,
+      "color": "#111111",
+      "stroke": 0,
+      "box": "#FFE500",
+      "track": -0.04,
+      "italic": 0.12
+     }
+    ]
+   },
+   "caption": {
+    "anchor": "abs",
+    "y": 1345,
+    "font": "black",
+    "size": 82,
+    "color": "#FFFFFF",
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "track": -0.06,
+    "shadow": false,
+    "drop": false,
+    "accent": "#5CE1FF",
+    "accent2": "#FFE500",
+    "max_chars": 12,
+    "italic": 0.12
+   },
+   "comment": {
+    "font": "black",
+    "size": 44,
+    "color": "#FFE500",
+    "stroke": 5,
+    "stroke_color": "#000000",
+    "italic": 0.12
+   },
+   "footer": {
+    "y": 520,
+    "font": "jalnan_gothic",
+    "size": 32,
+    "color": "#FFFFFF",
+    "stroke": 0
+   }
+  }
+ },
+ "auto": {
+  "hook": "narr",
+  "hook_from_title": true,
+  "target_orig_sec": 22,
+  "clip_min": 1.4,
+  "clip_max": 7.5,
+  "max_clips": 8,
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   0.74
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "title_lines": 2,
+  "footer": "출처 : 유튜브 {uploader}",
+  "transcribe_max_sec": 600,
+  "logo_keep": true
+ },
+ "qc": {
+  "dur_min": 15,
+  "dur_max": 40,
+  "lufs_min": -17.5,
+  "lufs_max": -9.5,
+  "max_warn_caption_long": 0
+ },
+ "upload": {
+  "title": "{title_flat}",
+  "hashtags_default": [
+   "#연예",
+   "#예능"
+  ],
+  "desc": "출처: {uploader} 공식 유튜브 | {src_title} ({upload_date})\n{url}"
+ }
+}

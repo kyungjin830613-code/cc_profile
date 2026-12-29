@@ -1,0 +1,215 @@
+{
+ "runs": [
+  {
+   "queue": "D:/riya/쇼츠자동화/queue/시험_1229.txt",
+   "started": "2026-12-30 00:05:36",
+   "total_sec": 3156.0,
+   "whisper_device": null,
+   "items": [
+    {
+     "slug": "politics_huni_01",
+     "channel": "politics_huni",
+     "title_line": "조희대 대법원장 탄핵심판 / 헌재 첫 공방 / {양측의 말은?}",
+     "pass": false,
+     "reasons": [
+      "오류: make 실패: ed\n\n[fc#0 @ 0000027d3c616440] Terminating thread with error: Unknown error occurred\n\n[vost#0:0/h264_nvenc @ 0000027d3c6f3c00] [enc:h264_nvenc @ 0000027d3c618340] Could not open encoder before EOF\n\n[vost#0:0/h264_nvenc @ 0000027d3c6f3c00] Task finished with error: Invalid argument\n\n[vost#0:0/h264_nvenc @ 0000027d3c6f3c00] Terminating thread with error: Invalid argument\n\n[out#0/mp4 @ 0000027d3c6eff00] Nothing was written into output file, because at least one of its streams received no packets.\n\n\n"
+     ],
+     "time": {
+      "합계": 448.3
+     }
+    },
+    {
+     "slug": "politics_huni_20261229_02",
+     "channel": "politics_huni",
+     "title_line": "연말 국회 / 여야 지도부 / {무슨 말 했나}",
+     "links": [
+      "https://www.youtube.com/watch?v=0MB8a5uUYa0",
+      "https://www.youtube.com/watch?v=DG_fhAYZSao"
+     ],
+     "pass": true,
+     "reasons": [
+      "(참고) 소스 화질 낮음: src1.mp4 (1920x1080, 초당 1.0Mbps) — 같은 장면을 인스타 릴스(1440p)·유튜브 고화질 원본에서 다시 찾아보세요",
+      "(참고) 소스 화질 낮음: src2.mp4 (1920x1080, 초당 1.1Mbps) — 같은 장면을 인스타 릴스(1440p)·유튜브 고화질 원본에서 다시 찾아보세요"
+     ],
+     "duration": 36.7,
+     "lufs": -13.6,
+     "time": {
+      "받기": 611.5,
+      "받아쓰기": 41.4,
+      "plan": 0.6,
+      "make": 314.2,
+      "후처리": 12.4,
+      "검사": 99.3,
+      "합계": 1079.3
+     },
+     "upload": {
+      "title": "연말 국회 여야 지도부 무슨 말 했나 #shorts",
+      "description": "영상 속 발언은 아래 영상에서 원본 순서대로 발췌했습니다. 평가·해설은 넣지 않았습니다.\n출처(영상): KBS News | [LIVE] 국민의힘 의원총회 현장 생중계/2026년 12월 28일(화)/KBS https://www.youtube.com/watch?v=0MB8a5uUYa0\n출처(영상): KBS News | [LIVE] 더불어민주당 정책조정회의 생중계/2026년 12월 24일(목)/KBS https://www.youtube.com/watch?v=DG_fhAYZSao\n#국민의힘 #더불어민주당 #국회 #정치"
+     },
+     "work": "D:\\riya\\쇼츠자동화\\work\\2026-12-29\\politics_huni\\politics_huni_20261229_02",
+     "words_from": [
+      "src1.ko.json3",
+      "src2.ko.json3"
+     ]
+    },
+    {
+     "slug": "politics_huni_20261229_03",
+     "channel": "politics_huni",
+     "title_line": "825조 예산안 / 국회 통과 / {사상 최대}",
+     "links": [
+      "https://www.youtube.com/watch?v=vdxGs73QwEM"
+     ],
+     "pass": true,
+     "reasons": [],
+     "duration": 42.8,
+     "lufs": -13.5,
+     "time": {
+      "받기": 99.2,
+      "받아쓰기": 39.7,
+      "plan": 0.1,
+      "make": 233.6,
+      "후처리": 7.2,
+      "검사": 53.6,
+      "합계": 433.3
+     },
+     "upload": {
+      "title": "825조 예산안 국회 통과 사상 최대 #shorts",
+      "description": "영상 속 발언은 아래 영상에서 원본 순서대로 발췌했습니다. 평가·해설은 넣지 않았습니다.\n출처(영상): KBS News | [속보] 내년도 예산안 국회 본회의 통과/825조 원 사상 최대 규모/2026년 12월 3일(목)/KBS https://www.youtube.com/watch?v=vdxGs73QwEM\n#예산안 #국회 #본회의 #정치"
+     },
+     "work": "D:\\riya\\쇼츠자동화\\work\\2026-12-29\\politics_huni\\politics_huni_20261229_03",
+     "words_from": [
+      "src1.ko.json3"
+     ]
+    },
+    {
+     "slug": "celeb_tteoreodeurim_20261229_01",
+     "channel": "celeb_tteoreodeurim",
+     "title_line": "4천 원 삭감 제안에.. / 연봉협상 결렬된 이대호",
+     "links": [
+      "https://www.youtube.com/watch?v=bSyoT9Ov0Jw"
+     ],
+     "pass": true,
+     "reasons": [],
+     "duration": 23.4,
+     "lufs": -13.4,
+     "time": {
+      "받기": 21.0,
+      "받아쓰기": 9.0,
+      "plan": 0.2,
+      "make": 221.7,
+      "후처리": 47.6,
+      "검사": 59.6,
+      "합계": 359.0
+     },
+     "upload": {
+      "title": "4천 원 삭감 제안에.. 연봉협상 결렬된 이대호",
+      "description": "출처: SBS Running Man 공식 유튜브 | 이대호, ‘구단주’ 유재석의 연봉 삭감에 분노 폭발🔥 (2026.12.27)\nhttps://www.youtube.com/watch?v=bSyoT9Ov0Jw\n#런닝맨 #이대호 #유재석 #runningman #연예"
+     },
+     "work": "D:\\riya\\쇼츠자동화\\work\\2026-12-29\\celeb_tteoreodeurim\\celeb_tteoreodeurim_20261229_01",
+     "words_from": [
+      "src1.ko.json3"
+     ]
+    },
+    {
+     "slug": "celeb_tteoreodeurim_20261229_02",
+     "channel": "celeb_tteoreodeurim",
+     "title_line": "계속되는 오답에.. / 연봉 삭감 위기 맞은 이대호",
+     "links": [
+      "https://www.youtube.com/watch?v=seoTdjFUNps"
+     ],
+     "pass": true,
+     "reasons": [],
+     "duration": 24.3,
+     "lufs": -13.2,
+     "time": {
+      "받기": 16.4,
+      "받아쓰기": 7.0,
+      "plan": 0.1,
+      "make": 132.8,
+      "후처리": 42.9,
+      "검사": 56.8,
+      "합계": 256.0
+     },
+     "upload": {
+      "title": "계속되는 오답에.. 연봉 삭감 위기 맞은 이대호",
+      "description": "출처: SBS Running Man 공식 유튜브 | “저는 지민이 팬이에요” 이대호, 계속되는 오답에 연봉 삭감 위기💦 (2026.12.27)\nhttps://www.youtube.com/watch?v=seoTdjFUNps\n#런닝맨 #이대호 #runningman #연예 #예능"
+     },
+     "work": "D:\\riya\\쇼츠자동화\\work\\2026-12-29\\celeb_tteoreodeurim\\celeb_tteoreodeurim_20261229_02",
+     "words_from": [
+      "src1.ko.json3"
+     ]
+    },
+    {
+     "slug": "celeb_tteoreodeurim_20261229_03",
+     "channel": "celeb_tteoreodeurim",
+     "title_line": "가요제 끝나고.. / 애프터 파티 연 놀뭐 멤버들",
+     "links": [
+      "https://www.youtube.com/watch?v=9i5A1lp4ZF0"
+     ],
+     "pass": true,
+     "reasons": [],
+     "duration": 24.7,
+     "lufs": -14.0,
+     "time": {
+      "받기": 316.2,
+      "받아쓰기": 8.3,
+      "plan": 0.1,
+      "make": 138.2,
+      "후처리": 43.6,
+      "검사": 69.8,
+      "합계": 576.2
+     },
+     "upload": {
+      "title": "가요제 끝나고.. 애프터 파티 연 놀뭐 멤버들",
+      "description": "출처: 엠뚜루마뚜루 : MBC 공식 종합 채널 공식 유튜브 | [놀면뭐하니?] 당황하고 있는데~🤣 개그맨 카르텔 의혹 부르는 허위무사와 함께 가요제 애프터 파티 | #허경환 #유재석 MBC261226방송 (2026.12.29)\nhttps://www.youtube.com/watch?v=9i5A1lp4ZF0\n#놀면뭐하니 #유재석 #허경환 #연예 #예능"
+     },
+     "work": "D:\\riya\\쇼츠자동화\\work\\2026-12-29\\celeb_tteoreodeurim\\celeb_tteoreodeurim_20261229_03",
+     "words_from": [
+      "src1.ko.json3"
+     ]
+    }
+   ]
+  },
+  {
+   "queue": "queue/시험_1229.txt",
+   "started": "2026-12-30 01:02:20",
+   "total_sec": 363.8,
+   "whisper_device": null,
+   "items": [
+    {
+     "slug": "politics_huni_20261229_01",
+     "channel": "politics_huni",
+     "title_line": "조희대 대법원장 탄핵심판 / 헌재 첫 공방 / {양측의 말은?}",
+     "links": [
+      "https://www.youtube.com/watch?v=Diy_xeacL5o",
+      "https://www.youtube.com/watch?v=1BgV0PuysMU"
+     ],
+     "pass": true,
+     "reasons": [
+      "(참고) 소스 화질 낮음: src1.mp4 (1920x1080, 초당 0.9Mbps) — 같은 장면을 인스타 릴스(1440p)·유튜브 고화질 원본에서 다시 찾아보세요"
+     ],
+     "duration": 45.1,
+     "lufs": -13.5,
+     "time": {
+      "받기": 39.0,
+      "받아쓰기": 18.5,
+      "plan": 0.9,
+      "make": 245.7,
+      "후처리": 6.1,
+      "검사": 53.2,
+      "합계": 363.5
+     },
+     "upload": {
+      "title": "조희대 대법원장 탄핵심판 헌재 첫 공방 양측의 말은? #shorts",
+      "description": "영상 속 발언은 아래 영상에서 원본 순서대로 발췌했습니다. 평가·해설은 넣지 않았습니다.\n출처(영상): KBS News | [특보] “탄핵소추권 남용 명백” 대법원장 대리인단 브리핑 / KBS 2026.12.29. https://www.youtube.com/watch?v=Diy_xeacL5o\n출처(영상): KBS News | [특보] “대법관들도 증언대 서야” 국회 탄핵소추단 대리인단 브리핑 / KBS 2026.12.29. https://www.youtube.com/watch?v=1BgV0PuysMU\n#탄핵심판 #헌법재판소 #조희대 #국회 #정치"
+     },
+     "work": "D:\\riya\\쇼츠자동화\\work\\2026-12-29\\politics_huni\\politics_huni_20261229_01",
+     "words_from": [
+      "src1.ko.json3",
+      "src2.ko.json3"
+     ]
+    }
+   ]
+  }
+ ]
+}
