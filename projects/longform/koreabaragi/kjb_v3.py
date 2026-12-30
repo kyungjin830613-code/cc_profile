@@ -85,6 +85,7 @@ def main():
     ap.add_argument("--crop", nargs=4, type=float)  # 0~1 비율 x0 y0 x1 y1 (그 안을 16:9로 키움)
     ap.add_argument("--circle", nargs=3, type=int, action="append", default=[])
     ap.add_argument("--label", nargs=3, action="append", default=[])
+    ap.add_argument("--arrow", nargs=3, type=int, action="append", default=[])  # (12-31) 빨간 화살표 오른쪽 방향: 왼쪽 끝 x, 가운데 y, 길이
     ap.add_argument("--font")
     a = ap.parse_args()
     font = a.font or next((p for p in FONTS if os.path.exists(p)), None)
@@ -131,6 +132,10 @@ def main():
     for cx, cy, r in a.circle:
         for k in range(7):
             d.ellipse([cx - r - k, cy - r - k, cx + r + k, cy + r + k], outline=RED)
+    for ax, ay, al in a.arrow:  # 전 → 후 대비용(한국찐반응 bQrPnO8Nzu8 틀)
+        h = al * 0.36; b = ax + al * 0.52
+        d.polygon([(ax, ay - h * .5), (b, ay - h * .5), (b, ay - h), (ax + al, ay), (b, ay + h), (b, ay + h * .5), (ax, ay + h * .5)],
+                  fill=RED, outline=WHITE, width=4)
     lf = ImageFont.truetype(font, 40)
     for txt, lx, ly in a.label:
         d.text((int(lx), int(ly)), txt, font=lf, fill=YELLOW, stroke_width=5, stroke_fill=BLACK)
