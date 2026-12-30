@@ -26,13 +26,15 @@ def ratio(im, box, test):
     c = im.crop(box); px = c.getdata(); n = sum(1 for p in px if test(p)); return n / (c.width * c.height)
 
 ap = argparse.ArgumentParser(); ap.add_argument("img"); ap.add_argument("--bench", nargs="*", default=[]); ap.add_argument("--out")
+ap.add_argument("--clip-only", action="store_true", help="다른 채널 틀: 1280x720 + 7번 글자 잘림 검사 + 360px 판만")
 a = ap.parse_args()
 out = a.out or os.path.dirname(os.path.abspath(a.img)); os.makedirs(out, exist_ok=True)
 base = os.path.splitext(os.path.basename(a.img))[0]
 fails, info = [], {}
 mp = os.path.splitext(a.img)[0] + ".json"
-m = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else None
-if not m: fails.append("틀 기록(json) 없음 → kjb_v3.py 로 글자를 얹지 않음")
+m = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) and not a.clip_only else None
+if a.clip_only: pass
+elif not m: fails.append("틀 기록(json) 없음 → kjb_v3.py 로 글자를 얹지 않음")
 elif m.get("sha1") != hashlib.sha1(open(a.img, "rb").read()).hexdigest(): fails.append("json 해시와 그림이 다름(나중에 고친 그림)")
 im = Image.open(a.img).convert("RGB")
 if im.size != (1280, 720): fails.append(f"크기 {im.size}")
@@ -87,9 +89,10 @@ if m:
         bx = v.get("box")
         if bx and min(bx[0], bx[1], W - bx[2], H - bx[3]) < EDGE:
             fails.append(f"글자 잘림: {k} 줄 상자 {bx} 가 가장자리 {EDGE}px 안")
-if g < .06: fails.append(f"윗줄 연두 픽셀 {g:.3f}")
-if w < .06: fails.append(f"흰 줄 픽셀 {w:.3f}")
-if y < .06: fails.append(f"노랑 줄 픽셀 {y:.3f}")
+if not a.clip_only:
+    if g < .06: fails.append(f"윗줄 연두 픽셀 {g:.3f}")
+    if w < .06: fails.append(f"흰 줄 픽셀 {w:.3f}")
+    if y < .06: fails.append(f"노랑 줄 픽셀 {y:.3f}")
 # 360px 판 + 벤치마킹 나란히
 s360 = im.resize((360, 203), Image.LANCZOS); p360 = os.path.join(out, base + "_360.jpg"); s360.save(p360, quality=90)
 tiles = [(base + (" 합격" if not fails else " 불합격"), s360)] + [(os.path.basename(b)[:30], Image.open(b).convert("RGB").resize((360, 203), Image.LANCZOS)) for b in a.bench[:3]]
