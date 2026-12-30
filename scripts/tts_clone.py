@@ -14,8 +14,15 @@ v2에서 빨라진 점 (projects/research/tts/LOCAL_TTS_FAST_1230.md):
   - 1차: 모든 덩어리를 한 번씩 만든다 → Whisper(large-v3-turbo, int8_float16)를 그 뒤에 한 번 올려 전부 받아 적는다.
     글자 차이(CER) --pass-cer 이하이고 문장 안 쉼 0.6초 이하이면 통과. 통과 못 한 덩어리만 묶어서 다시 만든다(--tries까지).
   - bf16 + sdpa 주의 집중 + torch.inference_mode.
-자르기·잇기·음량 규칙(NARRATION_QC 6장)은 v1과 같다:
-  - 마지막 소리(-55dB 위) 뒤 0.10초, 첫 소리 0.05초 앞에서 자르고 30ms 페이드. 덩어리 안 0.5초 넘는 무음은 0.42초로 줄임.
+v3(12-30 오후, projects/research/tts/LOCAL_TTS_FULL_1230.md) 끝 잘림·딸깍 수리:
+  - 끝은 마지막 말소리 뒤 소리가 실제로 -50dB 아래로 떨어진 지점 +0.12초에서 자르고 100ms 반코사인 페이드, 앞 15ms 페이드.
+    끝까지 안 떨어지면(Qwen이 말 도중에 끝냄) tail_cut → 다시 생성.
+  - 덩어리마다 seam_detect와 같은 기준(끝 잘림·앞 잘림·딸깍)으로 검사, 걸리면 다시 생성. 조용한 곳 딸깍은 ±1ms 직선으로 고쳐 봄.
+  - 덩어리 안 무음 줄이기 이음매는 15ms 등전력 크로스페이드.
+  - --must-hear '데려온,한 대도,닿지/다치': 받아쓰기에 그 낱말이 들려야 통과. --respell '닿지=>다치|…': 마지막 시도에서만 표기 바꿈.
+  - --srt-text 원래대본.txt: 자막 글만 원래 표기(숫자)로. 시각은 TTS 글과 글자 맞춤으로 찾는다.
+자르기·잇기·음량 규칙(NARRATION_QC 6장):
+  - 덩어리 안 0.5초 넘는 무음은 0.42초로 줄임.
   - 덩어리 사이 0.42초, 문단 사이 0.75초. 덩어리마다 같은 LUFS → 전체 -16 LUFS, 튀는 곳만 리미터(-1dBFS).
 --srt: 고른 덩어리를 받아 적을 때 얻은 Whisper 단어 시각(완성 wav와 같은 샘플, 위치만 옮김)을 대본 글자에 맞춰 자막을 만든다.
   NARRATION_QC 3장: 한 줄 18자·최대 2줄, 최소 1.5초, 초당 7자 이하(공백 제외), 자막 시작 = 실제 말 시작.
@@ -125,27 +132,84 @@ def chunks_of(par, max_sent=4, max_chars=160):
     return out
 
 
-def trim(a, sr, thr_db=-55.0, head=0.05, tail=0.10, fade=0.03):
+def _cos_fade(n, up):
+    """반코사인 페이드(끝이 완만해 '뚝 끊김'으로 들리지 않는다)."""
+    t = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, n))
+    return t if up else t[::-1]
+
+
+def trim(a, sr, thr_db=-55.0, end_db=-50.0, head=0.05, after=0.12, fade_in=0.015, fade_out=0.10):
+    """v3(12-30): 앞은 첫 소리 0.05초 앞, 뒤는 마지막 말소리(-40dB 위) 뒤에서 소리가 실제로 -50dB 아래로
+    떨어진 지점 + 0.12초에서 자르고, 끝 100ms·앞 15ms 반코사인 페이드.
+    끝까지 -50dB 아래로 안 떨어지면(생성이 말 도중에 끝남) tail_cut=True → 그 덩어리는 다시 만든다.
+    반환: (잘린 음성, tail_cut)"""
     win = int(0.01 * sr)
     n = len(a) // win
     if n == 0:
-        return a
-    rms = np.sqrt(np.mean(a[: n * win].reshape(n, win) ** 2, axis=1) + 1e-12)
-    loud = np.where(20 * np.log10(rms) > thr_db)[0]
+        return a, False
+    db = 20 * np.log10(np.sqrt(np.mean(a[: n * win].reshape(n, win) ** 2, axis=1) + 1e-12))
+    loud = np.where(db > thr_db)[0]
     if len(loud) == 0:
-        return a
+        return a, False
     s = max(0, loud[0] * win - int(head * sr))
-    e = min(len(a), (loud[-1] + 1) * win + int(tail * sr))
+    speech = np.where(db > -40)[0]
+    k = speech[-1] if len(speech) else loud[-1]
+    while k < n and db[k] >= end_db:
+        k += 1
+    # 생성이 말하는 도중에 배열이 끝남(마지막 30ms가 -35dB 위) = 진짜 끝 잘림 → 다시 생성
+    tail_cut = bool(20 * np.log10(np.sqrt(np.mean(a[-int(0.03 * sr):] ** 2)) + 1e-12) > -35)
+    cross = min(len(a), k * win)  # 소리가 -50dB 아래로 떨어진 곳(Qwen은 여기서 뚝 끊기는 일이 많다)
+    e = min(len(a), cross + int(after * sr))
     b = a[s:e].copy()
-    f = min(int(fade * sr), len(b) // 2)
-    if f > 0:
-        b[:f] *= np.linspace(0, 1, f)
-        b[-f:] *= np.linspace(1, 0, f)
-    return b
+    c = cross - s  # 끝 페이드는 이 지점에서 0이 되게(앞 100ms 동안 반코사인으로 줄인다), 그 뒤는 무음
+    fo = min(int(fade_out * sr), max(2, c // 3))
+    if c > fo:
+        b[c - fo:c] *= _cos_fade(fo, False)
+        b[c:] = 0.0
+    fi = min(int(fade_in * sr), len(b) // 4)
+    pre = loud[0] * win - s  # 앞: 첫 소리 앞 여유 구간 전체를 반코사인으로 키워 그 안의 잡음·딸깍을 누른다
+    fi = max(fi, min(pre, len(b) // 4))
+    if fi > 1:
+        b[:fi] *= _cos_fade(fi, True)
+    return b, tail_cut
 
 
-def compress_pauses(a, sr, thr_db=-50.0, max_len=0.5, keep=0.42):
-    """덩어리 안 완전 무음(thr_db 아래)이 max_len초보다 길면 keep초로 줄인다(앞뒤 반씩 남기고 20ms 크로스페이드)."""
+def soft_gate(a, sr, thr_db=-50.0, floor_db=-20.0, hold=0.03, smooth=0.02):
+    """말소리가 없는 조용한 곳(-50dB 아래)만 20dB 더 줄인다. 쉼 속 외톨이 딸깍·잡음을 들리지 않게(말소리는 그대로)."""
+    win = int(0.005 * sr)
+    n = len(a) // win
+    if n < 3:
+        return a
+    db = 20 * np.log10(np.sqrt(np.mean(a[: n * win].reshape(n, win) ** 2, axis=1)) + 1e-12)
+    on = db > thr_db
+    h = max(1, int(hold / 0.005))
+    from scipy.ndimage import maximum_filter1d, uniform_filter1d
+    on = maximum_filter1d(on.astype(np.float32), size=2 * h + 1)
+    g = np.where(on > 0, 1.0, 10 ** (floor_db / 20)).astype(np.float32)
+    g = uniform_filter1d(g, size=max(1, int(smooth / 0.005)))
+    gs = np.repeat(g, win)
+    gs = np.concatenate([gs, np.full(len(a) - len(gs), gs[-1], np.float32)])
+    return a * gs
+
+
+def xfade_concat(parts, xf):
+    """조각을 xf샘플 등전력 크로스페이드로 잇는다(이음매 딸깍 방지)."""
+    out = parts[0].astype(np.float32).copy()
+    w_in = np.sin(np.linspace(0, np.pi / 2, xf)).astype(np.float32)
+    w_out = np.cos(np.linspace(0, np.pi / 2, xf)).astype(np.float32)
+    for p in parts[1:]:
+        p = p.astype(np.float32)
+        x = min(xf, len(out), len(p))
+        if x < 2:
+            out = np.concatenate([out, p])
+            continue
+        mid = out[-x:] * w_out[-x:] + p[:x] * w_in[:x]
+        out = np.concatenate([out[:-x], mid, p[x:]])
+    return out
+
+
+def compress_pauses(a, sr, thr_db=-50.0, max_len=0.5, keep=0.42, xf_s=0.015):
+    """덩어리 안 완전 무음(thr_db 아래)이 max_len초보다 길면 keep초로 줄인다(앞뒤 반씩 남기고 15ms 크로스페이드로 잇기)."""
     win = int(0.01 * sr)
     n = len(a) // win
     if n == 0:
@@ -162,18 +226,92 @@ def compress_pauses(a, sr, thr_db=-50.0, max_len=0.5, keep=0.42):
             s = None
     if not runs:
         return a
-    half, xf = int(keep * sr / 2), int(0.02 * sr)
-    out, pos = [], 0
+    half, xf = int(keep * sr / 2), int(xf_s * sr)
+    parts, pos = [], 0
     for rs, re_ in runs:
-        out.append(a[pos: rs + half])
-        tail = a[re_ - half: re_].copy()
-        tail[:xf] *= np.linspace(0, 1, xf)
-        out[-1] = out[-1].copy()
-        out[-1][-xf:] *= np.linspace(1, 0, xf)
-        out.append(tail)
-        pos = re_
-    out.append(a[pos:])
-    return np.concatenate(out)
+        parts.append(a[pos: rs + half + xf])
+        pos = re_ - half
+    parts.append(a[pos:])
+    return xfade_concat(parts, xf)
+
+
+def seam_issues(a, sr, pad=0.15):
+    """seam_detect.py와 같은 기준(44.1kHz, 2.5ms 칸)으로 덩어리 하나를 검사한다. 앞뒤에 무음을 붙여 이음매처럼 본다.
+    반환: {'cut_end':[초], 'cut_start':[초], 'click':[초]} (덩어리 안 시각)"""
+    from math import gcd
+    from scipy.signal import resample_poly
+    S = 44100
+    g = gcd(S, sr)
+    x = resample_poly(a.astype(np.float64), S // g, sr // g).astype(np.float32) if sr != S else a
+    p = int(pad * S)
+    x = np.concatenate([np.zeros(p, np.float32), x, np.zeros(p, np.float32)])
+    H, W = 110, 8
+    n = len(x) // H
+    e = 20 * np.log10(np.sqrt(np.mean(x[: n * H].reshape(n, H) ** 2, 1)) + 1e-9)
+    res = {"cut_end": [], "cut_start": [], "click": []}
+    for k in range(W, n - W):
+        mn = e[k + 1: k + 1 + W].min()
+        if e[k] > -30 and mn < -65 and e[k] - mn > 30:
+            t = k * H / S - pad
+            if not res["cut_end"] or t - res["cut_end"][-1] > 0.05:
+                res["cut_end"].append(round(t, 3))
+    for k in range(5, n):
+        if e[k] > -18 and e[k - 5:k].min() < -65:
+            t = k * H / S - pad
+            if not res["cut_start"] or t - res["cut_start"][-1] > 0.05:
+                res["cut_start"].append(round(t, 3))
+    d2 = np.abs(np.diff(x, 2))
+    B = int(.05 * S)
+    m = len(d2) // B
+    for b in range(1, m - 1):
+        seg = d2[b * B:(b + 1) * B]
+        ctx = np.concatenate([d2[(b - 1) * B:b * B], d2[(b + 1) * B:(b + 2) * B]])
+        pk = int(np.argmax(seg))
+        v = seg[pk]
+        ref = np.sqrt(np.mean(ctx ** 2)) + 1e-7
+        loc = np.sqrt(np.mean(seg ** 2)) + 1e-7
+        lvl = 20 * np.log10(np.sqrt(np.mean(x[b * B:(b + 1) * B] ** 2)) + 1e-9)
+        c0 = b * B + pk
+        d1 = np.abs(np.diff(x[max(0, c0 - 44):c0 + 46]))
+        sharp = v / (d1.max() + 1e-9)
+        if v > 14 * ref and v > 8 * loc and v > 2e-3 and lvl < -45 and sharp > 0.5:
+            res["click"].append(round(c0 / S - pad, 3))
+    return res
+
+
+def declick(a, sr, times, half_ms=1.0):
+    """조용한 곳의 외톨이 딸깍만 고친다: 뾰족점 앞뒤 ±1ms를 양끝 사이 직선으로 바꾼다(-45dB 아래라 들리지 않는다)."""
+    b = a.copy()
+    h = max(2, int(half_ms / 1000 * sr))
+    for t in times:
+        c = int(round(t * sr))
+        s, e = max(0, c - h), min(len(b) - 1, c + h)
+        if e - s > 2:
+            b[s:e + 1] = np.linspace(b[s], b[e], e - s + 1)
+    return b
+
+
+def parse_must_hear(spec):
+    """'데려온,한 대도,닿지/다치' → [(대본 표기, [들려야 할 표기들])]"""
+    out = []
+    for item in [x.strip() for x in (spec or "").split(",") if x.strip()]:
+        alts = [x.strip() for x in item.split("/") if x.strip()]
+        out.append((alts[0], alts))
+    return out
+
+
+def parse_respell(spec):
+    """'닿지=>다치|데려온=>데려 온' → [(원래, 바꿀 글)] (마지막 시도에서 그 낱말이 안 들린 덩어리만 표기를 바꿔 다시 만든다)"""
+    out = []
+    for item in [x for x in (spec or "").split("|") if "=>" in x]:
+        a, b = item.split("=>", 1)
+        out.append((a.strip(), b.strip()))
+    return out
+
+
+def must_hear_fail(text, heard, terms):
+    h = nospace(read_numbers(heard))
+    return [t for t, alts in terms if nospace(t) in nospace(text) and not any(nospace(read_numbers(x)) in h for x in alts)]
 
 
 def limit(y, sr, ceil=0.89, look=0.005, release=0.05):
@@ -222,13 +360,22 @@ def split_lines(text, maxc=18):
         n += 1
 
 
-def cues_for_chunk(chunk_text, words, offset, maxc=18):
+def cues_for_chunk(chunk_text, words, offset, maxc=18, disp_text=None):
     """chunk_text의 문장·줄마다 Whisper 단어 시각(offset 더함)으로 시작·끝을 잰다.
+    disp_text가 있으면 자막 글은 그 표기(원래 대본의 숫자 표기 등)로 쓰고, 시각은 TTS 글과 맞춰 찾는다.
     words: [(word, start, end)] (덩어리 안 시각). 반환: [{text, start, end}] — 줄 단위."""
     lines = []
-    for s in split_sentences(chunk_text):
+    for s in split_sentences(disp_text or chunk_text):
         lines += split_lines(s, maxc)
-    script = "".join(nospace(l) for l in lines)
+    script = nospace(chunk_text)
+    dmap = None
+    if disp_text:
+        disp = "".join(nospace(l) for l in lines)
+        dmap = {}
+        sm = difflib.SequenceMatcher(None, disp, script, autojunk=False)
+        for b in sm.get_matching_blocks():
+            for k in range(b.size):
+                dmap[b.a + k] = b.b + k
     heard, char_w = "", []
     for i, (w, _, _) in enumerate(words):
         t = nospace(read_numbers(w))
@@ -243,7 +390,10 @@ def cues_for_chunk(chunk_text, words, offset, maxc=18):
     out, pos = [], 0
     for l in lines:
         n = len(nospace(l))
-        idx = [mp[p] for p in range(pos, pos + n) if p in mp]
+        if dmap is not None:
+            idx = [mp[dmap[p]] for p in range(pos, pos + n) if p in dmap and dmap[p] in mp]
+        else:
+            idx = [mp[p] for p in range(pos, pos + n) if p in mp]
         pos += n
         if idx:
             out.append({"text": l, "start": offset + words[idx[0]][1], "end": offset + words[idx[-1]][2]})
@@ -327,6 +477,10 @@ def build_srt(lines, maxc=18, min_dur=1.5, max_cps=7.0, max_hold=0.6):
         if end - c["start"] < min_dur:
             end = c["start"] + min_dur if nxt is None else min(c["start"] + min_dur, nxt)
         c["show_end"] = max(end, c["end"])  # 말이 끝나기 전에 사라지지 않게
+        if nxt is not None:  # 다음 자막과 겹치지 않게(파형 시작점으로 당겨진 다음 줄이 앞 줄 끝보다 이를 수 있다)
+            c["show_end"] = max(c["start"] + 0.3, min(c["show_end"], nxt))
+            if nxt < c["show_end"]:
+                cues[i + 1]["start"] = c["show_end"]
     bad = []
     for i, c in enumerate(cues):
         dur = c["show_end"] - c["start"]
@@ -337,10 +491,36 @@ def build_srt(lines, maxc=18, min_dur=1.5, max_cps=7.0, max_hold=0.6):
     return cues, bad
 
 
-def make_srt(texts, words_l, offsets, y, sr, srt_path, paras):
+def display_chunks(plan, paras, disp_file):
+    """--srt-text: 자막에 쓸 원래 표기 대본(숫자 등). 문단(빈 줄, 빈 줄이 없으면 줄 단위)·문장 수가 TTS 대본과 같아야 한다.
+    덩어리마다 같은 문장들의 원래 표기를 돌려준다. 문장 수가 다른 문단은 TTS 글을 그대로 쓴다."""
+    raw = Path(disp_file).read_text(encoding="utf-8-sig").strip()
+    dp = [p.strip() for p in re.split(r"\n\s*\n", raw) if p.strip()]
+    if len(dp) != len(paras):
+        dp = [l.strip() for l in raw.splitlines() if l.strip()]
+    out, warn, used = [], [], {}
+    for pi, chunk in plan:
+        n = len(split_sentences(chunk))
+        ds = split_sentences(" ".join(dp[pi].split())) if pi < len(dp) else []
+        ts_ = split_sentences(" ".join(paras[pi].split()))
+        if len(ds) != len(ts_):
+            if pi not in used:
+                warn.append(pi + 1)
+            used[pi] = used.get(pi, 0) + n
+            out.append(None)
+            continue
+        k = used.get(pi, 0)
+        out.append(" ".join(ds[k:k + n]))
+        used[pi] = k + n
+    if len(dp) != len(paras) or warn:
+        log(f"자막 표기 대본: 문단 {len(dp)}/{len(paras)}, 문장 수가 달라 TTS 글을 쓴 문단 {warn}")
+    return out
+
+
+def make_srt(texts, words_l, offsets, y, sr, srt_path, paras, disp=None):
     lines = []
-    for t, w, o in zip(texts, words_l, offsets):
-        lines += cues_for_chunk(t, w, o)
+    for i, (t, w, o) in enumerate(zip(texts, words_l, offsets)):
+        lines += cues_for_chunk(t, w, o, disp_text=disp[i] if disp else None)
     moved = snap_onsets(lines, y, sr)
     cues, bad = build_srt(lines)
     with open(srt_path, "w", encoding="utf-8") as f:
@@ -386,10 +566,19 @@ def main():
     ap.add_argument("--whisper-compute", default="int8_float16")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--srt-only", action="store_true", help="--out의 wav·json으로 자막만 다시 만든다")
+    ap.add_argument("--srt-text", default=None, help="자막 글만 이 대본의 표기(숫자 등)로. 문단·문장 수가 같아야 함")
+    ap.add_argument("--must-hear", default=None, help="'데려온,한 대도,닿지/다치' 덩어리에 있으면 받아쓰기에 들려야 통과")
+    ap.add_argument("--respell", default=None, help="'닿지=>다치|…' 마지막 시도에서 안 들린 낱말만 표기를 바꿔 생성")
+    ap.add_argument("--no-seam-check", action="store_true", help="덩어리마다 끝 잘림·딸깍 검사를 하지 않는다")
     args = ap.parse_args()
+    terms = parse_must_hear(args.must_hear)
+    respell = parse_respell(args.respell)
+    for a_, b_ in respell:  # 바꾼 표기로 들려도 통과
+        terms = [(t, alts + ([b_] if nospace(a_) in nospace(t) or nospace(t) in nospace(a_) else [])) for t, alts in terms]
 
-    import torch
+    import torch, warnings
     import pyloudnorm as pyln
+    warnings.filterwarnings("ignore", message="Possible clipped samples")
 
     T = {}
     t0 = time.time()
@@ -456,7 +645,9 @@ def main():
             else:
                 s0 = int(c["start"] * sr)
                 words_l.append(stt(y[s0: s0 + int(c["dur"] * sr)], sr)[1])
-        j["srt"] = make_srt(texts, words_l, offs, y, sr, args.srt, paras)
+        plan0 = [(pi, c) for pi, p in enumerate(paras) for c in chunks_of(" ".join(p.split()), args.max_sent)]
+        disp = display_chunks(plan0, paras, args.srt_text) if args.srt_text and len(plan0) == len(texts) else None
+        j["srt"] = make_srt(texts, words_l, offs, y, sr, args.srt, paras, disp)
         jp.write_text(json.dumps(j, ensure_ascii=False, indent=1), encoding="utf-8")
         log(f"자막만 다시: {j['srt']}")
         return
@@ -485,14 +676,27 @@ def main():
     T["load_s"] = round(time.time() - t0, 1)
 
     sr = None
-    best = [None] * len(plan)  # (score, audio, heard, cer, gap, words, try)
+    best = [None] * len(plan)  # dict(score, a, heard, cer, gap, words, try, issues, text)
     first_pass = []
     t_gen = t_stt = 0.0
     n_gen = 0
     pending = list(range(len(plan)))
+
+    def ok(b):
+        return b["cer"] <= args.pass_cer and b["gap"] <= 0.6 and not b["issues"]
+
     for rnd in range(args.tries):
         if not pending:
             break
+        # 마지막 시도: 들려야 할 낱말이 안 들린 덩어리는 --respell 표기로 바꿔 만든다
+        gen_text = {}
+        for k in pending:
+            t = plan[k][1]
+            if rnd == args.tries - 1 and rnd > 0 and best[k] and best[k]["issues"].get("must_hear"):
+                for a_, b_ in respell:
+                    if any(nospace(a_) in nospace(x) or nospace(x) in nospace(a_) for x in best[k]["issues"]["must_hear"]):
+                        t = t.replace(a_, b_)
+            gen_text[k] = t
         # 생성: 묶음으로 (Whisper는 CPU 메모리로 비켜 둔다)
         whisper_to_cpu()
         t1 = time.time()
@@ -500,32 +704,61 @@ def main():
         for bi in range(0, len(pending), args.batch):
             ks = pending[bi: bi + args.batch]
             torch.manual_seed(args.seed + 1000 * rnd + bi)
+            # 생성 길이 상한: Qwen이 끝을 못 내고 계속 만들면(기본 2048토큰=170초) 묶음 전체가 멈춘다.
+            # 말 속도 초당 5자(공백 제외) 기준 예상 길이의 1.8배 + 4초. 넘어서 잘리면 tail_cut으로 다시 만든다.
+            mx = max(len(nospace(gen_text[k])) for k in ks)
+            cap = int(12 * (mx / 5.0 * 1.8 + 4))
+            tb = time.time()
             with torch.inference_mode():
-                wavs, sr = m.generate_voice_clone(text=[plan[k][1] for k in ks], language=["Korean"] * len(ks),
-                                                  voice_clone_prompt=prompt)
+                wavs, sr = m.generate_voice_clone(text=[gen_text[k] for k in ks], language=["Korean"] * len(ks),
+                                                  voice_clone_prompt=prompt, max_new_tokens=cap)
             for k, w in zip(ks, wavs):
-                cands[k] = compress_pauses(trim(np.asarray(w, dtype=np.float32), sr), sr, keep=args.sent_pause)
+                a, tail_cut = trim(np.asarray(w, dtype=np.float32), sr)
+                a = soft_gate(compress_pauses(a, sr, keep=args.sent_pause), sr)
+                try:  # 완성본과 같은 크기에서 이음매를 재야 한다(작을 때 안 걸리던 끝 잘림이 키우면 걸림)
+                    a = pyln.normalize.loudness(a, pyln.Meter(sr).integrated_loudness(a), args.lufs).astype(np.float32)
+                except Exception:
+                    pass
+                cands[k] = (a, tail_cut)
             n_gen += len(ks)
-            log(f"  {rnd+1}차 생성 {min(bi + args.batch, len(pending))}/{len(pending)}")
+            log(f"  {rnd+1}차 생성 {min(bi + args.batch, len(pending))}/{len(pending)} ({time.time() - tb:.0f}초, "
+                f"상한 {cap}토큰, 길이 {[round(len(w) / sr, 1) for w in wavs]}초)")
         if dev == "cuda":
             torch.cuda.synchronize()
             torch.cuda.empty_cache()  # 묶음 생성 뒤 남은 캐시를 비워야 Whisper가 8GB 안에서 느려지지 않는다
         t_gen += time.time() - t1
-        # 받아 적기: 생성이 끝난 뒤 한 번에
+        # 받아 적기·이음매 검사: 생성이 끝난 뒤 한 번에
         t1 = time.time()
         for k in pending:
-            a = cands[k]
+            a, tail_cut = cands[k]
+            issues = {}
+            if tail_cut:
+                issues["tail_cut"] = True
+            if not args.no_seam_check:
+                si = seam_issues(a, sr)
+                if si["click"] and not si["cut_end"] and not si["cut_start"]:
+                    a = declick(a, sr, si["click"])  # 조용한 곳 딸깍은 고쳐 보고 다시 잰다
+                    si = seam_issues(a, sr)
+                issues.update({kk: v for kk, v in si.items() if v})
             heard, words = stt(a, sr)
-            c = cer(plan[k][1], heard)
+            c = cer(gen_text[k], heard)
+            mh = must_hear_fail(plan[k][1], heard, terms)
+            if mh:
+                issues["must_hear"] = mh
+                log(f"    덩어리 {k} 안 들린 낱말 {mh} | 생성 글: {gen_text[k][:50]}… | 들린 글: {heard[:80]}")
             gap = longest_inner_pause(a, sr)
-            score = c + (0.1 if gap > 0.6 else 0)
+            score = c + (0.1 if gap > 0.6 else 0) + 0.2 * bool(tail_cut) + 0.05 * sum(
+                len(v) for kk, v in issues.items() if kk in ("cut_end", "cut_start", "click")) + 0.04 * len(mh)
+            b = dict(score=score, a=a, heard=heard, cer=c, gap=gap, words=words, tr=rnd + 1, issues=issues,
+                     text=gen_text[k])
             if rnd == 0:
-                first_pass.append(c <= args.pass_cer and gap <= 0.6)
-            if best[k] is None or score < best[k][0]:
-                best[k] = (score, a, heard, c, gap, words, rnd + 1)
+                first_pass.append(ok(b))
+            if best[k] is None or score < best[k]["score"]:
+                best[k] = b
         t_stt += time.time() - t1
-        pending = [k for k in pending if not (best[k][3] <= args.pass_cer and best[k][4] <= 0.6)]
-        log(f"{rnd+1}차 끝: 통과 못 한 덩어리 {len(pending)}개 {pending}")
+        pending = [k for k in pending if not ok(best[k])]
+        log(f"{rnd+1}차 끝: 통과 못 한 덩어리 {len(pending)}개 " +
+            str({k: (round(best[k]['cer'], 3), list(best[k]['issues'])) for k in pending}))
     T["gen_s"], T["stt_s"], T["n_generated"] = round(t_gen, 1), round(t_stt, 1), n_gen
 
     # 잇기
@@ -534,7 +767,8 @@ def main():
     pieces, report, offsets, para_bounds = [], [], [], {}
     pos = 0
     for k, (pi, chunk) in enumerate(plan):
-        _, a, heard, c, gap, words, tr = best[k]
+        bk = best[k]
+        a, heard, c, gap, words, tr = bk["a"], bk["heard"], bk["cer"], bk["gap"], bk["words"], bk["tr"]
         try:
             a = pyln.normalize.loudness(a, meter.integrated_loudness(a), args.lufs)
         except Exception:
@@ -549,12 +783,25 @@ def main():
         pos += len(a)
         para_bounds[pi][1] = pos
         report.append({"i": k, "para": pi, "text": chunk, "heard": heard, "cer": round(c, 3), "try": tr,
+                       "issues": bk["issues"], **({"spoken_text": bk["text"]} if bk["text"] != chunk else {}),
                        "longest_pause": round(gap, 2), "start": round(offsets[-1], 3), "dur": round(len(a) / sr, 3),
                        "words": [[w, round(s + offsets[-1], 3), round(e + offsets[-1], 3)] for w, s, e in words]})
         log(f"[{k+1}/{len(plan)}] {tr}번째 CER {c:.1%} 쉼최대 {gap:.2f}s | {chunk[:30]}")
     y = np.concatenate(pieces)
     y = pyln.normalize.loudness(y, meter.integrated_loudness(y), args.lufs)
     y = limit(y, sr, ceil=0.89)
+    # 마지막: 완성본 전체를 이음매 기준으로 다시 재서 조용한 곳 딸깍만 고친다(덩어리 검사에서 빠진 것)
+    fixed_clicks, final_seam = 0, {}
+    if not args.no_seam_check:
+        for it in range(4):
+            si = seam_issues(y, sr, pad=0.0)
+            final_seam = {kk: len(v) for kk, v in si.items()}
+            if not si["click"]:
+                break
+            y = declick(y.astype(np.float32), sr, si["click"], half_ms=1.0 + 0.5 * it)
+            fixed_clicks += len(si["click"])
+        log(f"완성본 이음매(내부 검사): {final_seam}, 고친 딸깍 {fixed_clicks}")
+    T["final_seam"], T["fixed_clicks"] = final_seam, fixed_clicks
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     sf.write(str(out), y, sr, subtype="PCM_16")
@@ -576,7 +823,9 @@ def main():
         summary_extra["paras"] = paras_info
 
     if args.srt:
-        summary_extra["srt"] = make_srt([c for _, c in plan], [b[5] for b in best], offsets, y, sr, args.srt, paras)
+        disp = display_chunks(plan, paras, args.srt_text) if args.srt_text else None
+        summary_extra["srt"] = make_srt([c for _, c in plan], [b["words"] for b in best], offsets, y, sr, args.srt,
+                                        paras, disp)
     T["assemble_s"] = round(time.time() - t1, 1)
 
     took = time.time() - t0
@@ -589,6 +838,7 @@ def main():
                "lufs": round(meter.integrated_loudness(y), 1),
                "mean_cer": round(float(np.mean([r["cer"] for r in report])), 3),
                "bad_chunks": [r["i"] for r in report if r["cer"] > 0.15 or r["longest_pause"] > 0.6],
+               "chunks_with_issues": {r["i"]: r["issues"] for r in report if r["issues"]},
                "gpu_peak_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2) if dev == "cuda" else None,
                **summary_extra, "chunks": report}
     out.with_suffix(".json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
