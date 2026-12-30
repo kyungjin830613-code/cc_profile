@@ -1,0 +1,42 @@
+{
+ "channel": "인물클립",
+ "aliases": [
+  "person_clip",
+  "13.1cm형"
+ ],
+ "benchmark": "@13.1cm: 해외 유튜버 한 명 원본을 잘라 한국어 번역 대사 자막(가운데, 노랑/하늘), 화면 제목 없음, 29~52초, 업로드 제목은 별명+짧은 한 줄",
+ "source_rule": "CC BY 인물 영상만(cc_find.py). 원본 속 제3자 화면(밈·방송 삽입)은 잘라 내거나 그 구간 안 씀",
+ "nickname": "빨간수염 형님 (Red Beard Ops)",
+ "base_plan": {
+  "template": "fullscreen",
+  "title": [],
+  "bgm": "light",
+  "style": {
+   "caption": {
+    "y": 1230,
+    "size": 66,
+    "color": "#FFE14D",
+    "accent": "#7FF3FF",
+    "max_chars": 14,
+    "max_lines": 1
+   }
+  },
+  "voice": {
+   "engine": "none"
+  },
+  "caption_chunk": 16
+ },
+ "steps": [
+  "cc_find → yt-dlp 받기",
+  "자막 429면 en_transcribe.py(CPU small)",
+  "대본에서 반전 구간 4~6개 고르기 + 번역(리야)",
+  "rank_batch.py(make_fast+post_qc)"
+ ],
+ "post": {
+  "lufs": -15,
+  "dur": [
+   29,
+   55
+  ]
+ }
+}

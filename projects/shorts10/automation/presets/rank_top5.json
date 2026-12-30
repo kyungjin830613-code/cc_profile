@@ -1,0 +1,77 @@
+{
+ "channel": "랭킹TOP5",
+ "aliases": [
+  "rank_top5",
+  "랭킹형"
+ ],
+ "benchmark": "바코드랩 a5RAxWU7LGQ 랭킹형 본보기(빈 1위·번호 처음부터 전부·글자 4자리·휙/쿵·목소리 없음·25~40초)",
+ "source_rule": "유튜브 CC BY만(cc_find.py, 720p 이상, 모음·랭킹·재업로드 제목 제외), 원본마다 권리 표",
+ "safe_area": "위 15%(288px)·아래 25%(1440px~)·오른쪽 15%(918px~) 글자 없음",
+ "base_plan": {
+  "template": "ranking",
+  "voice": {
+   "engine": "none"
+  },
+  "bgm": "funny",
+  "style": {
+   "title_box": {
+    "x": 24,
+    "y": 296,
+    "w": 1032,
+    "h": 262,
+    "radius": 32,
+    "color": "#1E1E1E",
+    "alpha": 215
+   },
+   "label": {
+    "x": "center",
+    "y": 312,
+    "font": "jalnan_gothic",
+    "size": 30,
+    "color": "#FFFFFF"
+   },
+   "title": {
+    "y": 362
+   },
+   "rank_list": {
+    "x": 44,
+    "y": 640,
+    "step": 120,
+    "num_size": 72,
+    "label_size": 44,
+    "num_colors": [
+     "#FF3355",
+     "#3EA6FF",
+     "#FFD400",
+     "#FFFFFF",
+     "#FFFFFF"
+    ]
+   },
+   "caption": {
+    "y": 1300,
+    "size": 62,
+    "max_chars": 12,
+    "max_lines": 1
+   }
+  }
+ },
+ "scene_rule": {
+  "mode": "silent",
+  "rank_start_sfx": "Whoosh Transition 1",
+  "punch_sfx": "VINE BOOM SFX",
+  "rank1_label": ""
+ },
+ "post": {
+  "lufs": -16,
+  "dur": [
+   25,
+   40
+  ]
+ },
+ "qc": {
+  "dur_min": 25,
+  "dur_max": 40,
+  "lufs_min": -17,
+  "lufs_max": -15
+ }
+}
