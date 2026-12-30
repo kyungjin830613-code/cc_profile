@@ -11,6 +11,10 @@ python thumb_gate.py 썸네일.jpg [--bench 벤치1.jpg 벤치2.jpg 벤치3.jpg]
  4. 흰 줄·노랑 줄: 각 14~26자, 글씨 높이 ≥ 9.5%, 가로 ≥ 1100px
  5. 그림 실측: 위 13% 안 연두 글자 픽셀 ≥ 6%, 아래 11% 안 노랑 글자 픽셀 ≥ 6%, 그 위 11% 안 흰 글자 픽셀 ≥ 6%
  6. 휴대폰 크기 360px 판과 벤치마킹 상위 3개 나란히 비교판 저장(사람 눈 확인용)
+ 7. (12-30) 글자 잘림 검사: 글자 픽셀(연두·흰·노랑 채움 + 그 둘레 검은 테두리)이 위·아래·왼쪽·오른쪽 가장자리
+    24px 안에 있으면 불합격. json 의 줄 상자도 같은 기준. 사장님 원문(12-30) "너 왜 글씨를 이따위로 썸네일에 너 이거 보이냐?"
+    — 옛 틀은 윗줄을 y=10 에 놓아 테두리가 위 가장자리 14px 에 붙었고, 노랑 줄 상자는 724px(화면 밖)까지 내려갔는데
+    관문은 json 숫자(글씨 높이·폭)만 보고 가장자리 여백은 보지 않아 통과시켰다.
 (12-27 리야 최종 지시: '아래 줄 8~10자·오른쪽 아래 비우기'는 취소 — 벤치마킹도 재생시간 칸과 겹침)
 """
 import argparse, hashlib, json, os, re, sys
@@ -51,6 +55,38 @@ g = ratio(im, (0, 0, W, int(H * .13)), lambda p: p[1] > 200 and p[0] < 150 and p
 y = ratio(im, (0, int(H * .89), W, H), lambda p: p[0] > 220 and p[1] > 200 and p[2] < 90)
 w = ratio(im, (0, int(H * .77), W, int(H * .88)), lambda p: p[0] > 235 and p[1] > 235 and p[2] > 235)
 info["px"] = {"green_top": round(g, 3), "white_l1": round(w, 3), "yellow_l2": round(y, 3)}
+# 7. 글자 잘림 검사 (가장자리 24px)
+EDGE, EDGE_MAX = 24, 30  # 띠 안 글자 픽셀 30개 넘으면 불합격
+import numpy as np
+A = np.asarray(im).astype(np.int16); R_, G_, B_ = A[..., 0], A[..., 1], A[..., 2]
+txt = ((G_ > 200) & (R_ < 160) & (B_ < 150)) | ((R_ > 220) & (G_ > 200) & (B_ < 90)) | ((R_ > 235) & (G_ > 235) & (B_ > 235))
+blk = (R_ < 45) & (G_ < 45) & (B_ < 45)
+# 글자색 픽셀 중 '검은 테두리와 붙은 것'만 글자로 봄(배경의 흰 물건 오검출 줄이기)
+pad2 = np.pad(blk, 3); nb = np.zeros_like(blk)
+for dy in (-3, 0, 3):
+    for dx in (-3, 0, 3):
+        nb |= pad2[3 + dy:3 + dy + H, 3 + dx:3 + dx + W]
+near = np.zeros_like(txt)  # 글자 채움에서 11px 안의 검은 픽셀 = 테두리
+pad = np.pad(txt & nb, 11)
+for dy in range(-11, 12, 2):
+    for dx in range(-11, 12, 2):
+        near |= pad[11 + dy:11 + dy + H, 11 + dx:11 + dx + W]
+glyph = (txt & nb) | (blk & near)
+# 왼쪽·오른쪽은 글자 줄이 있는 높이만 본다(배경 가방·옷의 흰 무늬 오검출 방지). 글자 줄 = 테두리 붙은 글자색이 한 줄에 250px 넘는 행 ±12px
+trow = (txt & nb).sum(1) > 250
+trow = np.convolve(trow.astype(int), np.ones(25, int), "same") > 0
+bands = {"위": glyph[:EDGE, :], "아래": glyph[H - EDGE:, :], "왼쪽": glyph[trow, :EDGE], "오른쪽": glyph[trow, W - EDGE:]}
+edge = {k: int(v.sum()) for k, v in bands.items()}
+rows = np.where((txt & nb)[:200].sum(1) > 15)[0]
+info["edge_px"] = edge
+info["top_text_first_row"] = int(rows.min()) if len(rows) else None
+for k, n in edge.items():
+    if n > EDGE_MAX: fails.append(f"글자 잘림: {k} 가장자리 {EDGE}px 안 글자 픽셀 {n}")
+if m:
+    for k, v in m["lines"].items():
+        bx = v.get("box")
+        if bx and min(bx[0], bx[1], W - bx[2], H - bx[3]) < EDGE:
+            fails.append(f"글자 잘림: {k} 줄 상자 {bx} 가 가장자리 {EDGE}px 안")
 if g < .06: fails.append(f"윗줄 연두 픽셀 {g:.3f}")
 if w < .06: fails.append(f"흰 줄 픽셀 {w:.3f}")
 if y < .06: fails.append(f"노랑 줄 픽셀 {y:.3f}")

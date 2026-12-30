@@ -27,10 +27,13 @@ GREEN, WHITE, YELLOW, BLACK, RED = (92, 242, 74), (255, 255, 255), (255, 240, 0)
 FONTS = ["C:/Windows/Fonts/BlackHanSans-Regular.ttf", os.path.expanduser("~/.fonts/BlackHanSans-Regular.ttf"),
          "D:/롱폼생성기/fonts/BlackHanSans-Regular.ttf",
          os.path.join(os.path.dirname(os.path.abspath(__file__)), "BlackHanSans-Regular.ttf")]
+# (12-30) 사장님 원문 "너 왜 글씨를 이따위로 썸네일에 너 이거 보이냐?" — 윗줄이 위 가장자리(y=10)에 붙어 잘려 보이고 작았음.
+# 이제 모든 글자(테두리 포함)는 가장자리에서 SAFE px 안쪽, 윗줄 글씨 높이 86→100px(벤치마킹 상위 중앙값 약 13% 이상).
+SAFE = 28  # thumb_gate 잘림 검사 기준 24px + 여유 4px
 SPEC = {  # 줄: (글씨 높이 px, 테두리, 목표 폭, 최소 글자, 최대 글자)
-    "top": (86, 9, 1250, 12, 22),
-    "l1": (72, 8, 1250, 14, 26),
-    "l2": (72, 8, 1250, 14, 26),
+    "top": (100, 9, W - 2 * SAFE, 12, 22),
+    "l1": (72, 8, W - 2 * SAFE, 14, 26),
+    "l2": (72, 8, W - 2 * SAFE, 14, 26),
 }
 XMIN, XMAX = 0.55, 1.15
 
@@ -118,8 +121,8 @@ def main():
 
     # 위·아래 그늘(글자 읽힘용, 벤치마킹도 글자 뒤가 어두움)
     shade = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(shade)
-    for yy in range(130):
-        sd.line([(0, yy), (W, yy)], fill=(0, 0, 0, int(150 * (1 - yy / 130))))
+    for yy in range(170):
+        sd.line([(0, yy), (W, yy)], fill=(0, 0, 0, int(150 * (1 - yy / 170))))
     for yy in range(H - 210, H):
         sd.line([(0, yy), (W, yy)], fill=(0, 0, 0, int(190 * ((yy - (H - 210)) / 210) ** 0.8)))
     im = Image.alpha_composite(im, shade)
@@ -132,17 +135,23 @@ def main():
     for txt, lx, ly in a.label:
         d.text((int(lx), int(ly)), txt, font=lf, fill=YELLOW, stroke_width=5, stroke_fill=BLACK)
 
-    meta = {"top": a.top, "l1": a.l1, "l2": a.l2, "lines": {}}
-    ys = {"top": 10, "l1": H - 166, "l2": H - 88}
+    meta = {"top": a.top, "l1": a.l1, "l2": a.l2, "lines": {}, "safe": SAFE}
     cols = {"top": GREEN, "l1": WHITE, "l2": YELLOW}
+    imgs = {k: line_img(getattr(a, k), font, SPEC[k][0], SPEC[k][1], cols[k], SPEC[k][2]) for k in ("top", "l1", "l2")}
+    # 줄 그림에는 위·아래·좌우 2px 빈 여백이 있음 → 글자(테두리 포함)가 정확히 SAFE 안쪽에 오도록 배치
+    ys = {"top": SAFE - 2}
+    ys["l2"] = H - SAFE - imgs["l2"][0].height + 2
+    ys["l1"] = ys["l2"] - 78
     for k in ("top", "l1", "l2"):
-        cap, st, tw, _, _ = SPEC[k]
-        li, sx, capx = line_img(getattr(a, k), font, cap, st, cols[k], tw)
+        li, sx, capx = imgs[k]
         lx = (W - li.width) // 2
         im.alpha_composite(li, (lx, ys[k]))
+        box = [lx + 2, ys[k] + 2, lx + li.width - 2, ys[k] + li.height - 2]  # 글자 테두리까지의 실제 상자
+        if min(box[0], box[1], W - box[2], H - box[3]) < 24:
+            die(f"{k} 글자가 가장자리 24px 안에 들어감 {box}")
         meta["lines"][k] = {"text": getattr(a, k), "chars": len(core(getattr(a, k))), "cap_px": capx,
                             "cap_pct": round(capx / H * 100, 1), "width_px": li.width, "x_scale": round(sx, 2),
-                            "box": [lx, ys[k], lx + li.width, ys[k] + li.height]}
+                            "box": box}
     out = im.convert("RGB")
     out.save(a.out, quality=93)
     meta["sha1"] = hashlib.sha1(open(a.out, "rb").read()).hexdigest()
