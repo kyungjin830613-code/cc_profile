@@ -18,6 +18,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--preset", required=True)
 ap.add_argument("--out", required=True)
 ap.add_argument("--cap", default="")
+ap.add_argument("--cap-times", default="1.5,14,28")
 ap.add_argument("works", nargs="+")
 a = ap.parse_args()
 sys.path.insert(0, str(ROOT))
@@ -52,7 +53,7 @@ for w in a.works:
     cmd = [sys.executable, str(ROOT / "post_qc.py"), str(out), "--lufs", str(pre["post"]["lufs"]), "--dur",
            *map(str, pre["post"]["dur"]), "--srcs", ",".join(srcs)]
     if a.cap:
-        cmd += ["--cap", a.cap, "--cap-times", "1.5,14,28"]
+        cmd += ["--cap", a.cap, "--cap-times", a.cap_times]
     q = json.loads(subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8").stdout.strip().splitlines()[-1])
     t2 = time.time()
     Path(a.out).mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,26 @@
+{
+ "channel": "공감클립형",
+ "aliases": ["gonggam_clip", "말또안돼형", "후딱한톨형"],
+ "benchmark": "말또안돼(UCjdL3SWgucc3PeoAL-Y_W1A, 구독 1.37만, 중앙값 4.2만, 하루 1.33편, 9~22초): 흰 배경+검정 굵은 2줄 제목(위 13%)+가운데 영상+흰/노랑/빨강 기울임 자막. 후딱한톨(UCZAy0CyhKmhchuC_B8IwfCA, 구독 1.6만, 중앙값 22.7만, 100만+ 5편, 하루 1.78편, 15~40초 중앙 26초): 검정 배경+2줄 제목(흰+초록)+둥근 모서리 영상+색 테두리·빛 자막. 제목 말투 '~하면 무조건 공감', '~ㅋㅋ'",
+ "source_rule": "CC BY 일상 영상만. 아이돌·방송 영상 금지. 원본 채팅·남의 이름은 잘라 냄",
+ "base_plan": {
+  "template": "black_round",
+  "bgm": "funny",
+  "style": {
+   "title": {"y": 300, "gap": 8,
+             "lines": [{"font": "jalnan", "size": 70, "color": "#FFFFFF", "track": -0.02},
+                       {"font": "jalnan", "size": 70, "color": "#3CFF3C", "track": -0.02}]},
+   "media": {"x": 54, "y": 500, "w": 972, "h": 972, "radius": 44},
+   "caption": {"anchor": "abs", "y": 1250, "size": 70, "color": "#FFFFFF", "accent": "#FFE14D",
+               "stroke": 9, "max_chars": 12, "max_lines": 1}
+  },
+  "voice": {"engine": "none"},
+  "caption_chunk": 14
+ },
+ "measure": {
+  "maltto": "12.5초, 흰 배경, 제목 위 13%, 영상 가운데, 기울임 자막, 원본 소리",
+  "huttak": "29초, 검정 배경, 제목 2줄(흰+초록), 둥근 영상, 빛 테두리 자막, 원본 소리+작은 음악",
+  "merge_note": "후딱한톨 틀 = 대환장 틀(검정 띠+2줄 제목+원본 영상+색 자막)과 거의 같음 → ④와 한 틀로 합치고 제목 말투만 바꿔 씀"
+ },
+ "post": {"lufs": -15, "dur": [12, 30]}
+}
