@@ -100,3 +100,9 @@
 ## 출처
 - 피클: [전자신문](https://www.etnews.com/20261123000346), [네이트 뉴스 '한국선 피클만, 월 이용자 100만'](https://m.news.nate.com/view/20261211n02678), [더코어 사용기](https://thecore.media/briefing_pickle_agent_reviews/), [직킴노트 업무 활용 전 확인](https://jikimnote.com/pickle-ai-agent-business-use/), 우리 실측 `pickle/PICKLE_YT_AUTO_1229.md`
 - 메타 뮤즈(공식 아님, 블로그): [bitdoze 리뷰](https://www.bitdoze.com/muse-ai-meta-agent/), [Kaisalla 가이드](https://kaisalla.com/post/muse-ai-complete-guide-vpn-signup-invite-code), [prospere 시작 가이드](https://prospere.ai/en/blog/meta-muse-getting-started/), [note.com 입문](https://note.com/infosharing/n/nc05cbc0b1076?hl=en)
+
+## 12-31 밤 사장님 결정
+사장님 원문: "아, 그래. 그러면은 네 말대로 위험한 건 하지 말자. … 너가 지금 너무 많은 일을 복잡하게 하고 있으니까 그래서 내가 지금 피크하고 나누자는 얘기였는데 안 그러면 그냥 피클이 잘할 수 있는 것들 안전한 걸로 가자고."
+- 로그인·게시·결제 금지 유지(리야 추천이었음을 사장님께 밝힘).
+- 피클 고정 일감(리야 손을 덜 일): ① 마정곳간 사진·영상 → 캡션·해시태그·카드뉴스·커버 시안 ② 네이버 클립 제목·설명 ③ 스레드 글 초안 3개 묶음 ④ 매일 08시 소재 브리핑 ⑤ 전화 문의 대행.
+- 맥 07:43 주문서가 매일 이 범위에서 2~3개 주문을 만든다.
