@@ -1,0 +1,143 @@
+{
+ "_doc": "군림보형 프리셋 v2 (12-31, 반짝이). v1 실측값 + v2 고침(빠르기 453자/분, 실제 영상 칸, 최소 자막 조각 1초). 렌더는 tools/render_v2.py, TTS는 tools/tts2.py",
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "bg": [
+   0,
+   0,
+   0
+  ]
+ },
+ "title": {
+  "_measured": "1줄 흰색 y202~303/270~368/276~375, 2줄 노랑 y327~449/385~489/408~518, 글자 높이 약 100px, 테두리 없음, 줄 간격 약 20px, 가로 폭 720~935px",
+  "font": "BlackHanSans-Regular.ttf",
+  "line1": {
+   "y": 262,
+   "size": 112,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  "line2": {
+   "y": 392,
+   "size": 120,
+   "color": [
+    248,
+    255,
+    30
+   ]
+  },
+  "max_w": 980,
+  "stroke": 0,
+  "_font_note": "본보기 2·3편 제목이 Black Han Sans 계열(아주 굵고 좁음). 12-31 비교 후 Gmarket Bold에서 바꿈"
+ },
+ "picture": {
+  "_measured": "자료 칸 가로 꽉 참, y470~1460 / 518~1402 / 538~1440 → 위 약 510, 높이 약 920",
+  "x": 0,
+  "y": 520,
+  "w": 1080,
+  "h": 920,
+  "zoom_from": 1.0,
+  "zoom_to": 1.08,
+  "cut_every_chunk": true
+ },
+ "subtitle": {
+  "_measured": "자료 칸 아래쪽 안, 가운데 약 y1225, 한 줄 9~14자, 검정 상자 위 흰 글자, 강조어만 노랑·하늘색, 1~2초마다 바뀜",
+  "font": "GmarketSansTTFBold.ttf",
+  "y_center": 1240,
+  "size": 62,
+  "color": [
+   255,
+   255,
+   255
+  ],
+  "hl_color": [
+   248,
+   255,
+   30
+  ],
+  "box": [
+   0,
+   0,
+   0
+  ],
+  "box_pad": [
+   18,
+   10
+  ],
+  "max_chars": 14,
+  "one_line": true,
+  "min_chunk": 1.0,
+  "side_margin": 70,
+  "_chunk_rule": "say 안 '|'로 조각 경계, 시작은 edge 단어 시각(WordBoundary)으로 맞춤. 조각 8~13자, 1초 미만 금지"
+ },
+ "opening": {
+  "_measured": "0~약 1.8초: 자료 칸 자리는 검정, 가운데 작은 흰 상자에 제목 한 줄(검정 글자). 말은 첫 프레임부터(앞 무음 없음)",
+  "title_card_until": "first_line_end",
+  "card_size": 46,
+  "lead_silence": 0.12
+ },
+ "cuts": {
+  "_measured": "장면 바뀜 16회/41초, 16회/38초 → 평균 2.3~2.5초",
+  "target_avg": 2.4,
+  "rule": "vid 구간은 조각 묶음마다 바뀜 → 평균 약 2초"
+ },
+ "audio": {
+  "_measured": "통합 -11.9 / -15.2 / -18.0 LUFS, 최고 +0.5 / -1.1 / -1.1 dBFS. 배경음 작게 깔림",
+  "target_lufs": -15,
+  "bgm_db": -21,
+  "bgm": "C:/Users/kyung/.shopping-shorts/bgm/epic/New Hero in Town.mp3"
+ },
+ "ending": {
+  "_measured": "마지막 문장 끝나면 바로 끝(끝 화면·구독 요청 없음)",
+  "tail": 0.4
+ },
+ "source_line": {
+  "y": 1468,
+  "size": 24,
+  "color": [
+   130,
+   130,
+   130
+  ]
+ },
+ "length": {
+  "min": 35,
+  "max": 41,
+  "_note": "v1 34.1초는 바코드랩 기준(35~45)보다 짧았음"
+ },
+ "voice": {
+  "_measured": "본보기 이것만 편 받아쓰기 453자/분. v1 +27%=409자/분은 느렸음 · v2 +58% = 452자/분, 받아쓰기 실제 오류 0%(숫자 표기 차이만)",
+  "engine": "edge-tts",
+  "voice": "ko-KR-InJoonNeural",
+  "rate": "+58%",
+  "target_cpm": [
+   440,
+   455
+  ],
+  "lead": 0.12,
+  "tail_pad": 0.18,
+  "style": "음슴체, 건조·평탄",
+  "_note": "쇼츠 기준 320~360자/분 초과는 본보기 칼카피 지시에 따른 군림보형 예외",
+  "avoid_words": "빠른 속도에서 오인식: '낸드'(→랜드), '공신은'(→공시는), '열풍에 D램'(→열풍의 디램). '메모리', '주역' 등으로 바꿔 씀"
+ },
+ "video": {
+  "_why": "v1 채점 유일한 ❌(자료 화면 실감). 본보기는 실제 영상 위주",
+  "clips_file": "clips.json",
+  "per_line": "1~2개(조각 3개면 3개까지)",
+  "zoom_to": 1.05,
+  "max_cards": 2,
+  "sources": [
+   "위키미디어 공용 영상(CC0/PD/CC BY)",
+   "유튜브 CC BY 필터(원작자 채널만, 모음·재업로드·뉴스 앵커 화면 제외)",
+   "공공누리 1유형"
+  ],
+  "watermark": "지우지 않음",
+  "credit": "장면마다 아래 출처 줄에 원작자·라이선스"
+ },
+ "source_numbers": "수치: 산업통상부 11-19 발표"
+}

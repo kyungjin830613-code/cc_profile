@@ -1,0 +1,103 @@
+{
+ "_doc": "v2 실제 영상 칸. src는 v2/src 안 파일, ss=시작초, ax=가로 자르는 위치(0 왼쪽~1 오른쪽), credit=그 장면 동안 출처 줄 · 유튜브 원작자 로고(오른쪽 위)가 잘리지 않게 ax=1.0",
+ "ship_sea": {
+  "src": "yt_4HuN8oebL7Y.mp4",
+  "ss": 21.5,
+  "ax": 1.0,
+  "credit": "영상: VUELOCAM 'BIG CARRIER'(유튜브 CC BY)"
+ },
+ "ship_bridge": {
+  "src": "yt_4HuN8oebL7Y.mp4",
+  "ss": 33.0,
+  "ax": 1.0,
+  "credit": "영상: VUELOCAM 'BIG CARRIER'(유튜브 CC BY)"
+ },
+ "port_aerial": {
+  "src": "yt_4HuN8oebL7Y.mp4",
+  "ss": 70.8,
+  "ax": 1.0,
+  "credit": "영상: VUELOCAM 'BIG CARRIER'(유튜브 CC BY)"
+ },
+ "ship_port": {
+  "src": "yt_4HuN8oebL7Y.mp4",
+  "ss": 56.0,
+  "ax": 1.0,
+  "credit": "영상: VUELOCAM 'BIG CARRIER'(유튜브 CC BY)"
+ },
+ "cranes_top": {
+  "src": "yt_4HuN8oebL7Y.mp4",
+  "ss": 82.6,
+  "ax": 1.0,
+  "credit": "영상: VUELOCAM 'BIG CARRIER'(유튜브 CC BY)"
+ },
+ "cranes_side": {
+  "src": "yt_4HuN8oebL7Y.mp4",
+  "ss": 73.5,
+  "ax": 1.0,
+  "credit": "영상: VUELOCAM 'BIG CARRIER'(유튜브 CC BY)"
+ },
+ "ship_port2": {
+  "src": "yt_4HuN8oebL7Y.mp4",
+  "ss": 47.0,
+  "ax": 1.0,
+  "credit": "영상: VUELOCAM 'BIG CARRIER'(유튜브 CC BY)"
+ },
+ "port_night": {
+  "src": "cm_JSR_and_IBM_.webm",
+  "ss": 8.0,
+  "ax": 0.5,
+  "credit": "영상: IBM Research(위키미디어 공용 CC BY 3.0)",
+  "max": 1.8
+ },
+ "fab_yellow": {
+  "src": "cm_JSR_and_IBM_.webm",
+  "ss": 27.0,
+  "ax": 0.5,
+  "credit": "영상: IBM Research(위키미디어 공용 CC BY 3.0)",
+  "max": 2.4
+ },
+ "wafer_dies": {
+  "src": "cm_JSR_and_IBM_.webm",
+  "ss": 30.5,
+  "ax": 0.5,
+  "credit": "영상: IBM Research(위키미디어 공용 CC BY 3.0)"
+ },
+ "wafer_hand": {
+  "src": "cm_JSR_and_IBM_.webm",
+  "ss": 80.0,
+  "ax": 0.5,
+  "credit": "영상: IBM Research(위키미디어 공용 CC BY 3.0)",
+  "max": 1.9
+ },
+ "fab_robot": {
+  "src": "cm_How_ST_desig.webm",
+  "ss": 111.0,
+  "ax": 0.5,
+  "credit": "영상: STMicroelectronics(위키미디어 공용 CC BY 3.0)"
+ },
+ "seoul_gangnam": {
+  "src": "yt_3ElBS70X5Z8.mp4",
+  "ss": 25.0,
+  "ax": 1.0,
+  "credit": "영상: 마운틴TV 서울 타임랩스(유튜브 CC BY)"
+ },
+ "seoul_sunset": {
+  "src": "yt_3ElBS70X5Z8.mp4",
+  "ss": 14.5,
+  "ax": 1.0,
+  "credit": "영상: 마운틴TV 서울 타임랩스(유튜브 CC BY)"
+ },
+ "seoul_ic": {
+  "src": "yt_3ElBS70X5Z8.mp4",
+  "ss": 43.0,
+  "ax": 1.0,
+  "credit": "영상: 마운틴TV 서울 타임랩스(유튜브 CC BY)"
+ },
+ "port_side2": {
+  "src": "yt_4HuN8oebL7Y.mp4",
+  "ss": 76.0,
+  "ax": 1.0,
+  "max": 2.5,
+  "credit": "영상: VUELOCAM 'BIG CARRIER'(유튜브 CC BY)"
+ }
+}
