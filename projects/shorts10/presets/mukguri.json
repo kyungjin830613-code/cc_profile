@@ -1,0 +1,230 @@
+{
+ "channel": "먹구리형(해외 일반인 상황 + 한국어 각색 자막)",
+ "aliases": [
+  "mukguri",
+  "먹구리형",
+  "해외일반인형"
+ ],
+ "version": "0.1 (2026-12-31 실측 1회, 고정)",
+ "benchmark": "먹구리 @먹보너구리 6편: NxciodlaXzU ndOWF8A3_4Y zSv77EcZtZ0 8g4qyrb-_UE TM3Hv8GWTdM oCsFEuECPYs",
+ "note": "좌표는 1080x1920 픽셀. '실측'은 프레임·소리에서 잰 값, '추정'은 눈이나 제미나이 판단. 채널 이름·로고는 베끼지 않고 색은 우리 색으로 바꿔도 됨.",
+ "render_status": "이 프리셋을 읽어 굽는 make 스크립트는 아직 없음(다음 작업)",
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "frame": {
+  "top_band": {
+   "color": "#000000",
+   "y0": 0,
+   "y1": 420,
+   "basis": "실측(5편 412~434, 1편 360)"
+  },
+  "video_box": {
+   "x": 0,
+   "y0": 420,
+   "w": 1080,
+   "y1": 1920,
+   "fit": "가로 꽉 채움, 위아래 넘치면 자름",
+   "basis": "실측"
+  },
+  "short_source_fill": "원본이 짧으면 아래 남는 칸을 같은 영상 흐림으로 채움(NxciodlaXzU, y 약 1740부터)"
+ },
+ "title": {
+  "lines": 2,
+  "always_on": true,
+  "line1": {
+   "color": "#FFFFFF",
+   "y0": 163,
+   "y1": 265,
+   "glyph_h": 100,
+   "align": "center",
+   "basis": "실측(5편 y 159~170 시작)"
+  },
+  "line2": {
+   "text_color": "#000000",
+   "box_color": "#5DFDBD",
+   "box_y0": 290,
+   "box_y1": 411,
+   "box_h": 121,
+   "text_y0": 299,
+   "text_y1": 401,
+   "slant_deg": 12,
+   "box_pad_x": 12,
+   "basis": "실측(기울기만 추정)"
+  },
+  "font": {
+   "use": "Paperlogy-9Black.ttf",
+   "size": 115,
+   "basis": "정확히 같은 글꼴은 못 찾음. 보유 글꼴 중 겹침 0.78로 가장 가까움"
+  },
+  "chars_per_line": "윗줄 4~10자, 아랫줄 6~10자(띄어쓰기 포함)",
+  "max_w": 955
+ },
+ "caption": {
+  "name_tag": {
+   "format": "역할:",
+   "slant": true,
+   "box": "#000000",
+   "colors": [
+    "#22FF22",
+    "#4FD8F0",
+    "#D030E0",
+    "#F0F040"
+   ],
+   "rule": "사람마다 색 하나 고정, 동물도 이름표"
+  },
+  "line": {
+   "color": "#FFFFFF",
+   "box": "#000000",
+   "box_radius": 8,
+   "font_px": 58,
+   "font": "Pretendard-ExtraBold.otf(비슷한 글꼴, 추정)",
+   "max_lines": 1,
+   "max_chars": 16
+  },
+  "keyword_color": [
+   "#FF2020",
+   "#F0F040",
+   "#4FD8F0",
+   "#FF8A30"
+  ],
+  "position": {
+   "x": "center",
+   "name_y": [
+    1241,
+    1304
+   ],
+   "line_y": [
+    1306,
+    1387
+   ],
+   "allowed_line_center_y": [
+    1070,
+    1390
+   ],
+   "rule": "얼굴과 핵심 물건을 피해 편마다 한 자리로 고정",
+   "basis": "실측(8g4qyrb-_UE), 범위는 6편"
+  },
+  "action": {
+   "format": "*행동*",
+   "rule": "말이 없는 순간은 별표 한 쌍으로 동작이나 속마음"
+  },
+  "fact": {
+   "format": "** 사실 **",
+   "color": "#FF1010",
+   "box": "#000000",
+   "times": "편당 0~1번, 첫 1~5초"
+  }
+ },
+ "credit": {
+  "text": "@원작자",
+  "x": 125,
+  "y0": 560,
+  "y1": 760,
+  "rotate": 90,
+  "style": "흰 기울임 + 검정 외곽선, 반투명",
+  "always_on": true,
+  "basis": "실측(화면 왼쪽 세로)"
+ },
+ "effects": {
+  "fact_freeze": {
+   "at": "1~5초",
+   "dur": 0.8,
+   "how": "흰 번쩍임 → 화면 정지 → 주인공만 밝게 나머지 어둡게 → 빨간 사실 자막",
+   "optional": "원 + 화살표"
+  },
+  "color_flash": {
+   "colors": [
+    "#C80000",
+    "#00C800",
+    "#A0C000",
+    "#F0A000",
+    "#7A00A0"
+   ],
+   "start_alpha": 0.7,
+   "fade_sec": 0.5,
+   "every_sec": [
+    4,
+    8
+   ],
+   "at": "감정이 꺾이는 대사 첫 글자",
+   "with": [
+    "punch_in",
+    "hit_sfx"
+   ]
+  },
+  "punch_in": {
+   "scale": [
+    1.2,
+    1.6
+   ],
+   "how": "한 번에 잘라 확대",
+   "at": "얼굴·손·결정적 물건"
+  },
+  "end": {
+   "how": "마지막 1초 안에 색 번쩍임 한 번 더 → 0.4~0.6초 뒤 바로 끝",
+   "seen_in": [
+    "NxciodlaXzU",
+    "ndOWF8A3_4Y",
+    "TM3Hv8GWTdM",
+    "oCsFEuECPYs"
+   ],
+   "variant": "흰 번쩍임 → 흑백 → 웃는 이모지 0.2초(8g4qyrb-_UE)",
+   "basis": "실측 6편 중 4편 + 변형 1편, 귀신편은 비명에서 바로 끝"
+  }
+ },
+ "audio": {
+  "voiceover": "none",
+  "source_sound": "유지(실제 영어 대사·현장음)",
+  "speech_db_median": [
+   -20,
+   -17
+  ],
+  "bgm": {
+   "level": "말소리보다 약 2~4dB 낮음(말 없는 구간 중앙값 차이, 현장음 포함)",
+   "mood": "경쾌한 연주나 팝",
+   "rule": "상업 노래를 파일에 굽지 않음. 무료 음원 사용"
+  },
+  "hit_sfx": {
+   "peak_over_speech_db": [
+    6,
+    11
+   ],
+   "at": "color_flash·fact_freeze와 같은 프레임",
+   "types": [
+    "낮은 쿵",
+    "부저",
+    "휙"
+   ]
+  },
+  "lufs": -14.2,
+  "true_peak_db": -1.7,
+  "basis": "실측(6편 -14.1~-14.4)"
+ },
+ "length": {
+  "sec": [
+   16,
+   37
+  ],
+  "median": 23.5,
+  "first_event_sec": 0.0,
+  "ending": "결말 직후 바로 끝, 인사·구독 유도 없음"
+ },
+ "qc": {
+  "dur_min": 15,
+  "dur_max": 38,
+  "lufs_min": -15,
+  "lufs_max": -13.5,
+  "peak_max": -1.0,
+  "must": [
+   "제목 2줄 상시",
+   "원작자 표기 상시",
+   "색 번쩍임 4~8초마다",
+   "자막 1줄 16자 이하",
+   "얼굴 안 가림",
+   "끝 여운 0.5초 이하"
+  ]
+ }
+}
