@@ -1,6 +1,6 @@
 상태: 정상
-시각: 2026-12-31 08:05 KST
-브리지 수: 3 (remote-control, claude.exe 전체 16개)
+시각: 2026-12-31 09:05 KST
+브리지 수: 3 (remote-control, claude.exe 전체 21개)
 로그인: 됨
 로그인 만료: 2027-01-25 06:44 KST
 C 여유: 35GB
