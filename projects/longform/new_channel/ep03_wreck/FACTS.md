@@ -35,6 +35,8 @@
 | B1 | 폴란드 화물선 키엘체, 1946년 탄약 싣고 영국해협 포크스턴 앞에서 충돌 침몰 | 1946년, 탄약을 실은 배 한 척이 영국 남쪽 바다에 가라앉았다 | Wikipedia SS Kielce | Kent HER MKE13084 | ✅ |
 | B2 | 1967년 7월 22일 해체 작업 중 절단 폭약이 화물을 터뜨림 | 1967년, 배를 치우려고 폭약으로 자르다가 화물이 통째로 터졌다 | Kent HER("During wreck clearance works on 22nd July 1967 a cutting charge caused a large explosion") | Wikipedia / KentOnline | ✅ |
 | B3 | 지진계 규모 약 4~4.5로 기록, 포크스턴 천장 금·굴뚝·지붕 기와 피해, 공식 부상자 없음 | 지진처럼 땅이 흔들렸고, 해안 마을 집 천장에 금이 갔다 | Kent HER(규모 4) | Wikipedia(규모 약 4.5, 피해 내용) | ✅ (규모는 "4 안팎"으로) |
+| B3-1 | 약 400야드(약 370m) 떨어진 작업선 직원은 "작은 물결과 물보라"만 봤다고 보고 | 수백 미터 떨어진 작업선에서는 작은 물결과 물보라만 | Wikipedia SS Kielce | KentOnline 회고 기사 | ✅ |
+| A20 | MCA 조사 보고서를 gov.uk에 해마다 공개(1995~2025) | 조사 보고서를 해마다 인터넷에 올린다 | gov.uk 보고서 목록 | MCA 2022·2023·2024·2025 보고서 PDF | ✅ |
 | B4 | 바다 밑에 길이 약 45m 웅덩이 | (선택) | Wikipedia | — | ⚠ 뺌 |
 | B5 | 이 일이 리처드 몽고메리를 건드리지 않는 이유 중 하나로 자주 꼽힘 | 그래서 영국은 그 뒤로 이런 배를 함부로 건드리지 않는다 | Wikipedia(SS Richard Montgomery 항목) | DailyGalaxy 2026-07 | ✅ (표현은 '자주 꼽힌다') |
 
@@ -74,6 +76,12 @@
 | D14 | K-159 1963년 진수, 1989년 퇴역 후 그레미하 항에 계류 | 1960년대에 만들어져 1989년 퇴역 | Bellona 2020 | Wikipedia K-159 | ✅ |
 | C13 | U-864 잔해는 2003년 노르웨이 해군(KNM Tyr)이 발견 | 2003년에야 노르웨이 해군이 찾아냈다 | Euronews | 노르웨이 정부 U-864 소개 | ✅ |
 | A16 | 모래톱은 메드웨이 진입 항로에서 북쪽 약 250m | 250미터쯤 떨어진 곳으로 항로가 지난다 | gov.uk 배경 정보("approximately 250 metres north of the Medway Approach Channel") | Kent HER("adjacent to the Medway Approach Channel") | ✅ |
+| D15 | K-27 1968년 원자로 사고, 승조원 9명 치명적 피폭 사망 | 1968년 원자로 사고로 승조원 아홉 명이 목숨을 잃었다 | Wikipedia K-27("nine crewmen had accumulated fatal radioactive exposures") | Bellona 2020("nine of a crew of 144 died") | ✅ |
+| A17 | 리버티선 총 2,710척 건조 | 2,700척 넘게 | Wikipedia Liberty ship(Completed 2,710) | 미국 해사청 선박 이력 / 검색 요약 | ✅ |
+| A18 | 목적지: 영국 거쳐 프랑스 셰르부르(1944-07 연합군 탈환) | 영국을 거쳐 막 되찾은 프랑스 항구로 | Wikipedia | Wreck of the Week 2024-12 / cheyneyrock.co.uk | ✅ (탄약 양은 6,127톤 기록도 있어 '약 7천 톤'은 gov.uk 기준) |
+| A19 | 잘라 낸 돛대는 채텀 역사 조선소에서 보존 처리 후 켄트 지역 전시 예정 | 채텀의 옛 해군 조선소로 옮겨 전시할 계획 | gov.uk 2026-07-14 보도자료 | Wikipedia(10-19 도착) | ✅ |
+| C14 | U-864 승선 73명 전원 사망 | 일흔세 명은 모두 돌아오지 못했다 | Euronews("All 73 people on board were killed") | Wikipedia U-864 | ✅ |
+| C15 | 수은은 환경에 아주 오래 남고 미생물이 메틸수은으로 바꿈 | 한번 퍼지면 아주 오랫동안 남는다 | Euronews | Salmon Business(Kystverket) | ✅ |
 | D12 | 오래 잠긴 배는 너무 약해져 그대로 두는 게 나을 수 있다는 러시아 전문가 말 | 너무 삭아서 들다가 부러질 수 있다 | Bulletin(Oleg Vlasov) | — | ⚠ 1곳 → "~라는 말도 나온다" |
 
 ## E. 계산·비교(우리만)
