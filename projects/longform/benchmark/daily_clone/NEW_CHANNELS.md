@@ -35,3 +35,31 @@
 | 한류엄지 | UCalS4n4Aw1RgjTbcJc5Et8Q | 4,450 | 7a7qrugmoN0 | 7.2만 | 16.2 | |
 
 뺀 곳: 작은 틈새, HDL7 (남의 영상을 그대로 다시 올린 것으로 보임)
+
+## 2027-01-02 (20곳)
+최고 편 날짜는 오늘 지시서에 쓴 것만 편별로 확인했다.
+
+| 채널 | ID | 중앙 조회 | 최고 편 | 조회 | 배율 | 비고 |
+|---|---|---|---|---|---|---|
+| 리액션 82 | UC5drFUNJmvbjmMryD3EMKrA | 29,500 | zuXqfpLZa6c | 120만 | 40.7 | 오늘 반한세계 2순위 |
+| 오로라 | UC8CWQas_ZPTFFoCrV0ONj0g | 83,500 | gmIjZuc9sdQ | 130만 | 15.6 | 이야기형 |
+| 아시아가 본 한국 | UCHg73Iiwvg5nfZFEivNW6IQ | 13,500 | rf8ZQ7pjgng | 59만 | 43.6 | 오늘 반한세계 3순위 |
+| 지구촌이슈K | UC8XbN-dRSfUxpBs8rUJCkoQ | 5,100 | RIaeldf6rkE | 31.5만 | 61.6 | 오늘 반한세계 1순위 |
+| 경제가라사대 | UCP_1wNvWlK8gPWvXN-GCZBg | 868 | pELF8gtgdUU | 19.6만 | 225.8 | |
+| 마마코리아 | UC9iQEUB3dgwK43PooNQ_bIA | 3,700 | X-F19MUPnn0 | 16만 | 43.0 | 오늘 세계 1·3순위 |
+| 세계가본K | UCJTPPgosU19fmTQUvq9sDuw | 2,800 | pAPCQVVqZ0E | 16.6만 | 58.9 | |
+| 한국을읽는목소리 | UC-yzPGuIVd2_CgRpostU_Fw | 1,900 | MzsK2k0SLoI | 11만 | 57.9 | 오늘 세계 2순위 |
+| 어서와 찐한국 | UCL1gSru_zajrf6dNL6vp-Sg | 8,000 | TkL9svMKLFk | 11.1만 | 13.9 | |
+| 재갈재갈 | UCkHc70iPLR76rt0pugQZy3g | 526 | Lww1oDYABd0 | 10.9만 | 207 | |
+| 실화반응 | UCHRgPPk6IV57sWmaIy8Kt0g | 9,800 | E3bs_HrUIFw | 21.7만 | 22.1 | |
+| 잔잔한소식 | UC50hFFjxZ9FSb6kk83vmnGg | 4,200 | xntK-mxkEy8 | 10.2만 | 24.3 | |
+| 8분컷 | UCtBE2IeLEh6MMyhFpg8DRIg | 12,000 | CIOws6LOwgc | 6.4만 | 5.3 | |
+| 감동인사이드 | UCKz-IjRfmfA33rj_LBnL1YQ | 58,000 | auuEvjH8lpc | 50.7만 | 8.7 | |
+| 감동클래스 | UCTXLQ6duDPqOsp5M5BrARqQ | 72,000 | pDAYxb-Q2yw | 35.1만 | 4.9 | |
+| 멍웃겨 리액션 | UCjJw9ivif6noytw_Bb0V7rw | 95,000 | 6unncsQ91Ug | 51.8만 | 5.5 | |
+| 국뽕앵콜 | UCVIi0-4QPsMfBLL4Vg34y2g | 58,000 | p6035ccxP0I | 33만 | 5.7 | |
+| 진심TV | UCVsJ4ra_01ygNeLoGc96cRg | 23,500 | BQsSaSHmM3o | 12.8만 | 5.4 | |
+| 한국의 한수 | UCq8kG3jieIIHXQRzReY-51g | 4,400 | QvMFs8JpZNw | 7.6만 | 17.3 | |
+| 영 드 애 리액션 | UC_wP5l4mgLCTulhOnN9fwRw | 54,000 | 5erzVAZWr_c | 28.5만 | 5.3 | |
+
+뺀 곳: 방송사·뉴스·경제 방송·일반 여행 채널, 작은 틈새, HDL7
