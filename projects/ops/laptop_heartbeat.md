@@ -1,9 +1,9 @@
 상태: 정상
-시각: 2027-01-02 12:05 KST
-브리지 수: 2 (remote-control, claude.exe 전체 23개)
+시각: 2027-01-02 13:05 KST
+브리지 수: 2 (remote-control, claude.exe 전체 24개)
 로그인: 됨
 로그인 만료: 2027-01-25 06:44 KST
-C 여유: 35GB
+C 여유: 30GB
 D 여유: 22GB
 
 만든 곳: 노트북 작업 스케줄러 riya-heartbeat (매시간, D:\riya\연결점검\heartbeat.py)
