@@ -127,7 +127,7 @@
         <li>타고난 기운 자세한 풀이</li>
         <li>큰 글씨 16쪽, 인쇄해서 선물하기 좋게</li>
       </ul>
-      <a class="btn gold" id="buy" target="_blank" rel="noopener">전체 풀이 받기 9,900원</a>
+      <a class="btn gold" id="buy" target="_blank" rel="noopener">전체 풀이 PDF 받기(크몽 결제)</a>
       <p class="note" id="buyNote"></p>
     </section>
 
@@ -148,7 +148,7 @@
 <script src="saju.js"></script>
 <script>
 // 결제 주소: 리틀리·크몽 상품이 열리면 채운다. 비어 있으면 크몽 주문 안내만 보여 준다.
-const BUY_URL = '';
+const BUY_URL = 'https://kmong.com/gig/976668';
 const APP_URL = location.href.split('?')[0].split('#')[0];
 
 const $ = id => document.getElementById(id);
@@ -220,7 +220,7 @@ function show(r, nm) {
   const lk = T.LUCKY[minEl];
   $('lucky').innerHTML = `채워 주면 좋은 기운: <b>${EL_KO[minEl]}(${minEl})</b><br>색: ${lk.color}<br>숫자: ${lk.num}<br>방향: ${lk.dir}<br>곁에 두면 좋은 것: ${lk.item}`;
 
-  if (BUY_URL) { $('buy').href = BUY_URL; $('buyNote').textContent = '결제 후 받으실 연락처로 PDF를 보내 드려요.'; }
+  if (BUY_URL) { $('buy').href = BUY_URL; $('buyNote').textContent = '크몽에서 결제하시면 크몽 메시지로 큰 글씨 PDF를 보내 드려요.'; }
   else { $('buy').removeAttribute('href'); $('buy').style.opacity = .55; $('buyNote').textContent = '주문 창은 곧 열려요. 지금은 크몽에서 「부모님 선물 큰 글씨 2027 신년운세」를 찾아 주세요.'; }
 
   $('form').style.display = 'none';
